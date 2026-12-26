@@ -1,0 +1,41 @@
+<section id="nntrain">
+<h2>Training: the error tells each weight how to move</h2>
+
+<p class="t" style="left:128px;top:210px;width:1664px;font-size:32px;color:#16211F;text-align:left">One weight. The input is 2 and the right answer is 10. The weight starts as a guess of 1.</p>
+<p class="t" style="left:128px;top:290px;width:110px;font-size:28px;color:#16211F;text-align:center"><b>Try</b></p>
+<p class="t" style="left:250px;top:290px;width:200px;font-size:28px;color:#16211F;text-align:center"><b>Weight</b></p>
+<p class="t" style="left:462px;top:290px;width:260px;font-size:28px;color:#16211F;text-align:center"><b>Output<br>2 × weight</b></p>
+<p class="t" style="left:734px;top:290px;width:260px;font-size:28px;color:#16211F;text-align:center"><b>Error<br>output − 10</b></p>
+<p class="t" style="left:1006px;top:290px;width:260px;font-size:28px;color:#16211F;text-align:center"><b>Change</b></p>
+<p class="box" style="left:128px;top:390px;width:110px;height:84px;background:#E6E7E1;color:#16211F;font-size:32px">1</p>
+<p class="box" style="left:250px;top:390px;width:200px;height:84px;background:#DCE6FA;color:#1D4ED8;font-size:32px">1</p>
+<p class="box" style="left:462px;top:390px;width:260px;height:84px;background:#D5EDE4;color:#0B5F56;font-size:32px">2</p>
+<p class="box" style="left:734px;top:390px;width:260px;height:84px;background:#FBDEDA;color:#A61B1B;font-size:32px">−8</p>
+<p class="box" style="left:1006px;top:390px;width:260px;height:84px;background:#FCE7C8;color:#8A3E0C;font-size:32px">+1.6</p>
+<p class="box" style="left:128px;top:490px;width:110px;height:84px;background:#E6E7E1;color:#16211F;font-size:32px">2</p>
+<p class="box" style="left:250px;top:490px;width:200px;height:84px;background:#DCE6FA;color:#1D4ED8;font-size:32px">2.6</p>
+<p class="box" style="left:462px;top:490px;width:260px;height:84px;background:#D5EDE4;color:#0B5F56;font-size:32px">5.2</p>
+<p class="box" style="left:734px;top:490px;width:260px;height:84px;background:#FBDEDA;color:#A61B1B;font-size:32px">−4.8</p>
+<p class="box" style="left:1006px;top:490px;width:260px;height:84px;background:#FCE7C8;color:#8A3E0C;font-size:32px">+0.96</p>
+<p class="box" style="left:128px;top:590px;width:110px;height:84px;background:#E6E7E1;color:#16211F;font-size:32px">3</p>
+<p class="box" style="left:250px;top:590px;width:200px;height:84px;background:#DCE6FA;color:#1D4ED8;font-size:32px">3.56</p>
+<p class="box" style="left:462px;top:590px;width:260px;height:84px;background:#D5EDE4;color:#0B5F56;font-size:32px">7.12</p>
+<p class="box" style="left:734px;top:590px;width:260px;height:84px;background:#FBDEDA;color:#A61B1B;font-size:32px">−2.88</p>
+<p class="box" style="left:1006px;top:590px;width:260px;height:84px;background:#FCE7C8;color:#8A3E0C;font-size:32px">+0.576</p>
+<p class="box" style="left:128px;top:690px;width:110px;height:84px;background:#E6E7E1;color:#16211F;font-size:32px">4</p>
+<p class="box" style="left:250px;top:690px;width:200px;height:84px;background:#DCE6FA;color:#1D4ED8;font-size:32px">4.136</p>
+<p class="box" style="left:462px;top:690px;width:260px;height:84px;background:#D5EDE4;color:#0B5F56;font-size:32px">8.272</p>
+<p class="box" style="left:734px;top:690px;width:260px;height:84px;background:#FBDEDA;color:#A61B1B;font-size:32px">−1.728</p>
+<p class="box" style="left:1006px;top:690px;width:260px;height:84px;background:#FCE7C8;color:#8A3E0C;font-size:32px">+0.346</p>
+<p class="t" style="left:1330px;top:300px;width:462px;font-size:32px;color:#16211F;text-align:left"><b>The rule</b></p>
+<p class="box" style="left:1330px;top:360px;width:462px;height:130px;background:#0B5F56;color:#FFFFFF;font-size:30px">change =<br>−0.1 × error × input</p>
+<p class="t" style="left:1330px;top:520px;width:462px;font-size:28px;color:#16211F;text-align:left"><b>Error</b> sets the direction. Too low, so the weight goes up.</p>
+<p class="t" style="left:1330px;top:625px;width:462px;font-size:28px;color:#16211F;text-align:left"><b>Input</b> shares the blame. An input of 0 changes nothing.</p>
+<p class="t" style="left:1330px;top:730px;width:462px;font-size:28px;color:#16211F;text-align:left"><b>0.1</b> is the learning rate, a small step that we choose.</p>
+<p class="t" style="left:128px;top:850px;width:1664px;font-size:32px;color:#16211F;text-align:left">The weight closes in on 5, because 2 × 5 = 10. TPU v1 never does this: it is given <b>finished weights</b>, rounded to 8 bits.</p>
+<div class="pg"></div>
+<aside>The right answer is never stored as a weight. It is only used to measure how wrong the output was.
+Work the first row: the output is 2 × 1 = 2, the error is 2 - 10 = -8, and the change is -0.1 × -8 × 2 = 1.6. The next weight is 2.6. After four changes the weight is about 4.48.
+The rule is gradient descent on half the squared error: the slope with respect to the weight is error × input.
+For a picture of a 7, the right answer is a list of ten targets: 1 for the digit 7 and 0 for the others. With several layers, the error is passed backward from the last layer to the first so that every weight gets its own change. That is backpropagation. Training is done in floating point because the changes become very small.</aside>
+</section>

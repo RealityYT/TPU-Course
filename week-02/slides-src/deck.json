@@ -3,7 +3,11 @@
  "order": [
   "s01",
   "s02",
+  "nnintro",
+  "nnscore",
+  "nntrain",
   "flow2",
+  "twopass",
   "formats",
   "s04",
   "s05",

@@ -1,0 +1,20 @@
+<section id="twopass">
+<h2>Two layers take turns on the same grid</h2>
+<svg class="fig" xmlns="http://www.w3.org/2000/svg" aria-label="Two layers take turns on the same grid" style="left:0px;top:0px" width="1920" height="1080" viewBox="0 0 1920 1080"><path d="M632 325 L688 325" fill="none" stroke="#16211F" stroke-width="4"/><path d="M704 325 L688 316 L688 334 Z" fill="#16211F"/><path d="M1020 325 L1076 325" fill="none" stroke="#16211F" stroke-width="4"/><path d="M1092 325 L1076 316 L1076 334 Z" fill="#16211F"/><path d="M1408 325 L1464 325" fill="none" stroke="#16211F" stroke-width="4"/><path d="M1480 325 L1464 316 L1464 334 Z" fill="#16211F"/><path d="M632 655 L688 655" fill="none" stroke="#16211F" stroke-width="4"/><path d="M704 655 L688 646 L688 664 Z" fill="#16211F"/><path d="M1020 655 L1076 655" fill="none" stroke="#16211F" stroke-width="4"/><path d="M1092 655 L1076 646 L1076 664 Z" fill="#16211F"/><path d="M1408 655 L1464 655" fill="none" stroke="#16211F" stroke-width="4"/><path d="M1480 655 L1464 646 L1464 664 Z" fill="#16211F"/><path d="M1638 404 L1638 490 L474 490 L474 560" fill="none" stroke="#1D4ED8" stroke-width="4"/><path d="M474 576 L465 560 L483 560 Z" fill="#1D4ED8"/></svg>
+<p class="t" style="left:128px;top:285px;width:150px;font-size:30px;color:#16211F;text-align:left"><b>Pass 1</b><br>layer 1</p>
+<p class="box" style="left:320px;top:250px;width:308px;height:150px;background:#DCE6FA;color:#1D4ED8;font-size:28px"><b>Buffer</b><br>64 pixels, int8</p>
+<p class="box" style="left:708px;top:250px;width:308px;height:150px;background:#0B5F56;color:#FFFFFF;font-size:28px"><b>Matrix unit</b><br>holds W1</p>
+<p class="box" style="left:1096px;top:250px;width:308px;height:150px;background:#D5EDE4;color:#0B5F56;font-size:28px"><b>Accumulators</b><br>16 sums, int32</p>
+<p class="box" style="left:1484px;top:250px;width:308px;height:150px;background:#FCE7C8;color:#8A3E0C;font-size:28px"><b>ReLU, rescale</b><br>16 values, int8</p>
+<p class="t" style="left:128px;top:615px;width:150px;font-size:30px;color:#16211F;text-align:left"><b>Pass 2</b><br>layer 2</p>
+<p class="box" style="left:320px;top:580px;width:308px;height:150px;background:#DCE6FA;color:#1D4ED8;font-size:28px"><b>Buffer</b><br>16 values, int8</p>
+<p class="box" style="left:708px;top:580px;width:308px;height:150px;background:#0B5F56;color:#FFFFFF;font-size:28px"><b>Matrix unit</b><br>holds W2</p>
+<p class="box" style="left:1096px;top:580px;width:308px;height:150px;background:#D5EDE4;color:#0B5F56;font-size:28px"><b>Accumulators</b><br>10 sums, int32</p>
+<p class="box" style="left:1484px;top:580px;width:308px;height:150px;background:#E6E7E1;color:#16211F;font-size:28px"><b>Answer</b><br>the largest sum</p>
+<p class="t" style="left:700px;top:435px;width:720px;font-size:28px;color:#1D4ED8;text-align:center">the 16 results become the next inputs</p>
+<p class="t" style="left:128px;top:800px;width:1664px;font-size:32px;color:#16211F;text-align:left">The arrow back to the buffer is a loop through the <b>hardware</b>, not through the network. Layer 1 never sees its own output again. Pass 2 uses the same cells, with new inputs and new weights.</p>
+<div class="pg"></div>
+<aside>This is the previous slide unrolled in time. There is one matrix unit, drawn twice because it is used twice.
+The values have to be back at 8 bits before pass 2, because each cell multiplies an 8-bit input by an 8-bit weight. A 32-bit sum would not fit, and it would take four times the space in the buffer.
+The last layer is not rescaled here. The program only needs to know which of the ten sums is largest.</aside>
+</section>

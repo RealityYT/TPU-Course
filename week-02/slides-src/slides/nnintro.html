@@ -1,0 +1,27 @@
+<section id="nnintro">
+<h2>A neural network is layers of weighted sums</h2>
+<svg class="fig" xmlns="http://www.w3.org/2000/svg" aria-label="A neural network is layers of weighted sums" style="left:0px;top:0px" width="1920" height="1080" viewBox="0 0 1920 1080"><path d="M250 315 L600 385" fill="none" stroke="#0B5F56" stroke-width="3"/><path d="M250 315 L600 525" fill="none" stroke="#0B5F56" stroke-width="3"/><path d="M250 315 L600 665" fill="none" stroke="#0B5F56" stroke-width="3"/><path d="M250 455 L600 385" fill="none" stroke="#0B5F56" stroke-width="3"/><path d="M250 455 L600 525" fill="none" stroke="#0B5F56" stroke-width="3"/><path d="M250 455 L600 665" fill="none" stroke="#0B5F56" stroke-width="3"/><path d="M250 595 L600 385" fill="none" stroke="#0B5F56" stroke-width="3"/><path d="M250 595 L600 525" fill="none" stroke="#0B5F56" stroke-width="3"/><path d="M250 595 L600 665" fill="none" stroke="#0B5F56" stroke-width="3"/><path d="M250 735 L600 385" fill="none" stroke="#0B5F56" stroke-width="3"/><path d="M250 735 L600 525" fill="none" stroke="#0B5F56" stroke-width="3"/><path d="M250 735 L600 665" fill="none" stroke="#0B5F56" stroke-width="3"/><path d="M700 385 L1050 455" fill="none" stroke="#1D4ED8" stroke-width="3"/><path d="M700 385 L1050 595" fill="none" stroke="#1D4ED8" stroke-width="3"/><path d="M700 525 L1050 455" fill="none" stroke="#1D4ED8" stroke-width="3"/><path d="M700 525 L1050 595" fill="none" stroke="#1D4ED8" stroke-width="3"/><path d="M700 665 L1050 455" fill="none" stroke="#1D4ED8" stroke-width="3"/><path d="M700 665 L1050 595" fill="none" stroke="#1D4ED8" stroke-width="3"/></svg>
+<p class="box" style="left:150px;top:270px;width:100px;height:90px;background:#DCE6FA;color:#1D4ED8;font-size:32px">x1</p>
+<p class="box" style="left:150px;top:410px;width:100px;height:90px;background:#DCE6FA;color:#1D4ED8;font-size:32px">x2</p>
+<p class="box" style="left:150px;top:550px;width:100px;height:90px;background:#DCE6FA;color:#1D4ED8;font-size:32px">x3</p>
+<p class="box" style="left:150px;top:690px;width:100px;height:90px;background:#DCE6FA;color:#1D4ED8;font-size:32px">x4</p>
+<p class="box" style="left:600px;top:340px;width:100px;height:90px;background:#FCE7C8;color:#8A3E0C;font-size:32px">h1</p>
+<p class="box" style="left:600px;top:480px;width:100px;height:90px;background:#FCE7C8;color:#8A3E0C;font-size:32px">h2</p>
+<p class="box" style="left:600px;top:620px;width:100px;height:90px;background:#FCE7C8;color:#8A3E0C;font-size:32px">h3</p>
+<p class="box" style="left:1050px;top:410px;width:100px;height:90px;background:#D5EDE4;color:#0B5F56;font-size:32px">y1</p>
+<p class="box" style="left:1050px;top:550px;width:100px;height:90px;background:#D5EDE4;color:#0B5F56;font-size:32px">y2</p>
+<p class="t" style="left:60px;top:800px;width:280px;font-size:28px;color:#16211F;text-align:center"><b>inputs</b><br>pixel values</p>
+<p class="t" style="left:480px;top:800px;width:340px;font-size:28px;color:#16211F;text-align:center"><b>hidden layer</b><br>3 sums, then ReLU</p>
+<p class="t" style="left:960px;top:800px;width:280px;font-size:28px;color:#16211F;text-align:center"><b>output layer</b><br>one sum per answer</p>
+<p class="t" style="left:275px;top:205px;width:300px;font-size:28px;color:#0B5F56;text-align:center"><b>W1:</b> 12 weights</p>
+<p class="t" style="left:725px;top:265px;width:300px;font-size:28px;color:#1D4ED8;text-align:center"><b>W2:</b> 6 weights</p>
+<p class="t" style="left:1305px;top:270px;width:487px;font-size:30px;color:#16211F;text-align:left"><b>Every line is one weight.</b> A line multiplies the value on its left by its own weight.</p>
+<p class="t" style="left:1305px;top:455px;width:487px;font-size:30px;color:#16211F;text-align:left"><b>Each h and y box adds up</b> the lines coming in from its left.</p>
+<p class="t" style="left:1305px;top:595px;width:487px;font-size:30px;color:#16211F;text-align:left"><b>Each layer has its own weights.</b> W1 looks for simple patterns, W2 combines them into an answer.</p>
+<p class="t" style="left:1305px;top:780px;width:487px;font-size:30px;color:#16211F;text-align:left"><b>In Lab 2:</b> 64 inputs, 16 hidden values, 10 outputs, so 1,184 weights.</p>
+<div class="pg"></div>
+<aside>Count the lines: 4 inputs × 3 hidden values is 12 weights, and 3 × 2 is 6 more. A layer's weights form a table, which is why the chip sees each layer as a matrix multiplication.
+The hidden values are the outputs of the first layer and the inputs of the second. They are called hidden only because nobody outside the network sees them.
+ReLU turns negative sums into 0. Without a step like it between the layers, two layers of multiply and add would be equal to one, so the extra layer would add nothing.
+Lab 2: 64 × 16 + 16 × 10 = 1,184 weights. Each sum also adds one constant, called a bias, which is not drawn.</aside>
+</section>

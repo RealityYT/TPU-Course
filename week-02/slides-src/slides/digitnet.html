@@ -1,12 +1,12 @@
 <section id="digitnet">
 <h2>One picture through the lab’s integer network</h2>
 <svg class="fig" xmlns="http://www.w3.org/2000/svg" aria-label="One picture through the lab’s integer network" style="left:0px;top:0px" width="1920" height="1080" viewBox="0 0 1920 1080"><path d="M356 415 L396 415" fill="none" stroke="#16211F" stroke-width="4"/><path d="M412 415 L396 406 L396 424 Z" fill="#16211F"/><path d="M644 415 L684 415" fill="none" stroke="#16211F" stroke-width="4"/><path d="M700 415 L684 406 L684 424 Z" fill="#16211F"/><path d="M932 415 L972 415" fill="none" stroke="#16211F" stroke-width="4"/><path d="M988 415 L972 406 L972 424 Z" fill="#16211F"/><path d="M1220 415 L1260 415" fill="none" stroke="#16211F" stroke-width="4"/><path d="M1276 415 L1260 406 L1260 424 Z" fill="#16211F"/><path d="M1508 415 L1548 415" fill="none" stroke="#16211F" stroke-width="4"/><path d="M1564 415 L1548 406 L1548 424 Z" fill="#16211F"/></svg>
-<div class="box" style="left:128px;top:320px;width:224px;height:190px;background:#DCE6FA;color:#1D4ED8;font-size:26px"><b>Picture</b><br>64 values<br>int8</div>
-<div class="box" style="left:416px;top:320px;width:224px;height:190px;background:#0B5F56;color:#FFFFFF;font-size:26px"><b>× W1</b><br>64 × 16<br>1,024 products</div>
-<div class="box" style="left:704px;top:320px;width:224px;height:190px;background:#D5EDE4;color:#0B5F56;font-size:26px"><b>+ bias</b><br>16 sums<br>int32</div>
-<div class="box" style="left:992px;top:320px;width:224px;height:190px;background:#FCE7C8;color:#8A3E0C;font-size:26px"><b>ReLU, rescale</b><br>16 values<br>int8</div>
-<div class="box" style="left:1280px;top:320px;width:224px;height:190px;background:#0B5F56;color:#FFFFFF;font-size:26px"><b>× W2</b><br>16 × 10<br>160 products</div>
-<div class="box" style="left:1568px;top:320px;width:224px;height:190px;background:#D5EDE4;color:#0B5F56;font-size:26px"><b>+ bias</b><br>10 sums<br>int32</div>
+<p class="box" style="left:128px;top:320px;width:224px;height:190px;background:#DCE6FA;color:#1D4ED8;font-size:26px"><b>Picture</b><br>64 values<br>int8</p>
+<p class="box" style="left:416px;top:320px;width:224px;height:190px;background:#0B5F56;color:#FFFFFF;font-size:26px"><b>× W1</b><br>64 × 16<br>1,024 products</p>
+<p class="box" style="left:704px;top:320px;width:224px;height:190px;background:#D5EDE4;color:#0B5F56;font-size:26px"><b>+ bias</b><br>16 sums<br>int32</p>
+<p class="box" style="left:992px;top:320px;width:224px;height:190px;background:#FCE7C8;color:#8A3E0C;font-size:26px"><b>ReLU, rescale</b><br>16 values<br>int8</p>
+<p class="box" style="left:1280px;top:320px;width:224px;height:190px;background:#0B5F56;color:#FFFFFF;font-size:26px"><b>× W2</b><br>16 × 10<br>160 products</p>
+<p class="box" style="left:1568px;top:320px;width:224px;height:190px;background:#D5EDE4;color:#0B5F56;font-size:26px"><b>+ bias</b><br>10 sums<br>int32</p>
 <p class="t" style="left:1568px;top:540px;width:224px;font-size:26px;color:#0B5F56;text-align:center">largest sum is the answer</p>
 <p class="t" style="left:128px;top:640px;width:1664px;font-size:32px;color:#16211F;text-align:left">Only the 16 hidden values are rescaled. The last layer can stay in 32 bits, because the program only asks <b>which of the 10 sums is largest</b>.</p>
 <p class="t" style="left:128px;top:770px;width:1664px;font-size:32px;color:#16211F;text-align:left">That gives 1,184 multiply-adds and 16 rescales per picture, so 500 pictures send 8,000 sums through your hardware.</p>
