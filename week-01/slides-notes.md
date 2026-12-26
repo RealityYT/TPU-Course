@@ -291,20 +291,7 @@ TPU v4 connects its blocks with optical switches made of tiny mirrors. The syste
 Google's 2026 inference chip, TPU 8i, moves away from the torus to a network with fewer hops, because serving large models needs quick exchanges between all chips.
 
 
-## 32. Peak speed grew much faster than memory bandwidth
-
-Speeds are bfloat16 except v1, which is int8 only. Ironwood reaches twice its figure in FP8.
-
-2,307 divided by 46 is 50. 7,300 divided by 700 is 10.4. The ratio of the two is about 5. The path was not steady: v5p raised bandwidth faster than speed and closed part of the gap for a while.
-
-On-chip memory grew too: 32 MiB of vector memory in v2 to v4, 128 MiB in v5p and Ironwood. That is one answer to the widening gap.
-
-In 2026 Google split the line: TPU 8t for training and TPU 8i for serving, the latter with 384 MB of on-chip memory and 8,601 GB/s of HBM bandwidth.
-
-Exercise: work out the roofline corner for each row. Peak operations per second divided by bytes per second tells you how much reuse each chip demands.
-
-
-## 33. What a TPU does badly
+## 32. What a TPU does badly
 
 Each weakness is the other side of a strength. The fixed timing that removes control logic also removes the ability to react.
 
@@ -315,12 +302,12 @@ On sparsity: the course looks at designs such as Eyeriss, which save energy by s
 If you ever judge a new accelerator, look for this list first. Vendors rarely put it on slide one.
 
 
-## 34. Check yourself
+## 33. Check yourself
 
 Answer these on your own before moving on.
 
 
-## 35. Sources and further reading
+## 34. Sources and further reading
 
 All figures in this deck are our own drawings. Numbers come from the papers listed and are credited at the foot of each slide.
 
