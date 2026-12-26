@@ -1,6 +1,6 @@
 # Syllabus: build Google's first TPU
 
-By the end of this course you should be able to build a small version of Google's first-generation TPU (TPU v1) and explain what each part does and why it is there. The last week compares TPU v1 with the generations that followed.
+By the end of this course you should be able to build a small version of Google's first-generation TPU (TPU v1) and explain what each part does and why it is there. It takes five weeks, with one lab a week, and then a final project where you assemble the whole chip. The closing lecture compares TPU v1 with the generations that followed.
 
 The structure starts from [MIT 6.5930, Hardware Architecture for Deep Learning](https://csg.csail.mit.edu/6.5930/syllabus.html). The material is written for this course, and MIT's is linked, not copied. This course is not affiliated with MIT.
 
@@ -13,16 +13,26 @@ The structure starts from [MIT 6.5930, Hardware Architecture for Deep Learning](
 
 | Week | Topic (6.5930 lectures) | Read | Lab | Lab goal: done when | TPU v1 part |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Workloads and the matrix unit (L01, L02) | Book: Overview of Deep Neural Networks; Key Metrics and Design Objectives. TPU paper, sections 1 and 2 | A grid that never stops | your grid multiplies correctly, loads the next weights while working, and your formula predicts its cycles exactly | Matrix unit, weight FIFO idea |
-| 2 | Numeric precision (L12) | Book: Reducing Precision. [Integer-only inference](https://arxiv.org/abs/1712.05877) | From 32-bit sums back to 8 bits | your rescale hardware matches Python bit for bit, and an int8 digit classifier loses under 1 point of accuracy | 8-bit arithmetic |
-| 3 | Buffers and data movement (L05, L06) | Book: Designing DNN Accelerators. TPU paper, section 4 | Banked buffers | random traffic is served correctly and sums drain while new ones collect | Unified buffer, accumulators |
-| 4 | Operations around the grid (L02) | Book: Kernel Computation. TPU paper, section 2 | The vector unit | ReLU, add, table functions and pooling match Python | Activation and pooling unit |
-| 5 | Instructions and control (L06) | TPU paper, section 2 | Instructions that run themselves | three units run at once and no dependency is ever broken | Instruction set, control, DMA order |
-| 6 | Mapping, partitioning and fusion (L03 to L06) | Book: Operation Mapping on Specialized Hardware. [TVM](https://arxiv.org/abs/1802.04799) | A compiler | 100 random networks give exact results and three benchmarks meet their cycle limits | Software stack |
-| Project | Assemble your TPU | TPU paper, sections 4 and 7 | Design project | a chip built from your grid and rescale unit runs a digit classifier from instructions, and one design change is measured | The whole chip |
-| 7 | TPU generations compared (L07 to L11 as background) | [TPU v2 to Ironwood](https://arxiv.org/pdf/2606.15870); [TPU 8t and 8i](https://cloud.google.com/blog/products/compute/tpu-8t-and-tpu-8i-technical-deep-dive). Book: Exploiting Sparsity; Advanced Technologies | Written comparison | you can say what changed in each generation, what it cost, and why | What came next |
+| 1 | The matrix unit (L01, L02) | Book: Overview of Deep Neural Networks; Key Metrics and Design Objectives. TPU paper, sections 1 and 2 | A grid that never stops | your grid multiplies correctly, loads the next weights while working, and your formula predicts its cycles exactly | Matrix unit, weight FIFO idea |
+| 2 | 8-bit numbers and the activation unit (L02, L12) | Book: Reducing Precision; Kernel Computation. [Integer-only inference](https://arxiv.org/abs/1712.05877) | From 32-bit sums to 8-bit outputs | your rescale and activation hardware matches Python bit for bit, and an int8 digit classifier loses under 1 point of accuracy | 8-bit arithmetic, activation unit |
+| 3 | Memory, and what limits the chip (L05, L06) | Book: Designing DNN Accelerators. TPU paper, section 4 | Banked buffers | random traffic is served correctly and sums drain while new ones collect | Unified buffer, accumulators, weight memory |
+| 4 | Instructions and control (L06) | TPU paper, section 2 | Instructions that run themselves | three units run at once and no dependency is ever broken | Instruction set, control, DMA order |
+| 5 | The compiler (L03 to L06) | Book: Operation Mapping on Specialized Hardware. [TVM](https://arxiv.org/abs/1802.04799) | A compiler | 100 random networks give exact results and three benchmarks meet their cycle limits | Software stack |
+| Final project | Build your TPU | TPU paper, sections 4 and 7 | The whole chip | a chip built from your own parts runs a digit classifier from instructions, and one design change is measured | The whole chip |
+| Closing lecture | TPU generations compared (L07 to L11 as background) | [TPU v2 to Ironwood](https://arxiv.org/pdf/2606.15870); [TPU 8t and 8i](https://cloud.google.com/blog/products/compute/tpu-8t-and-tpu-8i-technical-deep-dive) | None: a section of the project report | you can say what changed in each generation, what it cost, and why | What came next |
 
-Lab time is about 47 hours, and the project 25 to 40.
+Each lab is planned at 8 to 10 hours, and the project at 25 to 40.
+
+## What each week's slides cover
+
+| Week | Slides |
+| --- | --- |
+| 1 | Why matrix multiply needs its own chip; one cell, down to its transistors; the grid; a 2 × 2 multiply cycle by cycle; why rows are staggered; tiles; overlapping load and compute |
+| 2 | Number formats; scales and zero points; why sums need 32 bits; rescaling, with a worked example; where the error comes from; ReLU, table functions and pooling |
+| 3 | The rest of the chip; block RAM, ports and banks; the unified buffer and accumulators; off-chip weights; Google's six test programs; the roofline; why TPU v1 sat idle |
+| 4 | TPU v1's instructions; hazards; queues and tokens; deadlock; a program followed cycle by cycle |
+| 5 | From network to graph; fusion; tiling and loop order; buffer allocation; scheduling; predicting cycles; one layer compiled by hand |
+| Closing | TPU v1 to generation 8: what survived, what changed, and why; where your own design stands |
 
 ## What is scaled down
 
@@ -43,7 +53,7 @@ The TPU paper does not publish everything. It gives only the main instructions (
 ## How it differs from 6.5930
 
 - Numeric precision comes second, not near the end, because TPU v1 is an 8-bit chip.
-- Sparsity and compute in memory are in week 7 and the optional units, because TPU v1 has neither.
+- Sparsity, compute in memory and transformers are optional units, because TPU v1 was not built for them.
 
 ## Grading
 
