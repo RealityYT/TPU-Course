@@ -1,0 +1,28 @@
+<section id="spread">
+<h2>Analog cells are never exactly right</h2>
+<svg class="fig" xmlns="http://www.w3.org/2000/svg" aria-label="Analog cells are never exactly right" style="left:0px;top:0px" width="1920" height="1080" viewBox="0 0 1920 1080"><rect x="200" y="317" width="96" height="403" rx="3" fill="#0B5F56"/><rect x="335" y="318" width="96" height="402" rx="3" fill="#0B5F56"/><rect x="470" y="322" width="96" height="398" rx="3" fill="#0B5F56"/><rect x="605" y="354" width="96" height="366" rx="3" fill="#8A3E0C"/><rect x="740" y="396" width="96" height="324" rx="3" fill="#8A3E0C"/><rect x="875" y="468" width="96" height="252" rx="3" fill="#A61B1B"/><rect x="1010" y="543" width="96" height="177" rx="3" fill="#A61B1B"/><path d="M170 720 L1140 720" fill="none" stroke="#16211F" stroke-width="3"/></svg>
+<p class="t" style="left:180px;top:275px;width:136px;font-size:26px;color:#16211F;text-align:center">96%</p>
+<p class="t" style="left:180px;top:732px;width:136px;font-size:28px;color:#16211F;text-align:center">0%</p>
+<p class="t" style="left:315px;top:276px;width:136px;font-size:26px;color:#16211F;text-align:center">96%</p>
+<p class="t" style="left:315px;top:732px;width:136px;font-size:28px;color:#16211F;text-align:center">2%</p>
+<p class="t" style="left:450px;top:280px;width:136px;font-size:26px;color:#16211F;text-align:center">95%</p>
+<p class="t" style="left:450px;top:732px;width:136px;font-size:28px;color:#16211F;text-align:center">5%</p>
+<p class="t" style="left:585px;top:312px;width:136px;font-size:26px;color:#16211F;text-align:center">87%</p>
+<p class="t" style="left:585px;top:732px;width:136px;font-size:28px;color:#16211F;text-align:center">8%</p>
+<p class="t" style="left:720px;top:354px;width:136px;font-size:26px;color:#16211F;text-align:center">77%</p>
+<p class="t" style="left:720px;top:732px;width:136px;font-size:28px;color:#16211F;text-align:center">10%</p>
+<p class="t" style="left:855px;top:426px;width:136px;font-size:26px;color:#16211F;text-align:center">60%</p>
+<p class="t" style="left:855px;top:732px;width:136px;font-size:28px;color:#16211F;text-align:center">15%</p>
+<p class="t" style="left:990px;top:501px;width:136px;font-size:26px;color:#16211F;text-align:center">42%</p>
+<p class="t" style="left:990px;top:732px;width:136px;font-size:28px;color:#16211F;text-align:center">20%</p>
+<p class="t" style="left:170px;top:775px;width:970px;font-size:26px;color:#16211F;text-align:center">random error of each cell’s conductance</p>
+<p class="t" style="left:128px;top:225px;width:600px;font-size:26px;color:#16211F;text-align:left">accuracy</p>
+<p class="t" style="left:1240px;top:270px;width:552px;font-size:30px;color:#16211F;text-align:left">Two cells told to store a 3 end up slightly different. The error is fixed when you write the cell, and some kinds of cell also drift with time and heat.</p>
+<p class="t" style="left:1240px;top:510px;width:552px;font-size:30px;color:#16211F;text-align:left">Every chip gives slightly different answers. Testing a chip no longer means checking for exact results.</p>
+<p class="t" style="left:128px;top:840px;width:1664px;font-size:30px;color:#16211F;text-align:left">Remedies: write and check each cell several times, train the network with noise, or use fewer levels per cell.</p>
+<p class="foot">Lab 8: 9-bit converter, 300 pictures, average of 3 arrays</p>
+<div class="pg"></div>
+<aside>The 0% bar is the exact network on these pictures, rounded.
+An error in a cell of the highest column counts 64 times as much as in the lowest, because of the shifts. So one remedy is to spend more care on those cells only.
+For a test engineer this is a change of trade. A digital chip passes or fails a pattern. An analog one needs a limit on how wrong it may be. That connects to design for test in the final project.</aside>
+</section>

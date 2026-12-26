@@ -1,0 +1,25 @@
+<section id="results">
+<h2>How much does a teacher help?</h2>
+<svg class="fig" xmlns="http://www.w3.org/2000/svg" aria-label="How much does a teacher help?" style="left:0px;top:0px" width="1920" height="1080" viewBox="0 0 1920 1080"><rect x="408" y="285" width="174" height="62" rx="3" fill="#B9BFBB"/><rect x="408" y="369" width="380" height="62" rx="3" fill="#8A3E0C"/><rect x="408" y="453" width="192" height="62" rx="3" fill="#0B5F56"/><rect x="1320" y="285" width="274" height="62" rx="3" fill="#8A3E0C"/><rect x="1320" y="369" width="316" height="62" rx="3" fill="#0B5F56"/><rect x="1320" y="453" width="317" height="62" rx="3" fill="#B9BFBB"/></svg>
+<p class="t" style="left:128px;top:225px;width:800px;font-size:30px;color:#16211F;text-align:left"><b>Handwritten digits</b>, mistakes in 10,000</p>
+<p class="t" style="left:128px;top:291px;width:270px;font-size:28px;color:#16211F;text-align:left">large network</p>
+<p class="t" style="left:598px;top:289px;width:500px;font-size:28px;color:#16211F;text-align:left"><b>67</b></p>
+<p class="t" style="left:128px;top:375px;width:270px;font-size:28px;color:#16211F;text-align:left">small, on its own</p>
+<p class="t" style="left:804px;top:373px;width:500px;font-size:28px;color:#16211F;text-align:left"><b>146</b></p>
+<p class="t" style="left:128px;top:459px;width:270px;font-size:28px;color:#16211F;text-align:left">small, with teacher</p>
+<p class="t" style="left:616px;top:457px;width:500px;font-size:28px;color:#16211F;text-align:left"><b>74</b></p>
+<p class="t" style="left:1010px;top:225px;width:800px;font-size:30px;color:#16211F;text-align:left"><b>Lab 7</b>, accuracy</p>
+<p class="t" style="left:1010px;top:291px;width:300px;font-size:28px;color:#16211F;text-align:left">500 labels only</p>
+<p class="t" style="left:1610px;top:289px;width:270px;font-size:28px;color:#16211F;text-align:left"><b>80.5%</b></p>
+<p class="t" style="left:1010px;top:375px;width:300px;font-size:28px;color:#16211F;text-align:left">teacher labels 3,000</p>
+<p class="t" style="left:1652px;top:373px;width:228px;font-size:28px;color:#16211F;text-align:left"><b>92.9%</b></p>
+<p class="t" style="left:1010px;top:459px;width:300px;font-size:28px;color:#16211F;text-align:left">3,000 real labels</p>
+<p class="t" style="left:1653px;top:457px;width:227px;font-size:28px;color:#16211F;text-align:left"><b>93.2%</b></p>
+<p class="t" style="left:128px;top:600px;width:1664px;font-size:32px;color:#16211F;text-align:left">In the lab, the teacher’s labels are nearly as good as real ones, and they are free. The student needs <b>half the passes</b> of its teacher, which reaches 97%.</p>
+<p class="t" style="left:128px;top:740px;width:1664px;font-size:32px;color:#16211F;text-align:left">Most of the gain here comes from having more pictures to learn from. With all 3,000 real labels available, softening the answers did not help our tiny network.</p>
+<p class="foot">Left: Hinton et al., 2015. Right: our digit network with 8 hidden values, average of 4 trainings</p>
+<div class="pg"></div>
+<aside>In Hinton's test the large network had two layers of 1,200 values and the small one two layers of 800. The distilled small network made 74 errors, close to the large one's 67.
+Our figures come from the course's own digit set, which is small and noisy, so expect a different size of gain elsewhere. We report the honest finding: compare the green and grey bars.
+A single training run varies by a few points, so train several students and pick one using the labelled pictures. Do not pick it on the test set.</aside>
+</section>

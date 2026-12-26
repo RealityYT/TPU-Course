@@ -1,0 +1,25 @@
+<section id="embed">
+<h2>The other sparsity: looking things up</h2>
+<svg class="fig" xmlns="http://www.w3.org/2000/svg" aria-label="The other sparsity: looking things up" style="left:0px;top:0px" width="1920" height="1080" viewBox="0 0 1920 1080"><path d="M592 393 L690 393 L690 505 L780 505" fill="none" stroke="#8A3E0C" stroke-width="3"/><path d="M796 505 L780 496 L780 514 Z" fill="#8A3E0C"/><path d="M592 623 L690 623 L690 505 L780 505" fill="none" stroke="#8A3E0C" stroke-width="3"/><path d="M796 505 L780 496 L780 514 Z" fill="#8A3E0C"/><path d="M592 669 L690 669 L690 505 L780 505" fill="none" stroke="#8A3E0C" stroke-width="3"/><path d="M796 505 L780 496 L780 514 Z" fill="#8A3E0C"/><path d="M1024 505 L1094 505" fill="none" stroke="#16211F" stroke-width="4"/><path d="M1110 505 L1094 496 L1094 514 Z" fill="#16211F"/></svg>
+<p class="t" style="left:128px;top:230px;width:560px;font-size:28px;color:#16211F;text-align:left">a table with billions of rows</p>
+<div class="box" style="left:128px;top:280px;width:460px;height:40px;background:#E6E7E1;color:#16211F;font-size:22px"></div>
+<div class="box" style="left:128px;top:326px;width:460px;height:40px;background:#E6E7E1;color:#16211F;font-size:22px"></div>
+<div class="box" style="left:128px;top:372px;width:460px;height:40px;background:#FCE7C8;color:#8A3E0C;font-size:22px">needed row</div>
+<div class="box" style="left:128px;top:418px;width:460px;height:40px;background:#E6E7E1;color:#16211F;font-size:22px"></div>
+<div class="box" style="left:128px;top:464px;width:460px;height:40px;background:#E6E7E1;color:#16211F;font-size:22px"></div>
+<div class="box" style="left:128px;top:510px;width:460px;height:40px;background:#E6E7E1;color:#16211F;font-size:22px"></div>
+<div class="box" style="left:128px;top:556px;width:460px;height:40px;background:#E6E7E1;color:#16211F;font-size:22px"></div>
+<div class="box" style="left:128px;top:602px;width:460px;height:40px;background:#FCE7C8;color:#8A3E0C;font-size:22px">needed row</div>
+<div class="box" style="left:128px;top:648px;width:460px;height:40px;background:#FCE7C8;color:#8A3E0C;font-size:22px">needed row</div>
+<div class="box" style="left:128px;top:694px;width:460px;height:40px;background:#E6E7E1;color:#16211F;font-size:22px"></div>
+<div class="box" style="left:128px;top:740px;width:460px;height:40px;background:#E6E7E1;color:#16211F;font-size:22px"></div>
+<div class="box" style="left:800px;top:440px;width:220px;height:130px;background:#D5EDE4;color:#0B5F56;font-size:28px"><b>add up</b><br>a few rows</div>
+<p class="t" style="left:1120px;top:485px;width:200px;font-size:28px;color:#16211F;text-align:left">one short vector</p>
+<p class="t" style="left:1360px;top:280px;width:432px;font-size:28px;color:#16211F;text-align:left">A recommendation model turns “this user liked these videos” into a few rows of a huge table.</p>
+<p class="t" style="left:1360px;top:490px;width:432px;font-size:28px;color:#16211F;text-align:left">Hardly any arithmetic. Nearly all the time goes into scattered reads.</p>
+<p class="t" style="left:128px;top:830px;width:1664px;font-size:30px;color:#16211F;text-align:left">TPUs have <b>SparseCores</b> for this. For TPU v4, Google reports models that rely on such tables run 5 to 7 times faster, for about 5% of the area and power.</p>
+<p class="foot">Jouppi et al., TPU v4, 2023</p>
+<div class="pg"></div>
+<aside>In matrix form this is a multiply by a matrix that is almost entirely zero, with a few ones per row. Nobody would run it on a grid.
+The hard part is that the rows are spread over many chips, so a SparseCore also spends its time gathering rows over the network between chips.</aside>
+</section>

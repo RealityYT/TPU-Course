@@ -1,0 +1,14 @@
+<section id="where">
+<h2>Zeros come from three places</h2>
+
+<div class="box" style="left:128px;top:270px;width:535px;height:150px;background:#DCE6FA;color:#1D4ED8;font-size:30px"><b>Activations after ReLU</b><br>every negative value becomes 0</div>
+<p class="t" style="left:128px;top:450px;width:535px;font-size:30px;color:#16211F;text-align:left">You find out only while the chip is running, and it changes with every input.</p>
+<div class="box" style="left:693px;top:270px;width:535px;height:150px;background:#D5EDE4;color:#0B5F56;font-size:30px"><b>Pruned weights</b><br>small weights are set to 0</div>
+<p class="t" style="left:693px;top:450px;width:535px;font-size:30px;color:#16211F;text-align:left">You know them before the program starts, so the compiler can plan around them.</p>
+<div class="box" style="left:1258px;top:270px;width:535px;height:150px;background:#FCE7C8;color:#8A3E0C;font-size:30px"><b>Lookups in large tables</b><br>a few rows out of billions</div>
+<p class="t" style="left:1258px;top:450px;width:535px;font-size:30px;color:#16211F;text-align:left">Almost no arithmetic. The work is finding and fetching the rows.</p>
+<p class="t" style="left:128px;top:720px;width:1664px;font-size:36px;color:#16211F;text-align:left"><b>Key question:</b> when does skipping a zero save more than the hardware that finds it costs?</p>
+<div class="pg"></div>
+<aside>The first two kinds appear in the matrix multiply itself, and most of this week is about them. The third kind is a different problem with the same name, and TPUs handle it with a separate unit.
+The split that matters for hardware is when you learn where the zeros are. Weights are known ahead of time. Activations are not.</aside>
+</section>

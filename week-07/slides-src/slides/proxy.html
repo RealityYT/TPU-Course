@@ -1,0 +1,17 @@
+<section id="proxy">
+<h2>Counting multiply-adds does not tell you the time</h2>
+
+<div class="box" style="left:128px;top:260px;width:535px;height:90px;background:#DCE6FA;color:#1D4ED8;font-size:32px"><b>A phone CPU</b></div>
+<p class="t" style="left:128px;top:380px;width:535px;font-size:32px;color:#16211F;text-align:left">A network with <b>19% fewer</b> multiply-adds than MobileNet ran <b>29% slower</b>.</p>
+<div class="box" style="left:693px;top:260px;width:535px;height:90px;background:#D5EDE4;color:#0B5F56;font-size:32px"><b>Google’s Edge TPU</b></div>
+<p class="t" style="left:693px;top:380px;width:535px;font-size:32px;color:#16211F;text-align:left">An ordinary 3 × 3 convolution can beat the split version, because it keeps the hardware about <b>3 times busier</b>.</p>
+<div class="box" style="left:1258px;top:260px;width:535px;height:90px;background:#0B5F56;color:#FFFFFF;font-size:32px"><b>Your 8 × 8 grid</b></div>
+<p class="t" style="left:1258px;top:380px;width:535px;font-size:32px;color:#16211F;text-align:left">A depthwise layer with <b>7 times less</b> arithmetic than the pointwise one takes <b>twice as long</b>.</p>
+<p class="t" style="left:128px;top:660px;width:1664px;font-size:34px;color:#16211F;text-align:left">Fewer multiply-adds help only if the ones that remain keep the grid busy, and if the data for them arrives in time.</p>
+<p class="t" style="left:128px;top:790px;width:1664px;font-size:34px;color:#16211F;text-align:left">So measure, or use a cycle model that you have checked against the hardware, as you did in week 1.</p>
+<p class="foot">Yang et al., NetAdapt, 2018; Gupta and Tan, 2019; Lab 7</p>
+<div class="pg"></div>
+<aside>The first figure is one example from the NetAdapt paper, measured on a Pixel 1: 81% of the baseline's multiply-adds, 6.01 ms against 4.65 ms.
+The second is from Google's description of EfficientNet-EdgeTPU, and holds for certain input and output shapes, not all.
+The third is from your own lab: 401,408 / 56,448 = 7.1 and 12,566 / 6,294 = 2.0.</aside>
+</section>

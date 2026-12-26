@@ -1,0 +1,24 @@
+<section id="bits">
+<h2>Inputs: one bit at a time</h2>
+<svg class="fig" xmlns="http://www.w3.org/2000/svg" aria-label="Inputs: one bit at a time" style="left:0px;top:0px" width="1920" height="1080" viewBox="0 0 1920 1080"><path d="M1184 620 L1514 620" fill="none" stroke="#16211F" stroke-width="3"/></svg>
+<p class="t" style="left:128px;top:225px;width:1664px;font-size:32px;color:#16211F;text-align:left">Precise voltages are hard to make, so send only 0 or 1. An input of 5 is 101 in binary and takes three reads.</p>
+<div class="box" style="left:128px;top:330px;width:300px;height:74px;background:#DCE6FA;color:#1D4ED8;font-size:28px">bit 0, worth 1</div>
+<div class="box" style="left:460px;top:330px;width:330px;height:74px;background:#E6E7E1;color:#16211F;font-size:28px">this input sends 1</div>
+<div class="box" style="left:822px;top:330px;width:330px;height:74px;background:#D5EDE4;color:#0B5F56;font-size:28px">column gives 7</div>
+<div class="box" style="left:1184px;top:330px;width:330px;height:74px;background:#FCE7C8;color:#8A3E0C;font-size:28px">7 × 1 = 7</div>
+<div class="box" style="left:128px;top:425px;width:300px;height:74px;background:#DCE6FA;color:#1D4ED8;font-size:28px">bit 1, worth 2</div>
+<div class="box" style="left:460px;top:425px;width:330px;height:74px;background:#E6E7E1;color:#16211F;font-size:28px">this input sends 0</div>
+<div class="box" style="left:822px;top:425px;width:330px;height:74px;background:#D5EDE4;color:#0B5F56;font-size:28px">column gives 4</div>
+<div class="box" style="left:1184px;top:425px;width:330px;height:74px;background:#FCE7C8;color:#8A3E0C;font-size:28px">4 × 2 = 8</div>
+<div class="box" style="left:128px;top:520px;width:300px;height:74px;background:#DCE6FA;color:#1D4ED8;font-size:28px">bit 2, worth 4</div>
+<div class="box" style="left:460px;top:520px;width:330px;height:74px;background:#E6E7E1;color:#16211F;font-size:28px">this input sends 1</div>
+<div class="box" style="left:822px;top:520px;width:330px;height:74px;background:#D5EDE4;color:#0B5F56;font-size:28px">column gives 3</div>
+<div class="box" style="left:1184px;top:520px;width:330px;height:74px;background:#FCE7C8;color:#8A3E0C;font-size:28px">3 × 4 = 12</div>
+<p class="t" style="left:1184px;top:632px;width:330px;font-size:36px;color:#0B5F56;text-align:center"><b>27</b></p>
+<p class="t" style="left:128px;top:720px;width:1664px;font-size:32px;color:#16211F;text-align:left">All rows send their bit 0 together, then bit 1, and so on. Shift and add puts the pieces together.</p>
+<p class="t" style="left:128px;top:810px;width:1664px;font-size:32px;color:#16211F;text-align:left">So an 8-bit by 8-bit multiply takes 8 reads of 4 columns: <b>32 conversions</b> for each output.</p>
+<div class="pg"></div>
+<aside>7 + 8 + 12 = 27. The column values are made up; they include the other rows of the array, not only the one shown.
+Multiplying by shifting and adding is how you do long multiplication by hand. The array does the inner part, digital logic does the rest.
+Sending inputs bit by bit makes the array 8 times slower and the circuits at its edge far simpler. Most published designs make some version of this trade.</aside>
+</section>

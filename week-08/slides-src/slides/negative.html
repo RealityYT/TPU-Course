@@ -1,0 +1,16 @@
+<section id="negative">
+<h2>Weights: four small cells, and a trick for the sign</h2>
+<svg class="fig" xmlns="http://www.w3.org/2000/svg" aria-label="Weights: four small cells, and a trick for the sign" style="left:0px;top:0px" width="1920" height="1080" viewBox="0 0 1920 1080"><path d="M392 415 L420 415" fill="none" stroke="#16211F" stroke-width="4"/><path d="M436 415 L420 406 L420 424 Z" fill="#16211F"/><path d="M744 415 L772 415" fill="none" stroke="#16211F" stroke-width="4"/><path d="M788 415 L772 406 L772 424 Z" fill="#16211F"/><path d="M1196 415 L1224 415" fill="none" stroke="#16211F" stroke-width="4"/><path d="M1240 415 L1224 406 L1224 424 Z" fill="#16211F"/></svg>
+<p class="t" style="left:128px;top:225px;width:1664px;font-size:32px;color:#16211F;text-align:left">One cell can hold only a few distinct levels. We use four: 0, 1, 2 and 3, which is 2 bits. And a conductance cannot be negative.</p>
+<div class="box" style="left:128px;top:370px;width:260px;height:90px;background:#E6E7E1;color:#16211F;font-size:30px">weight: <b>−3</b></div>
+<div class="box" style="left:440px;top:370px;width:300px;height:90px;background:#DCE6FA;color:#1D4ED8;font-size:30px">add 128: <b>125</b></div>
+<div class="box" style="left:792px;top:370px;width:400px;height:90px;background:#FCE7C8;color:#8A3E0C;font-size:30px">in binary: <b>01 11 11 01</b></div>
+<div class="box" style="left:1244px;top:370px;width:400px;height:90px;background:#D5EDE4;color:#0B5F56;font-size:30px">four cells: <b>1, 3, 3, 1</b></div>
+<p class="t" style="left:128px;top:520px;width:1664px;font-size:32px;color:#16211F;text-align:left">Check: 1 × 64 + 3 × 16 + 3 × 4 + 1 × 1 = 125, and 125 − 128 = −3.</p>
+<p class="t" style="left:128px;top:620px;width:1664px;font-size:32px;color:#16211F;text-align:left">Every weight is now 128 too large. So every sum is too large by <b>128 × the sum of the inputs</b>, which ordinary logic works out once and subtracts.</p>
+<p class="t" style="left:128px;top:770px;width:1664px;font-size:32px;color:#16211F;text-align:left">The price: an 8-bit weight takes four columns, and each column needs its own conversion.</p>
+<div class="pg"></div>
+<aside>The four columns are read separately and combined with shifts: column results times 64, 16, 4 and 1.
+The correction: sum of x times (w + 128) = sum of x times w, plus 128 times the sum of x. The last part does not depend on the column, so one adder serves the whole array.
+You met the same algebra in week 2 with zero points. Another way is to keep two cells per weight, one for the positive part and one for the negative part, and subtract the currents.</aside>
+</section>

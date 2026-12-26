@@ -1,0 +1,32 @@
+<section id="balance">
+<h2>Sharing the work better: longest row first</h2>
+<svg class="fig" xmlns="http://www.w3.org/2000/svg" aria-label="Sharing the work better: longest row first" style="left:0px;top:0px" width="1920" height="1080" viewBox="0 0 1920 1080"><path d="M914 270 L914 590" fill="none" stroke="#A61B1B" stroke-width="4" stroke-dasharray="10 8"/><path d="M914 270 L914 590" fill="none" stroke="#A61B1B" stroke-width="4" stroke-dasharray="10 8"/><path d="M914 270 L914 590" fill="none" stroke="#A61B1B" stroke-width="4" stroke-dasharray="10 8"/><path d="M1474 270 L1474 590" fill="none" stroke="#A61B1B" stroke-width="4" stroke-dasharray="10 8"/><path d="M1474 270 L1474 590" fill="none" stroke="#A61B1B" stroke-width="4" stroke-dasharray="10 8"/><path d="M1474 270 L1474 590" fill="none" stroke="#A61B1B" stroke-width="4" stroke-dasharray="10 8"/></svg>
+<p class="t" style="left:128px;top:230px;width:800px;font-size:30px;color:#16211F;text-align:left"><b>In the order they come</b></p>
+<p class="t" style="left:1000px;top:230px;width:790px;font-size:30px;color:#16211F;text-align:left"><b>Longest first, to the emptiest lane</b></p>
+<p class="t" style="left:128px;top:306px;width:100px;font-size:26px;color:#16211F;text-align:left">lane 1</p>
+<div class="box" style="left:238px;top:290px;width:359px;height:76px;background:#D5EDE4;color:#0B5F56;font-size:28px">7</div>
+<div class="box" style="left:602px;top:290px;width:307px;height:76px;background:#D5EDE4;color:#0B5F56;font-size:28px">6</div>
+<p class="t" style="left:128px;top:406px;width:100px;font-size:26px;color:#16211F;text-align:left">lane 2</p>
+<div class="box" style="left:238px;top:390px;width:99px;height:76px;background:#DCE6FA;color:#1D4ED8;font-size:28px">2</div>
+<div class="box" style="left:342px;top:390px;width:47px;height:76px;background:#DCE6FA;color:#1D4ED8;font-size:28px">1</div>
+<p class="t" style="left:128px;top:506px;width:100px;font-size:26px;color:#16211F;text-align:left">lane 3</p>
+<div class="box" style="left:238px;top:490px;width:151px;height:76px;background:#DCE6FA;color:#1D4ED8;font-size:28px">3</div>
+<div class="box" style="left:394px;top:490px;width:99px;height:76px;background:#DCE6FA;color:#1D4ED8;font-size:28px">2</div>
+<p class="t" style="left:1000px;top:306px;width:100px;font-size:26px;color:#16211F;text-align:left">lane 1</p>
+<div class="box" style="left:1110px;top:290px;width:359px;height:76px;background:#D5EDE4;color:#0B5F56;font-size:28px">7</div>
+<p class="t" style="left:1000px;top:406px;width:100px;font-size:26px;color:#16211F;text-align:left">lane 2</p>
+<div class="box" style="left:1110px;top:390px;width:307px;height:76px;background:#D5EDE4;color:#0B5F56;font-size:28px">6</div>
+<div class="box" style="left:1422px;top:390px;width:47px;height:76px;background:#DCE6FA;color:#1D4ED8;font-size:28px">1</div>
+<p class="t" style="left:1000px;top:506px;width:100px;font-size:26px;color:#16211F;text-align:left">lane 3</p>
+<div class="box" style="left:1110px;top:490px;width:151px;height:76px;background:#DCE6FA;color:#1D4ED8;font-size:28px">3</div>
+<div class="box" style="left:1266px;top:490px;width:99px;height:76px;background:#DCE6FA;color:#1D4ED8;font-size:28px">2</div>
+<div class="box" style="left:1370px;top:490px;width:99px;height:76px;background:#DCE6FA;color:#1D4ED8;font-size:28px">2</div>
+<p class="t" style="left:128px;top:600px;width:790px;font-size:26px;color:#16211F;text-align:left">rows of 7, 2, 3, 6, 1 and 2, dealt out in turn</p>
+<p class="t" style="left:128px;top:650px;width:790px;font-size:32px;color:#A61B1B;text-align:left">finished after <b>13</b> cycles</p>
+<p class="t" style="left:1000px;top:650px;width:790px;font-size:32px;color:#0B5F56;text-align:left">finished after <b>7</b> cycles</p>
+<p class="t" style="left:128px;top:770px;width:1664px;font-size:32px;color:#16211F;text-align:left">The total is 21 cycles of work, so three lanes can never finish before cycle 7. The compiler can do this only for weights, because it knows them in advance.</p>
+<div class="pg"></div>
+<aside>Dealing in turn: lane 1 gets rows 7 and 6, lane 2 gets 2 and 1, lane 3 gets 3 and 2. Longest first: 7 to lane 1, 6 to lane 2, 3 to lane 3, 2 to lane 3 (it has 3), 2 to lane 3 (it has 5, the least), 1 to lane 2 (it has 6, now the least).
+Longest first is not always the best possible plan, but it is never more than a third worse, which is a classic result from scheduling theory.
+Lab 6, Part D has a matrix where this step makes a fivefold difference.</aside>
+</section>

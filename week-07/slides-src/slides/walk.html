@@ -1,0 +1,35 @@
+<section id="walk">
+<h2>Following one pixel through the row memories</h2>
+
+<p class="t" style="left:128px;top:225px;width:500px;font-size:28px;color:#16211F;text-align:left">a picture 5 wide</p>
+<div class="box" style="left:128px;top:275px;width:84px;height:84px;background:#E6E7E1;color:#16211F;font-size:30px">1</div>
+<div class="box" style="left:220px;top:275px;width:84px;height:84px;background:#FCE7C8;color:#8A3E0C;font-size:30px">2</div>
+<div class="box" style="left:312px;top:275px;width:84px;height:84px;background:#FCE7C8;color:#8A3E0C;font-size:30px">3</div>
+<div class="box" style="left:404px;top:275px;width:84px;height:84px;background:#FCE7C8;color:#8A3E0C;font-size:30px">4</div>
+<div class="box" style="left:496px;top:275px;width:84px;height:84px;background:#E6E7E1;color:#16211F;font-size:30px">5</div>
+<div class="box" style="left:128px;top:367px;width:84px;height:84px;background:#E6E7E1;color:#16211F;font-size:30px">6</div>
+<div class="box" style="left:220px;top:367px;width:84px;height:84px;background:#FCE7C8;color:#8A3E0C;font-size:30px">7</div>
+<div class="box" style="left:312px;top:367px;width:84px;height:84px;background:#FCE7C8;color:#8A3E0C;font-size:30px">8</div>
+<div class="box" style="left:404px;top:367px;width:84px;height:84px;background:#FCE7C8;color:#8A3E0C;font-size:30px">9</div>
+<div class="box" style="left:496px;top:367px;width:84px;height:84px;background:#E6E7E1;color:#16211F;font-size:30px">10</div>
+<div class="box" style="left:128px;top:459px;width:84px;height:84px;background:#E6E7E1;color:#16211F;font-size:30px">11</div>
+<div class="box" style="left:220px;top:459px;width:84px;height:84px;background:#FCE7C8;color:#8A3E0C;font-size:30px">12</div>
+<div class="box" style="left:312px;top:459px;width:84px;height:84px;background:#FCE7C8;color:#8A3E0C;font-size:30px">13</div>
+<div class="box" style="left:404px;top:459px;width:84px;height:84px;background:#0B5F56;color:#FFFFFF;font-size:30px">14</div>
+<div class="box" style="left:496px;top:459px;width:84px;height:84px;background:#E6E7E1;color:#16211F;font-size:30px">15</div>
+<p class="t" style="left:128px;top:575px;width:470px;font-size:28px;color:#0B5F56;text-align:left">pixel 14 has just arrived</p>
+<div class="box" style="left:720px;top:275px;width:380px;height:84px;background:#DCE6FA;color:#1D4ED8;font-size:27px">Row memories give</div>
+<p class="t" style="left:1125px;top:295px;width:667px;font-size:28px;color:#16211F;text-align:left">column 3 of the two rows above: 4 and 9</p>
+<div class="box" style="left:720px;top:375px;width:380px;height:84px;background:#FCE7C8;color:#8A3E0C;font-size:27px">The window shifts left</div>
+<p class="t" style="left:1125px;top:395px;width:667px;font-size:28px;color:#16211F;text-align:left">columns 1 and 2 were already there</p>
+<div class="box" style="left:720px;top:475px;width:380px;height:84px;background:#D5EDE4;color:#0B5F56;font-size:27px">Now under the filter</div>
+<p class="t" style="left:1125px;top:495px;width:667px;font-size:28px;color:#16211F;text-align:left">2 3 4, then 7 8 9, then 12 13 14</p>
+<div class="box" style="left:720px;top:575px;width:380px;height:84px;background:#E6E7E1;color:#16211F;font-size:27px">The memories update</div>
+<p class="t" style="left:1125px;top:595px;width:667px;font-size:28px;color:#16211F;text-align:left">column 3 now holds 9 and 14, ready for the next row</p>
+<p class="t" style="left:128px;top:720px;width:1664px;font-size:32px;color:#16211F;text-align:left">Nothing leaves until row 2, column 2, when the first full patch exists. A picture H high and W wide gives (H − 2) × (W − 2) sums.</p>
+<p class="t" style="left:128px;top:840px;width:1664px;font-size:32px;color:#16211F;text-align:left">In the last columns of a row the window is complete. In the first two columns of the next row it is not, so the unit must stay silent.</p>
+<div class="pg"></div>
+<aside>Rows and columns count from 0. Pixel 14 is row 2, column 3. The orange pixels and pixel 14 are the 3 x 3 patch.
+The usual bug is at the edge: in column 0 of a new row the window still holds the end of the previous row. The numbers look plausible and are wrong. The checker's 5-wide picture catches it.
+Memory needed: 2 x W pixels plus 9 in the window.</aside>
+</section>

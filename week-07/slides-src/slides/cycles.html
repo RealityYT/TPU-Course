@@ -1,0 +1,18 @@
+<section id="cycles">
+<h2>Measured in cycles, the gain is 3 times and not 8</h2>
+<svg class="fig" xmlns="http://www.w3.org/2000/svg" aria-label="Measured in cycles, the gain is 3 times and not 8" style="left:0px;top:0px" width="1920" height="1080" viewBox="0 0 1920 1080"><rect x="128" y="275" width="1200" height="56" rx="3" fill="#B9BFBB"/><rect x="128" y="345" width="19" height="56" rx="3" fill="#A61B1B"/><rect x="147" y="345" width="133" height="56" rx="3" fill="#0B5F56"/><rect x="128" y="510" width="1200" height="56" rx="3" fill="#B9BFBB"/><rect x="128" y="580" width="267" height="56" rx="3" fill="#A61B1B"/><rect x="395" y="580" width="134" height="56" rx="3" fill="#0B5F56"/><rect x="128" y="690" width="32" height="32" rx="3" fill="#A61B1B"/><rect x="640" y="690" width="32" height="32" rx="3" fill="#0B5F56"/></svg>
+<p class="t" style="left:128px;top:225px;width:800px;font-size:30px;color:#16211F;text-align:left"><b>Multiply-adds</b></p>
+<p class="t" style="left:1345px;top:283px;width:440px;font-size:28px;color:#16211F;text-align:left">ordinary: 3,612,672</p>
+<p class="t" style="left:300px;top:353px;width:700px;font-size:28px;color:#16211F;text-align:left">split: 457,856, <b>7.9 times fewer</b></p>
+<p class="t" style="left:128px;top:460px;width:800px;font-size:30px;color:#16211F;text-align:left"><b>Cycles</b></p>
+<p class="t" style="left:1345px;top:518px;width:440px;font-size:28px;color:#16211F;text-align:left">ordinary: 56,470</p>
+<p class="t" style="left:550px;top:588px;width:700px;font-size:28px;color:#16211F;text-align:left">split: 18,860, <b>3.0 times fewer</b></p>
+<p class="t" style="left:175px;top:686px;width:400px;font-size:28px;color:#16211F;text-align:left">depthwise step, 7% busy</p>
+<p class="t" style="left:687px;top:686px;width:500px;font-size:28px;color:#16211F;text-align:left">pointwise step, 100% busy</p>
+<p class="t" style="left:128px;top:780px;width:1664px;font-size:32px;color:#16211F;text-align:left">The depthwise step has an eighth of the arithmetic of the split version, and takes <b>two thirds of its time</b>.</p>
+<p class="foot">8 × 8 grid, 14 × 14 positions, 32 to 64 channels. From Lab 7, Part A</p>
+<div class="pg"></div>
+<aside>Ordinary 56,470 cycles, depthwise 12,566, pointwise 6,294, each run as its own job. 12,566 / 18,860 = 67%. 56,448 / 457,856 = 12%.
+The split is still faster here. On a larger grid the picture changes: at 16 x 16 the ordinary layer takes 14,158 cycles and the split 6,318 + 1,614 = 7,932, so the gain is only 1.8 times.
+A bigger grid speeds up everything except the depthwise step, which barely fills one column whatever the size.</aside>
+</section>

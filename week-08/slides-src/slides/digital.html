@@ -1,0 +1,28 @@
+<section id="digital">
+<h2>The digital way: put adders in the memory</h2>
+<svg class="fig" xmlns="http://www.w3.org/2000/svg" aria-label="The digital way: put adders in the memory" style="left:0px;top:0px" width="1920" height="1080" viewBox="0 0 1920 1080"><path d="M432 317 L540 317" fill="none" stroke="#16211F" stroke-width="4"/><path d="M556 317 L540 308 L540 326 Z" fill="#16211F"/><path d="M744 317 L850 317 L850 455 L940 455" fill="none" stroke="#16211F" stroke-width="3"/><path d="M956 455 L940 446 L940 464 Z" fill="#16211F"/><path d="M432 412 L540 412" fill="none" stroke="#16211F" stroke-width="4"/><path d="M556 412 L540 403 L540 421 Z" fill="#16211F"/><path d="M744 412 L850 412 L850 455 L940 455" fill="none" stroke="#16211F" stroke-width="3"/><path d="M956 455 L940 446 L940 464 Z" fill="#16211F"/><path d="M432 507 L540 507" fill="none" stroke="#16211F" stroke-width="4"/><path d="M556 507 L540 498 L540 516 Z" fill="#16211F"/><path d="M744 507 L850 507 L850 455 L940 455" fill="none" stroke="#16211F" stroke-width="3"/><path d="M956 455 L940 446 L940 464 Z" fill="#16211F"/><path d="M432 602 L540 602" fill="none" stroke="#16211F" stroke-width="4"/><path d="M556 602 L540 593 L540 611 Z" fill="#16211F"/><path d="M744 602 L850 602 L850 455 L940 455" fill="none" stroke="#16211F" stroke-width="3"/><path d="M956 455 L940 446 L940 464 Z" fill="#16211F"/><path d="M1204 455 L1380 455" fill="none" stroke="#16211F" stroke-width="4"/><path d="M1396 455 L1380 446 L1380 464 Z" fill="#16211F"/></svg>
+<p class="t" style="left:128px;top:230px;width:330px;font-size:26px;color:#16211F;text-align:left">weights, in memory cells</p>
+<p class="t" style="left:560px;top:230px;width:260px;font-size:26px;color:#16211F;text-align:left">one AND per bit</p>
+<p class="t" style="left:960px;top:230px;width:300px;font-size:26px;color:#16211F;text-align:left">adder tree</p>
+<p class="t" style="left:1400px;top:230px;width:392px;font-size:26px;color:#16211F;text-align:left">shift and add</p>
+<div class="box" style="left:128px;top:280px;width:300px;height:74px;background:#D5EDE4;color:#0B5F56;font-size:26px">weight 1: 8 bits</div>
+<div class="box" style="left:560px;top:280px;width:180px;height:74px;background:#E6E7E1;color:#16211F;font-size:28px">AND</div>
+<p class="t" style="left:560px;top:354px;width:190px;font-size:20px;color:#16211F;text-align:left"></p>
+<div class="box" style="left:128px;top:375px;width:300px;height:74px;background:#D5EDE4;color:#0B5F56;font-size:26px">weight 2: 8 bits</div>
+<div class="box" style="left:560px;top:375px;width:180px;height:74px;background:#E6E7E1;color:#16211F;font-size:28px">AND</div>
+<p class="t" style="left:560px;top:449px;width:190px;font-size:20px;color:#16211F;text-align:left"></p>
+<div class="box" style="left:128px;top:470px;width:300px;height:74px;background:#D5EDE4;color:#0B5F56;font-size:26px">weight 3: 8 bits</div>
+<div class="box" style="left:560px;top:470px;width:180px;height:74px;background:#E6E7E1;color:#16211F;font-size:28px">AND</div>
+<p class="t" style="left:560px;top:544px;width:190px;font-size:20px;color:#16211F;text-align:left"></p>
+<div class="box" style="left:128px;top:565px;width:300px;height:74px;background:#D5EDE4;color:#0B5F56;font-size:26px">weight 4: 8 bits</div>
+<div class="box" style="left:560px;top:565px;width:180px;height:74px;background:#E6E7E1;color:#16211F;font-size:28px">AND</div>
+<p class="t" style="left:560px;top:639px;width:190px;font-size:20px;color:#16211F;text-align:left"></p>
+<div class="box" style="left:960px;top:390px;width:240px;height:130px;background:#0B5F56;color:#FFFFFF;font-size:44px">+</div>
+<div class="box" style="left:1400px;top:390px;width:392px;height:130px;background:#FCE7C8;color:#8A3E0C;font-size:28px">running sum × 2, plus the new one</div>
+<p class="t" style="left:128px;top:690px;width:1664px;font-size:32px;color:#16211F;text-align:left">Inputs still arrive one bit per cycle, and each bit gates a whole weight. But the sum is made by ordinary adders, so it is <b>exact</b>, and no converter is needed.</p>
+<p class="t" style="left:128px;top:820px;width:1664px;font-size:32px;color:#16211F;text-align:left">It holds fewer weights in the same area than analog, and needs no special devices. You build this unit in Lab 8, Part C.</p>
+<div class="pg"></div>
+<aside>Each AND takes the current bit of one input and a whole weight. The adder tree adds all rows in the same cycle.
+The reason it saves energy: the weights never leave the array over long shared wires, and there is no full multiplier.
+On your FPGA the weights sit in flip-flops, so you can test the function but not the energy or density claims. Those depend on a custom memory layout.</aside>
+</section>

@@ -1,0 +1,17 @@
+<section id="distil">
+<h2>Distillation: a small network learns from a big one</h2>
+<svg class="fig" xmlns="http://www.w3.org/2000/svg" aria-label="Distillation: a small network learns from a big one" style="left:0px;top:0px" width="1920" height="1080" viewBox="0 0 1920 1080"><path d="M352 460 L450 460 L450 335 L540 335" fill="none" stroke="#16211F" stroke-width="4"/><path d="M556 335 L540 326 L540 344 Z" fill="#16211F"/><path d="M352 460 L450 460 L450 595 L540 595" fill="none" stroke="#16211F" stroke-width="4"/><path d="M556 595 L540 586 L540 604 Z" fill="#16211F"/><path d="M904 335 L984 335" fill="none" stroke="#16211F" stroke-width="4"/><path d="M1000 335 L984 326 L984 344 Z" fill="#16211F"/><rect x="1020" y="297" width="56" height="93" rx="3" fill="#0B5F56"/><rect x="1090" y="345" width="56" height="45" rx="3" fill="#0B5F56"/><rect x="1160" y="378" width="56" height="12" rx="3" fill="#0B5F56"/><path d="M904 595 L984 595" fill="none" stroke="#16211F" stroke-width="4"/><path d="M1000 595 L984 586 L984 604 Z" fill="#16211F"/><rect x="1020" y="582" width="56" height="68" rx="3" fill="#5FA596"/><rect x="1090" y="620" width="56" height="30" rx="3" fill="#5FA596"/><rect x="1160" y="598" width="56" height="52" rx="3" fill="#5FA596"/><path d="M1240 335 L1490 335 L1490 380" fill="none" stroke="#16211F" stroke-width="4"/><path d="M1490 396 L1481 380 L1499 380 Z" fill="#16211F"/><path d="M1240 595 L1490 595 L1490 540" fill="none" stroke="#16211F" stroke-width="4"/><path d="M1490 524 L1499 540 L1481 540 Z" fill="#16211F"/><path d="M1594 460 L1700 460 L1700 740 L730 740 L730 680" fill="none" stroke="#8A3E0C" stroke-width="4"/><path d="M730 664 L739 680 L721 680 Z" fill="#8A3E0C"/></svg>
+<div class="box" style="left:128px;top:400px;width:220px;height:120px;background:#DCE6FA;color:#1D4ED8;font-size:27px"><b>picture</b><br>no label needed</div>
+<div class="box" style="left:560px;top:270px;width:340px;height:130px;background:#0B5F56;color:#FFFFFF;font-size:30px"><b>Teacher</b><br>big, already trained</div>
+<div class="box" style="left:560px;top:530px;width:340px;height:130px;background:#D5EDE4;color:#0B5F56;font-size:30px"><b>Student</b><br>small, learning</div>
+<p class="t" style="left:1010px;top:405px;width:230px;font-size:26px;color:#16211F;text-align:center">soft answer</p>
+<p class="t" style="left:1010px;top:662px;width:230px;font-size:26px;color:#16211F;text-align:center">its answer</p>
+<div class="box" style="left:1390px;top:400px;width:200px;height:120px;background:#FCE7C8;color:#8A3E0C;font-size:30px">compare</div>
+<p class="t" style="left:1100px;top:752px;width:500px;font-size:28px;color:#8A3E0C;text-align:center">adjust the student</p>
+<p class="t" style="left:128px;top:830px;width:1664px;font-size:32px;color:#16211F;text-align:left">The teacher labels as many pictures as you like, and says more than “it is a 3”: it says how much it looked like an 8.</p>
+<p class="foot">Hinton, Vinyals and Dean, 2015</p>
+<div class="pg"></div>
+<aside>The probabilities drawn here are made up to show the idea.
+After training, the teacher is thrown away. Only the student runs on the chip.
+Because no human labels are needed, all your unlabelled data becomes useful. That is the situation in Lab 7, Part C: 500 labelled pictures and 2,500 without labels.</aside>
+</section>

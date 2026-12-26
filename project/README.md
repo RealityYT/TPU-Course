@@ -16,7 +16,7 @@ Assemble your own small TPU v1, run a digit classifier on it, then improve one t
 
 | Idea | What it attacks | How it could fail |
 | --- | --- | --- |
-| Skip weight tiles that are zero (the optional sparsity unit) | wasted multiplies | too few tiles are zero |
+| Skip weight tiles that are zero (optional week 6) | wasted multiplies | too few tiles are zero |
 | Two 8 × 8 grids in place of one 16 × 16 | wasted cells on narrow layers | control gets harder |
 | 4-bit weights | memory for weights | accuracy drops |
 | A better loop order in the compiler (the optional mapping unit) | data movement | the buffer was never the limit |

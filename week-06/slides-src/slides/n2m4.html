@@ -1,0 +1,29 @@
+<section id="n2m4">
+<h2>Two in every four: a middle way that shipped</h2>
+<svg class="fig" xmlns="http://www.w3.org/2000/svg" aria-label="Two in every four: a middle way that shipped" style="left:0px;top:0px" width="1920" height="1080" viewBox="0 0 1920 1080"><path d="M610 333 L684 333" fill="none" stroke="#16211F" stroke-width="4"/><path d="M700 333 L684 324 L684 342 Z" fill="#16211F"/><path d="M1034 522 L1114 522" fill="none" stroke="#16211F" stroke-width="4"/><path d="M1130 522 L1114 513 L1114 531 Z" fill="#16211F"/><path d="M1034 642 L1114 642" fill="none" stroke="#16211F" stroke-width="4"/><path d="M1130 642 L1114 633 L1114 651 Z" fill="#16211F"/><path d="M590 538 L690 538 L690 522 L780 522" fill="none" stroke="#16211F" stroke-width="4"/><path d="M796 522 L780 513 L780 531 Z" fill="#16211F"/><path d="M590 560 L690 560 L690 642 L780 642" fill="none" stroke="#16211F" stroke-width="4"/><path d="M796 642 L780 633 L780 651 Z" fill="#16211F"/></svg>
+<p class="t" style="left:128px;top:235px;width:500px;font-size:28px;color:#16211F;text-align:left">four weights, two kept</p>
+<div class="box" style="left:128px;top:285px;width:106px;height:96px;background:#D5EDE4;color:#0B5F56;font-size:34px">9</div>
+<div class="box" style="left:244px;top:285px;width:106px;height:96px;background:#E6E7E1;color:#16211F;font-size:34px">0</div>
+<div class="box" style="left:360px;top:285px;width:106px;height:96px;background:#E6E7E1;color:#16211F;font-size:34px">0</div>
+<div class="box" style="left:476px;top:285px;width:106px;height:96px;background:#D5EDE4;color:#0B5F56;font-size:34px">−4</div>
+<p class="t" style="left:720px;top:235px;width:500px;font-size:28px;color:#16211F;text-align:left">what is stored</p>
+<div class="box" style="left:720px;top:285px;width:160px;height:96px;background:#D5EDE4;color:#0B5F56;font-size:28px">9, slot 0</div>
+<div class="box" style="left:890px;top:285px;width:170px;height:96px;background:#D5EDE4;color:#0B5F56;font-size:28px">−4, slot 3</div>
+<p class="t" style="left:128px;top:440px;width:500px;font-size:28px;color:#16211F;text-align:left">four inputs</p>
+<div class="box" style="left:128px;top:490px;width:106px;height:96px;background:#DCE6FA;color:#1D4ED8;font-size:32px">a0</div>
+<div class="box" style="left:244px;top:490px;width:106px;height:96px;background:#DCE6FA;color:#1D4ED8;font-size:32px">a1</div>
+<div class="box" style="left:360px;top:490px;width:106px;height:96px;background:#DCE6FA;color:#1D4ED8;font-size:32px">a2</div>
+<div class="box" style="left:476px;top:490px;width:106px;height:96px;background:#DCE6FA;color:#1D4ED8;font-size:32px">a3</div>
+<div class="box" style="left:800px;top:480px;width:230px;height:84px;background:#FCE7C8;color:#8A3E0C;font-size:28px">pick slot 0</div>
+<div class="box" style="left:1134px;top:480px;width:300px;height:84px;background:#0B5F56;color:#FFFFFF;font-size:30px">9 × a0</div>
+<div class="box" style="left:800px;top:600px;width:230px;height:84px;background:#FCE7C8;color:#8A3E0C;font-size:28px">pick slot 3</div>
+<div class="box" style="left:1134px;top:600px;width:300px;height:84px;background:#0B5F56;color:#FFFFFF;font-size:30px">−4 × a3</div>
+<p class="t" style="left:1490px;top:285px;width:302px;font-size:28px;color:#16211F;text-align:left">With 16-bit weights: 36 bits instead of 64 for each group</p>
+<p class="t" style="left:1490px;top:490px;width:302px;font-size:28px;color:#16211F;text-align:left">Two multipliers do the work of four</p>
+<p class="t" style="left:128px;top:760px;width:1664px;font-size:32px;color:#16211F;text-align:left">The multiply runs at up to <b>twice the speed</b>, no lane ever waits for another, and the only new hardware is a four-way choice at each input.</p>
+<p class="foot">NVIDIA GPUs since the A100. Mishra et al., 2021</p>
+<div class="pg"></div>
+<aside>Each kept weight carries a 2-bit slot number. 2 x 16 bits of weight plus 2 x 2 bits of slot is 36, against 4 x 16 = 64. For 8-bit weights it is 20 against 32.
+The work per group is always exactly two multiplies, so everything stays in step. That is the property scattered sparsity lacks.
+The authors report that most networks they tested keep their accuracy after retraining. The gain is close to 2 times for large matrices and smaller for small ones.</aside>
+</section>

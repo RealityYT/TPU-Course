@@ -1,6 +1,6 @@
 # Syllabus: build Google's first TPU
 
-By the end of this course you should be able to build a small version of Google's first-generation TPU (TPU v1) and explain what each part does and why it is there. It takes five weeks, with one lab a week, and then a final project where you assemble the whole chip. The closing lecture compares TPU v1 with the generations that followed.
+By the end of this course you should be able to build a small version of Google's first-generation TPU (TPU v1) and explain what each part does and why it is there. It takes five weeks, with one lab a week, and then a final project where you assemble the whole chip. The closing lecture compares TPU v1 with the generations that followed. Three optional weeks cover the rest of the book.
 
 The structure starts from [MIT 6.5930, Hardware Architecture for Deep Learning](https://csg.csail.mit.edu/6.5930/syllabus.html). The material is written for this course, and MIT's is linked, not copied. This course is not affiliated with MIT.
 
@@ -20,8 +20,11 @@ The structure starts from [MIT 6.5930, Hardware Architecture for Deep Learning](
 | 5 | The compiler (L03 to L06) | Book: Operation Mapping on Specialized Hardware. [TVM](https://arxiv.org/abs/1802.04799) | A compiler | 100 random networks give exact results and three benchmarks meet their cycle limits | Software stack |
 | Final project | Build your TPU | TPU paper, sections 4 and 7 | The whole chip | a chip built from your own parts runs a digit classifier from instructions, and one design change is measured | The whole chip |
 | Closing lecture | TPU generations compared (L07 to L11 as background) | [TPU v2 to Ironwood](https://arxiv.org/pdf/2606.15870); [TPU 8t and 8i](https://cloud.google.com/blog/products/compute/tpu-8t-and-tpu-8i-technical-deep-dive) | None: a section of the project report | you can say what changed in each generation, what it cost, and why | What came next |
+| 6, optional | Sparsity | Book: Sparsity. [TPU v4](https://arxiv.org/abs/2304.01433), the SparseCore sections | Skip the zeros | your unit computes a dot product with no cycle spent on a zero, and eight lanes finish within 5% of the best possible time | None: TPU v1 multiplied every zero |
+| 7, optional | Efficient models | Book: Designing Efficient DNN Models. [MobileNets](https://arxiv.org/abs/1704.04861) | Make the work fit the chip | your cost formulas match the grid, your filter unit takes a pixel every cycle, and a network half the size reaches 92% | None: a change to the network, not the chip |
+| 8, optional | New technologies | Book: Advanced Technologies. [ISAAC](https://users.cs.utah.edu/~rajeev/pubs/isca16.pdf) | Multiply inside a memory | the digit classifier runs on a simulated analog array, and your digital version is exact | None: an alternative to the grid |
 
-Each lab is planned at 8 to 10 hours, and the project at 25 to 40.
+Each lab is planned at 8 to 10 hours, and the project at 25 to 40. Take the optional weeks after the project, or skip them: nothing in the project depends on them.
 
 ## Job skills
 
@@ -61,6 +64,9 @@ What none of them can offer is work on advanced process nodes or with the commer
 | 3 | The rest of the chip; block RAM, ports and banks; the unified buffer and accumulators; arbiters, crossbars and on-chip networks; off-chip weights; Google's six test programs; the roofline; why TPU v1 sat idle |
 | 4 | TPU v1's instructions; hazards; queues and tokens; deadlock; a program followed cycle by cycle |
 | 5 | From network to graph; fusion; tiling and loop order; buffer allocation; scheduling; predicting cycles; one layer compiled by hand |
+| 6 | Where zeros come from; gating and skipping; patterns a grid can use; ways to store sparse rows; a unit that skips; sharing uneven work; when it pays |
+| 7 | What a convolution costs; splitting it in two; why that leaves a grid idle; a filter unit; sizes that fit the grid; teaching a small network with a big one; searching for a network |
+| 8 | Computing next to the memory, inside it, in the sensor and in light; converters; cell errors and wire loss; the digital version; why TPUs still use ordinary cells |
 | Closing | TPU v1 to generation 8: what survived, what changed, and why; where your own design stands |
 
 ## What is scaled down
@@ -82,8 +88,8 @@ The TPU paper does not publish everything. It gives only the main instructions (
 ## How it differs from 6.5930
 
 - Numeric precision comes second, not near the end, because TPU v1 is an 8-bit chip.
-- Sparsity, compute in memory and transformers are optional units, because TPU v1 was not built for them.
+- Sparsity, efficient models and new technologies are optional weeks at the end, because TPU v1 was not built for them. Transformers are an optional unit.
 
 ## Grading
 
-Half is the labs and half is the project. To pass, every lab's checker passes and the project scores 70 of 100.
+Half is the labs and half is the project. To pass, every lab's checker passes and the project scores 70 of 100. The optional weeks are not graded.

@@ -1,0 +1,31 @@
+<section id="gate">
+<h2>Two savings: gating and skipping</h2>
+
+<p class="t" style="left:128px;top:250px;width:1100px;font-size:30px;color:#16211F;text-align:left"><b>No special hardware</b></p>
+<div class="box" style="left:128px;top:300px;width:160px;height:84px;background:#D5EDE4;color:#0B5F56;font-size:28px">useful</div>
+<div class="box" style="left:296px;top:300px;width:160px;height:84px;background:#FBDEDA;color:#A61B1B;font-size:28px">× 0</div>
+<div class="box" style="left:464px;top:300px;width:160px;height:84px;background:#D5EDE4;color:#0B5F56;font-size:28px">useful</div>
+<div class="box" style="left:632px;top:300px;width:160px;height:84px;background:#FBDEDA;color:#A61B1B;font-size:28px">× 0</div>
+<div class="box" style="left:800px;top:300px;width:160px;height:84px;background:#FBDEDA;color:#A61B1B;font-size:28px">× 0</div>
+<div class="box" style="left:968px;top:300px;width:160px;height:84px;background:#D5EDE4;color:#0B5F56;font-size:28px">useful</div>
+<div class="box" style="left:1136px;top:300px;width:160px;height:84px;background:#FBDEDA;color:#A61B1B;font-size:28px">× 0</div>
+<p class="t" style="left:128px;top:430px;width:1100px;font-size:30px;color:#16211F;text-align:left"><b>Gating:</b> hold the multiplier still on a zero</p>
+<div class="box" style="left:128px;top:480px;width:160px;height:84px;background:#D5EDE4;color:#0B5F56;font-size:28px">useful</div>
+<div class="box" style="left:296px;top:480px;width:160px;height:84px;background:#E6E7E1;color:#16211F;font-size:28px">idle</div>
+<div class="box" style="left:464px;top:480px;width:160px;height:84px;background:#D5EDE4;color:#0B5F56;font-size:28px">useful</div>
+<div class="box" style="left:632px;top:480px;width:160px;height:84px;background:#E6E7E1;color:#16211F;font-size:28px">idle</div>
+<div class="box" style="left:800px;top:480px;width:160px;height:84px;background:#E6E7E1;color:#16211F;font-size:28px">idle</div>
+<div class="box" style="left:968px;top:480px;width:160px;height:84px;background:#D5EDE4;color:#0B5F56;font-size:28px">useful</div>
+<div class="box" style="left:1136px;top:480px;width:160px;height:84px;background:#E6E7E1;color:#16211F;font-size:28px">idle</div>
+<p class="t" style="left:128px;top:610px;width:1100px;font-size:30px;color:#16211F;text-align:left"><b>Skipping:</b> never schedule the zero</p>
+<div class="box" style="left:128px;top:660px;width:160px;height:84px;background:#D5EDE4;color:#0B5F56;font-size:28px">useful</div>
+<div class="box" style="left:296px;top:660px;width:160px;height:84px;background:#D5EDE4;color:#0B5F56;font-size:28px">useful</div>
+<div class="box" style="left:464px;top:660px;width:160px;height:84px;background:#D5EDE4;color:#0B5F56;font-size:28px">useful</div>
+<p class="t" style="left:1380px;top:310px;width:412px;font-size:30px;color:#16211F;text-align:left">7 cycles, full energy</p>
+<p class="t" style="left:1380px;top:490px;width:412px;font-size:30px;color:#0B5F56;text-align:left">7 cycles, <b>less energy</b></p>
+<p class="t" style="left:1380px;top:670px;width:412px;font-size:30px;color:#0B5F56;text-align:left"><b>3 cycles</b>, less energy</p>
+<p class="t" style="left:128px;top:820px;width:1664px;font-size:32px;color:#16211F;text-align:left">Gating needs a zero check and an enable. Skipping needs to know where the next useful pair is, which takes far more hardware.</p>
+<div class="pg"></div>
+<aside>The input has three useful pairs out of seven. Gating leaves the schedule alone, so it fits a systolic grid without changing anything else. You build it in Lab 6, Part A.
+Skipping changes which cycle each value arrives in. In a systolic grid the cells depend on every neighbour being in step, so one cell cannot run ahead. That is the central conflict of this week.</aside>
+</section>

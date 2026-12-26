@@ -1,0 +1,33 @@
+{
+ "title": "Week 6: Sparsity",
+ "order": [
+  "title",
+  "where",
+  "relu",
+  "prune",
+  "gate",
+  "tiles",
+  "patterns",
+  "n2m4",
+  "reorder",
+  "formats",
+  "storage",
+  "intersect",
+  "slot",
+  "unit",
+  "uneven",
+  "balance",
+  "chips",
+  "breakeven",
+  "tpu1",
+  "embed",
+  "moe",
+  "lab",
+  "check",
+  "sources"
+ ],
+ "fonts": [
+  "https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap",
+  "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap"
+ ]
+}

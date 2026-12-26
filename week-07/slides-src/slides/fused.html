@@ -1,0 +1,19 @@
+<section id="fused">
+<h2>Fix 2: change the network to suit the grid</h2>
+<svg class="fig" xmlns="http://www.w3.org/2000/svg" aria-label="Fix 2: change the network to suit the grid" style="left:0px;top:0px" width="1920" height="1080" viewBox="0 0 1920 1080"><path d="M408 368 L408 385" fill="none" stroke="#16211F" stroke-width="4"/><path d="M408 401 L399 385 L417 385 Z" fill="#16211F"/><path d="M408 493 L408 510" fill="none" stroke="#16211F" stroke-width="4"/><path d="M408 526 L399 510 L417 510 Z" fill="#16211F"/><path d="M1290 368 L1290 385" fill="none" stroke="#16211F" stroke-width="4"/><path d="M1290 401 L1281 385 L1299 385 Z" fill="#16211F"/></svg>
+<p class="t" style="left:128px;top:225px;width:780px;font-size:30px;color:#16211F;text-align:left"><b>Made for phone CPUs</b></p>
+<p class="t" style="left:1010px;top:225px;width:780px;font-size:30px;color:#16211F;text-align:left"><b>Made for the Edge TPU</b>, early layers</p>
+<div class="box" style="left:128px;top:280px;width:560px;height:84px;background:#D5EDE4;color:#0B5F56;font-size:28px">1 × 1: more channels</div>
+<div class="box" style="left:128px;top:405px;width:560px;height:84px;background:#FBDEDA;color:#A61B1B;font-size:28px">3 × 3 depthwise</div>
+<div class="box" style="left:128px;top:530px;width:560px;height:84px;background:#D5EDE4;color:#0B5F56;font-size:28px">1 × 1: fewer channels</div>
+<div class="box" style="left:1010px;top:280px;width:560px;height:84px;background:#D5EDE4;color:#0B5F56;font-size:28px">3 × 3 ordinary: more channels</div>
+<div class="box" style="left:1010px;top:405px;width:560px;height:84px;background:#D5EDE4;color:#0B5F56;font-size:28px">1 × 1: fewer channels</div>
+<p class="t" style="left:1600px;top:290px;width:192px;font-size:28px;color:#16211F;text-align:left">more arithmetic, busier grid</p>
+<p class="t" style="left:128px;top:690px;width:1664px;font-size:32px;color:#16211F;text-align:left">Google let a search program choose between the two kinds of block, using times from the real chip. It picked ordinary convolutions for much of the early network.</p>
+<p class="t" style="left:128px;top:820px;width:1664px;font-size:32px;color:#16211F;text-align:left">The smallest result was more accurate than ResNet-50 and ran <b>10 times faster</b> on the Edge TPU.</p>
+<p class="foot">Gupta and Tan, 2019</p>
+<div class="pg"></div>
+<aside>The right-hand block merges the first two steps into one ordinary convolution. It has more weights and more multiply-adds, but no depthwise step.
+It pays in the early layers, where there are few channels, so the ordinary convolution is not too large. Later, with hundreds of channels, the split version wins again.
+The Edge TPU is Google's small chip for devices. It is a different design from the data center TPUs.</aside>
+</section>

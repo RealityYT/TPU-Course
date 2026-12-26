@@ -1,0 +1,20 @@
+<section id="breakeven">
+<h2>When does skipping pay?</h2>
+<svg class="fig" xmlns="http://www.w3.org/2000/svg" aria-label="When does skipping pay?" style="left:0px;top:0px" width="1920" height="1080" viewBox="0 0 1920 1080"><path d="M250 270 L250 780 L1010 780" fill="none" stroke="#16211F" stroke-width="3"/><path d="M250 600 L1010 600" fill="none" stroke="#8A3E0C" stroke-width="5"/><path d="M250 780 L1010 330" fill="none" stroke="#0B5F56" stroke-width="5"/><path d="M554.0 780 L554.0 600" fill="none" stroke="#A61B1B" stroke-width="3" stroke-dasharray="10 8"/></svg>
+<p class="t" style="left:780px;top:610px;width:240px;font-size:28px;color:#8A3E0C;text-align:right">dense: 1</p>
+<p class="t" style="left:590px;top:310px;width:290px;font-size:28px;color:#0B5F56;text-align:right">sparse: 2.5 × d</p>
+<p class="t" style="left:210px;top:790px;width:80px;font-size:24px;color:#16211F;text-align:center">0%</p>
+<p class="t" style="left:362px;top:790px;width:80px;font-size:24px;color:#16211F;text-align:center">20%</p>
+<p class="t" style="left:514px;top:790px;width:80px;font-size:24px;color:#16211F;text-align:center">40%</p>
+<p class="t" style="left:666px;top:790px;width:80px;font-size:24px;color:#16211F;text-align:center">60%</p>
+<p class="t" style="left:818px;top:790px;width:80px;font-size:24px;color:#16211F;text-align:center">80%</p>
+<p class="t" style="left:970px;top:790px;width:80px;font-size:24px;color:#16211F;text-align:center">100%</p>
+<p class="t" style="left:250px;top:830px;width:760px;font-size:26px;color:#16211F;text-align:center">share of useful pairs, d</p>
+<p class="t" style="left:128px;top:235px;width:300px;font-size:26px;color:#16211F;text-align:left">cost</p>
+<p class="t" style="left:1100px;top:270px;width:692px;font-size:30px;color:#16211F;text-align:left">A simple model: a sparse unit does only the useful share d of the work, but each step costs more.</p>
+<p class="t" style="left:1100px;top:420px;width:692px;font-size:30px;color:#16211F;text-align:left">Suppose the masks, counters and waiting add 150%. Then a step costs 2.5, and sparse wins only below <b>d = 40%</b>.</p>
+<p class="t" style="left:1100px;top:610px;width:692px;font-size:30px;color:#16211F;text-align:left">A sparse unit also runs <b>slower than a dense one on dense data</b>. If your networks change every year, that is a risk.</p>
+<div class="pg"></div>
+<aside>1 / 2.5 = 0.4. The 150% is an example to show how the reasoning goes, not a measurement. In your lab, you can measure it: compare the lookup tables in your sparse unit with those in a plain multiply-accumulate unit.
+The model leaves out memory traffic. If the bottleneck is off-chip bandwidth, storing weights compressed can pay even when skipping multiplies does not.</aside>
+</section>

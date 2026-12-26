@@ -1,0 +1,42 @@
+<section id="formats">
+<h2>Three ways to write down a sparse row</h2>
+
+<p class="t" style="left:128px;top:268px;width:200px;font-size:28px;color:#16211F;text-align:left">the row</p>
+<div class="box" style="left:400px;top:250px;width:110px;height:80px;background:#E6E7E1;color:#16211F;font-size:32px">0</div>
+<p class="t" style="left:400px;top:334px;width:110px;font-size:22px;color:#5B6663;text-align:center">0</p>
+<div class="box" style="left:520px;top:250px;width:110px;height:80px;background:#E6E7E1;color:#16211F;font-size:32px">0</div>
+<p class="t" style="left:520px;top:334px;width:110px;font-size:22px;color:#5B6663;text-align:center">1</p>
+<div class="box" style="left:640px;top:250px;width:110px;height:80px;background:#D5EDE4;color:#0B5F56;font-size:32px">5</div>
+<p class="t" style="left:640px;top:334px;width:110px;font-size:22px;color:#5B6663;text-align:center">2</p>
+<div class="box" style="left:760px;top:250px;width:110px;height:80px;background:#E6E7E1;color:#16211F;font-size:32px">0</div>
+<p class="t" style="left:760px;top:334px;width:110px;font-size:22px;color:#5B6663;text-align:center">3</p>
+<div class="box" style="left:880px;top:250px;width:110px;height:80px;background:#E6E7E1;color:#16211F;font-size:32px">0</div>
+<p class="t" style="left:880px;top:334px;width:110px;font-size:22px;color:#5B6663;text-align:center">4</p>
+<div class="box" style="left:1000px;top:250px;width:110px;height:80px;background:#E6E7E1;color:#16211F;font-size:32px">0</div>
+<p class="t" style="left:1000px;top:334px;width:110px;font-size:22px;color:#5B6663;text-align:center">5</p>
+<div class="box" style="left:1120px;top:250px;width:110px;height:80px;background:#D5EDE4;color:#0B5F56;font-size:32px">−2</div>
+<p class="t" style="left:1120px;top:334px;width:110px;font-size:22px;color:#5B6663;text-align:center">6</p>
+<div class="box" style="left:1240px;top:250px;width:110px;height:80px;background:#E6E7E1;color:#16211F;font-size:32px">0</div>
+<p class="t" style="left:1240px;top:334px;width:110px;font-size:22px;color:#5B6663;text-align:center">7</p>
+<p class="t" style="left:128px;top:430px;width:260px;font-size:30px;color:#16211F;text-align:left"><b>Bitmask</b></p>
+<div class="box" style="left:400px;top:410px;width:110px;height:70px;background:#FFFFFF;color:#16211F;font-size:30px">0</div>
+<div class="box" style="left:520px;top:410px;width:110px;height:70px;background:#FFFFFF;color:#16211F;font-size:30px">0</div>
+<div class="box" style="left:640px;top:410px;width:110px;height:70px;background:#DCE6FA;color:#1D4ED8;font-size:30px">1</div>
+<div class="box" style="left:760px;top:410px;width:110px;height:70px;background:#FFFFFF;color:#16211F;font-size:30px">0</div>
+<div class="box" style="left:880px;top:410px;width:110px;height:70px;background:#FFFFFF;color:#16211F;font-size:30px">0</div>
+<div class="box" style="left:1000px;top:410px;width:110px;height:70px;background:#FFFFFF;color:#16211F;font-size:30px">0</div>
+<div class="box" style="left:1120px;top:410px;width:110px;height:70px;background:#DCE6FA;color:#1D4ED8;font-size:30px">1</div>
+<div class="box" style="left:1240px;top:410px;width:110px;height:70px;background:#FFFFFF;color:#16211F;font-size:30px">0</div>
+<div class="box" style="left:1400px;top:410px;width:180px;height:70px;background:#D5EDE4;color:#0B5F56;font-size:30px">5, −2</div>
+<p class="t" style="left:128px;top:550px;width:260px;font-size:30px;color:#16211F;text-align:left"><b>Positions</b></p>
+<div class="box" style="left:400px;top:530px;width:230px;height:70px;background:#D5EDE4;color:#0B5F56;font-size:30px">at 2: 5</div>
+<div class="box" style="left:640px;top:530px;width:230px;height:70px;background:#D5EDE4;color:#0B5F56;font-size:30px">at 6: −2</div>
+<p class="t" style="left:128px;top:670px;width:260px;font-size:30px;color:#16211F;text-align:left"><b>Run lengths</b></p>
+<div class="box" style="left:400px;top:650px;width:330px;height:70px;background:#D5EDE4;color:#0B5F56;font-size:30px">skip 2, then 5</div>
+<div class="box" style="left:740px;top:650px;width:330px;height:70px;background:#D5EDE4;color:#0B5F56;font-size:30px">skip 3, then −2</div>
+<p class="t" style="left:128px;top:790px;width:1664px;font-size:32px;color:#16211F;text-align:left">All three hold the same row. They differ in how much the bookkeeping costs, and in how fast hardware can find a given element.</p>
+<div class="pg"></div>
+<aside>Bitmask: one bit per element whether it is zero or not, then the nonzero values in order. Hardware can look at many elements at once.
+Positions: store the index beside each value. Cheap when almost everything is zero. The compressed sparse row format, common in software, works this way and adds a pointer to the start of each row.
+Run lengths: how many zeros to skip before the next value. Compact, but you must read it from the start, so you cannot jump to element 6.</aside>
+</section>

@@ -1,0 +1,14 @@
+<section id="tpu1">
+<h2>What TPU v1 did about zeros</h2>
+
+<div class="box" style="left:128px;top:260px;width:1664px;height:150px;background:#0B5F56;color:#FFFFFF;font-size:40px"><b>Nothing.</b> The grid multiplies every zero.</div>
+<p class="t" style="left:128px;top:460px;width:800px;font-size:32px;color:#16211F;text-align:left"><b>Why it made sense</b></p>
+<p class="t" style="left:128px;top:520px;width:780px;font-size:30px;color:#16211F;text-align:left">The chip had to be finished quickly. The authors say support for sparsity was left out to save time, and that it would have high priority in later designs.</p>
+<p class="t" style="left:1000px;top:460px;width:790px;font-size:32px;color:#16211F;text-align:left"><b>Why it is hard to add</b></p>
+<p class="t" style="left:1000px;top:520px;width:790px;font-size:30px;color:#16211F;text-align:left">Every cell passes values to its neighbour on every cycle. That lockstep is what makes the cells tiny, and it is what skipping breaks.</p>
+<p class="t" style="left:128px;top:770px;width:1664px;font-size:32px;color:#16211F;text-align:left">Later TPUs kept their dense grids. Their answer to sparsity is a separate unit for a different job, on the next slide.</p>
+<p class="foot">Jouppi et al., 2017</p>
+<div class="pg"></div>
+<aside>TPU v1 went from start to data center in about 15 months. A dense systolic grid is simple to design and to check, and it suits the fully connected and recurrent networks that made up most of Google's work then.
+Nothing Google has published describes the grids of later TPUs skipping zeros inside a matrix multiply.</aside>
+</section>

@@ -1,0 +1,21 @@
+<section id="sensor">
+<h2>Inside the sensor: compute before converting</h2>
+<svg class="fig" xmlns="http://www.w3.org/2000/svg" aria-label="Inside the sensor: compute before converting" style="left:0px;top:0px" width="1920" height="1080" viewBox="0 0 1920 1080"><path d="M502 320 L533 320" fill="none" stroke="#16211F" stroke-width="4"/><path d="M549 320 L533 311 L533 329 Z" fill="#16211F"/><path d="M927 320 L958 320" fill="none" stroke="#16211F" stroke-width="4"/><path d="M974 320 L958 311 L958 329 Z" fill="#16211F"/><path d="M1352 320 L1383 320" fill="none" stroke="#16211F" stroke-width="4"/><path d="M1399 320 L1383 311 L1383 329 Z" fill="#16211F"/><path d="M502 550 L533 550" fill="none" stroke="#16211F" stroke-width="4"/><path d="M549 550 L533 541 L533 559 Z" fill="#16211F"/><path d="M927 550 L958 550" fill="none" stroke="#16211F" stroke-width="4"/><path d="M974 550 L958 541 L958 559 Z" fill="#16211F"/><path d="M1352 550 L1383 550" fill="none" stroke="#16211F" stroke-width="4"/><path d="M1399 550 L1383 541 L1383 559 Z" fill="#16211F"/></svg>
+<p class="t" style="left:128px;top:225px;width:500px;font-size:30px;color:#16211F;text-align:left"><b>Usual</b></p>
+<div class="box" style="left:128px;top:270px;width:370px;height:100px;background:#DCE6FA;color:#1D4ED8;font-size:29px">pixels</div>
+<div class="box" style="left:553px;top:270px;width:370px;height:100px;background:#FBDEDA;color:#A61B1B;font-size:29px">convert every pixel</div>
+<div class="box" style="left:978px;top:270px;width:370px;height:100px;background:#FBDEDA;color:#A61B1B;font-size:29px">send the whole picture</div>
+<div class="box" style="left:1403px;top:270px;width:370px;height:100px;background:#D5EDE4;color:#0B5F56;font-size:29px">first layer</div>
+<p class="t" style="left:128px;top:455px;width:500px;font-size:30px;color:#16211F;text-align:left"><b>In the sensor</b></p>
+<div class="box" style="left:128px;top:500px;width:370px;height:100px;background:#DCE6FA;color:#1D4ED8;font-size:29px">pixels</div>
+<div class="box" style="left:553px;top:500px;width:370px;height:100px;background:#D5EDE4;color:#0B5F56;font-size:29px">first layer, in analog</div>
+<div class="box" style="left:978px;top:500px;width:370px;height:100px;background:#FCE7C8;color:#8A3E0C;font-size:29px">convert fewer values</div>
+<div class="box" style="left:1403px;top:500px;width:370px;height:100px;background:#FCE7C8;color:#8A3E0C;font-size:29px">send a summary</div>
+<p class="t" style="left:128px;top:670px;width:1664px;font-size:32px;color:#16211F;text-align:left">A camera spends much of its power converting pixels to numbers. A test chip that first multiplies and adds in analog needed <b>21 times fewer</b> conversions.</p>
+<p class="t" style="left:128px;top:800px;width:1664px;font-size:32px;color:#16211F;text-align:left">The catch: the first layer is fixed in the hardware, or nearly so, and it shares the noise problems of the previous slides.</p>
+<p class="foot">Survey: Sze et al., 2017</p>
+<div class="pg"></div>
+<aside>RedEye, from 2016, proposed running whole convolution layers this way; its results came from simulation.
+This suits devices that watch all the time and rarely see anything interesting, such as a doorbell.
+It is far from a data center TPU, but it is the same idea: do the work where the data already is.</aside>
+</section>

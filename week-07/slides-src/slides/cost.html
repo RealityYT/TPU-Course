@@ -1,0 +1,18 @@
+<section id="cost">
+<h2>What an ordinary convolution costs</h2>
+
+<div class="box" style="left:128px;top:260px;width:1664px;height:120px;background:#0B5F56;color:#FFFFFF;font-size:36px">multiply-adds = positions × filter size × input channels × output channels</div>
+<div class="box" style="left:128px;top:450px;width:220px;height:120px;background:#DCE6FA;color:#1D4ED8;font-size:30px"><b>14 × 14</b><br>positions</div>
+<div class="box" style="left:418px;top:450px;width:220px;height:120px;background:#FCE7C8;color:#8A3E0C;font-size:30px"><b>3 × 3</b><br>filter</div>
+<p class="t" style="left:348px;top:485px;width:70px;font-size:36px;color:#16211F;text-align:center">×</p>
+<div class="box" style="left:708px;top:450px;width:220px;height:120px;background:#D5EDE4;color:#0B5F56;font-size:30px"><b>32</b><br>inputs</div>
+<p class="t" style="left:638px;top:485px;width:70px;font-size:36px;color:#16211F;text-align:center">×</p>
+<div class="box" style="left:998px;top:450px;width:220px;height:120px;background:#D5EDE4;color:#0B5F56;font-size:30px"><b>64</b><br>outputs</div>
+<p class="t" style="left:928px;top:485px;width:70px;font-size:36px;color:#16211F;text-align:center">×</p>
+<p class="t" style="left:1290px;top:485px;width:502px;font-size:38px;color:#0B5F56;text-align:left">= <b>3,612,672</b></p>
+<p class="t" style="left:128px;top:660px;width:1664px;font-size:32px;color:#16211F;text-align:left">The two channel counts multiply each other. That product is what makes convolutions expensive, and it is what the next idea attacks.</p>
+<p class="t" style="left:128px;top:790px;width:1664px;font-size:32px;color:#16211F;text-align:left">Weights: 9 × 32 × 64 = <b>18,432</b>, each used at all 196 positions.</p>
+<div class="pg"></div>
+<aside>14 x 14 = 196. 196 x 9 = 1,764. Times 32 is 56,448. Times 64 is 3,612,672.
+196 uses of each weight is good news for the grid: that is N, the number of rows in a pass from week 1.</aside>
+</section>

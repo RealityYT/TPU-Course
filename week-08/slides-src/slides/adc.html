@@ -1,0 +1,16 @@
+<section id="adc">
+<h2>Reading a column needs a good converter</h2>
+<svg class="fig" xmlns="http://www.w3.org/2000/svg" aria-label="Reading a column needs a good converter" style="left:0px;top:0px" width="1920" height="1080" viewBox="0 0 1920 1080"><path d="M632 375 L690 375" fill="none" stroke="#16211F" stroke-width="4"/><path d="M706 375 L690 366 L690 384 Z" fill="#16211F"/><path d="M1134 375 L1192 375" fill="none" stroke="#16211F" stroke-width="4"/><path d="M1208 375 L1192 366 L1192 384 Z" fill="#16211F"/></svg>
+<p class="t" style="left:128px;top:225px;width:1664px;font-size:32px;color:#16211F;text-align:left">The current must become a number again. That is the job of an analog-to-digital converter, or <b>ADC</b>.</p>
+<div class="box" style="left:128px;top:320px;width:500px;height:110px;background:#DCE6FA;color:#1D4ED8;font-size:30px">128 rows × largest cell 3</div>
+<div class="box" style="left:710px;top:320px;width:420px;height:110px;background:#D5EDE4;color:#0B5F56;font-size:30px">sums from 0 to 384</div>
+<div class="box" style="left:1212px;top:320px;width:580px;height:110px;background:#FCE7C8;color:#8A3E0C;font-size:30px">385 levels: <b>9 bits</b></div>
+<p class="t" style="left:128px;top:490px;width:1664px;font-size:32px;color:#16211F;text-align:left">A rough rule is that each extra bit <b>doubles</b> the converter’s energy, or worse. Three bits fewer means an eighth of the energy.</p>
+<p class="t" style="left:128px;top:620px;width:1664px;font-size:32px;color:#16211F;text-align:left">Two ways out:</p>
+<p class="t" style="left:128px;top:680px;width:1664px;font-size:32px;color:#16211F;text-align:left">1. Read fewer rows at a time. Smaller sums, but more reads.</p>
+<p class="t" style="left:128px;top:745px;width:1664px;font-size:32px;color:#16211F;text-align:left">2. Use a converter that is too small, and accept that a rare large sum is cut off.</p>
+<div class="pg"></div>
+<aside>2^8 = 256 is too few for 385 levels, 2^9 = 512 is enough.
+The doubling is the rule our lab uses. Real converters follow it only roughly: at low resolution the energy grows more slowly, and at high resolution it grows faster because noise has to be pushed down.
+Way 2 is the same move as clamping in week 2.</aside>
+</section>

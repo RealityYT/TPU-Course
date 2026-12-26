@@ -1,0 +1,28 @@
+<section id="clip">
+<h2>How small can the converter be? The lab measures it</h2>
+<svg class="fig" xmlns="http://www.w3.org/2000/svg" aria-label="How small can the converter be? The lab measures it" style="left:0px;top:0px" width="1920" height="1080" viewBox="0 0 1920 1080"><rect x="200" y="680" width="96" height="40" rx="3" fill="#A61B1B"/><rect x="335" y="680" width="96" height="40" rx="3" fill="#A61B1B"/><rect x="470" y="351" width="96" height="369" rx="3" fill="#8A3E0C"/><rect x="605" y="316" width="96" height="404" rx="3" fill="#0B5F56"/><rect x="740" y="316" width="96" height="404" rx="3" fill="#0B5F56"/><rect x="875" y="316" width="96" height="404" rx="3" fill="#0B5F56"/><rect x="1010" y="316" width="96" height="404" rx="3" fill="#0B5F56"/><path d="M170 720 L1140 720" fill="none" stroke="#16211F" stroke-width="3"/></svg>
+<p class="t" style="left:180px;top:638px;width:136px;font-size:26px;color:#16211F;text-align:center">9.6%</p>
+<p class="t" style="left:180px;top:732px;width:136px;font-size:28px;color:#16211F;text-align:center">3</p>
+<p class="t" style="left:315px;top:638px;width:136px;font-size:26px;color:#16211F;text-align:center">9.6%</p>
+<p class="t" style="left:315px;top:732px;width:136px;font-size:28px;color:#16211F;text-align:center">4</p>
+<p class="t" style="left:450px;top:309px;width:136px;font-size:26px;color:#16211F;text-align:center">87.8%</p>
+<p class="t" style="left:450px;top:732px;width:136px;font-size:28px;color:#16211F;text-align:center">5</p>
+<p class="t" style="left:585px;top:274px;width:136px;font-size:26px;color:#16211F;text-align:center">96.3%</p>
+<p class="t" style="left:585px;top:732px;width:136px;font-size:28px;color:#16211F;text-align:center">6</p>
+<p class="t" style="left:720px;top:274px;width:136px;font-size:26px;color:#16211F;text-align:center">96.3%</p>
+<p class="t" style="left:720px;top:732px;width:136px;font-size:28px;color:#16211F;text-align:center">7</p>
+<p class="t" style="left:855px;top:274px;width:136px;font-size:26px;color:#16211F;text-align:center">96.3%</p>
+<p class="t" style="left:855px;top:732px;width:136px;font-size:28px;color:#16211F;text-align:center">8</p>
+<p class="t" style="left:990px;top:274px;width:136px;font-size:26px;color:#16211F;text-align:center">96.3%</p>
+<p class="t" style="left:990px;top:732px;width:136px;font-size:28px;color:#16211F;text-align:center">9</p>
+<p class="t" style="left:170px;top:775px;width:970px;font-size:26px;color:#16211F;text-align:center">converter bits</p>
+<p class="t" style="left:128px;top:225px;width:600px;font-size:26px;color:#16211F;text-align:left">accuracy</p>
+<p class="t" style="left:1240px;top:280px;width:552px;font-size:30px;color:#16211F;text-align:left">The largest possible sum here is 64 × 3 = 192, which would need 8 bits.</p>
+<p class="t" style="left:1240px;top:430px;width:552px;font-size:30px;color:#16211F;text-align:left">6 bits are enough: with real pictures and weights, only 1 sum in 9,000 is above 63.</p>
+<p class="t" style="left:1240px;top:620px;width:552px;font-size:30px;color:#16211F;text-align:left">At 4 bits, 91% of the sums are cut off and the network is guessing.</p>
+<p class="foot">Lab 8: the 8-bit digit network, 64 rows in use, 1,000 pictures, perfect cells</p>
+<div class="pg"></div>
+<aside>10 digits, so guessing gives about 10%.
+Many inputs are zero after ReLU, and each input bit is a 1 only part of the time, so typical column sums are far below the maximum. This is why measured data matters more than the worst case.
+The step from 6 to 5 bits is sudden. When you design with a margin like this, find the edge and stay one bit away from it if you can afford to.</aside>
+</section>

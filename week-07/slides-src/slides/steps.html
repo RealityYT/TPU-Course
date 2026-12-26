@@ -1,0 +1,30 @@
+<section id="steps">
+<h2>A grid sees network sizes in steps</h2>
+<svg class="fig" xmlns="http://www.w3.org/2000/svg" aria-label="A grid sees network sizes in steps" style="left:0px;top:0px" width="1920" height="1080" viewBox="0 0 1920 1080"><path d="M230 270 L230 740 L1080 740" fill="none" stroke="#16211F" stroke-width="3"/><rect x="302" y="540" width="48" height="200" rx="3" fill="#DCE6FA"/><rect x="398" y="540" width="48" height="200" rx="3" fill="#DCE6FA"/><rect x="494" y="540" width="48" height="200" rx="3" fill="#DCE6FA"/><rect x="590" y="540" width="48" height="200" rx="3" fill="#DCE6FA"/><rect x="686" y="340" width="48" height="400" rx="3" fill="#FCE7C8"/><rect x="782" y="340" width="48" height="400" rx="3" fill="#FCE7C8"/><rect x="974" y="340" width="48" height="400" rx="3" fill="#FCE7C8"/></svg>
+<p class="t" style="left:286px;top:748px;width:80px;font-size:26px;color:#16211F;text-align:center">2</p>
+<p class="t" style="left:281px;top:496px;width:90px;font-size:26px;color:#0B5F56;text-align:center">54%</p>
+<p class="t" style="left:382px;top:748px;width:80px;font-size:26px;color:#16211F;text-align:center">4</p>
+<p class="t" style="left:377px;top:496px;width:90px;font-size:26px;color:#0B5F56;text-align:center">79%</p>
+<p class="t" style="left:478px;top:748px;width:80px;font-size:26px;color:#16211F;text-align:center">6</p>
+<p class="t" style="left:473px;top:496px;width:90px;font-size:26px;color:#0B5F56;text-align:center">91%</p>
+<p class="t" style="left:574px;top:748px;width:80px;font-size:26px;color:#16211F;text-align:center">8</p>
+<p class="t" style="left:569px;top:496px;width:90px;font-size:26px;color:#0B5F56;text-align:center">93%</p>
+<p class="t" style="left:670px;top:748px;width:80px;font-size:26px;color:#16211F;text-align:center">10</p>
+<p class="t" style="left:665px;top:296px;width:90px;font-size:26px;color:#0B5F56;text-align:center">95%</p>
+<p class="t" style="left:766px;top:748px;width:80px;font-size:26px;color:#16211F;text-align:center">12</p>
+<p class="t" style="left:761px;top:296px;width:90px;font-size:26px;color:#0B5F56;text-align:center">96%</p>
+<p class="t" style="left:958px;top:748px;width:80px;font-size:26px;color:#16211F;text-align:center">16</p>
+<p class="t" style="left:953px;top:296px;width:90px;font-size:26px;color:#0B5F56;text-align:center">97%</p>
+<p class="t" style="left:230px;top:788px;width:850px;font-size:26px;color:#16211F;text-align:center">hidden values, H</p>
+<p class="t" style="left:128px;top:225px;width:900px;font-size:26px;color:#16211F;text-align:left">bar height: passes through the grid. Number: accuracy</p>
+<p class="t" style="left:300px;top:600px;width:340px;font-size:28px;color:#1D4ED8;text-align:center">10 passes</p>
+<p class="t" style="left:720px;top:480px;width:300px;font-size:28px;color:#8A3E0C;text-align:center">20 passes</p>
+<p class="t" style="left:1180px;top:280px;width:612px;font-size:30px;color:#16211F;text-align:left">Going from 2 to 8 hidden values costs <b>nothing</b>: the passes are the same.</p>
+<p class="t" style="left:1180px;top:430px;width:612px;font-size:30px;color:#16211F;text-align:left">Going from 8 to 10 <b>doubles</b> the passes for 2 points.</p>
+<p class="t" style="left:1180px;top:580px;width:612px;font-size:30px;color:#16211F;text-align:left">So 8 and 16 are the only sizes worth training here. On TPU v1 the step was 256.</p>
+<p class="foot">Digit network, 64 inputs, H hidden values, 10 outputs, 8 × 8 grid. Average of 4 trainings</p>
+<div class="pg"></div>
+<aside>Passes: the first layer has 64 inputs, so 8 tiles down for every 8 hidden values. The second has H inputs and 10 outputs, so 2 tiles across for every 8 hidden values. 8 + 2 = 10 up to H = 8, and 16 + 4 = 20 up to H = 16.
+This is the rounding up in your week 1 formula. A network designer who does not know the grid size will pick 100 or 1,000 and waste part of the last tile.
+The accuracies come from training the lab's network from scratch on 3,000 labelled pictures, four times per size.</aside>
+</section>

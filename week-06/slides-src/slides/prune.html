@@ -1,0 +1,21 @@
+<section id="prune">
+<h2>Pruning makes zeros on purpose</h2>
+<svg class="fig" xmlns="http://www.w3.org/2000/svg" aria-label="Pruning makes zeros on purpose" style="left:0px;top:0px" width="1920" height="1080" viewBox="0 0 1920 1080"><path d="M626 330 L693 330" fill="none" stroke="#16211F" stroke-width="4"/><path d="M709 330 L693 321 L693 339 Z" fill="#16211F"/><path d="M1211 330 L1278 330" fill="none" stroke="#16211F" stroke-width="4"/><path d="M1294 330 L1278 321 L1278 339 Z" fill="#16211F"/><path d="M1545 404 L1545 470 L960 470 L960 424" fill="none" stroke="#0B5F56" stroke-width="4"/><path d="M960 408 L969 424 L951 424 Z" fill="#0B5F56"/><rect x="468" y="590" width="396" height="52" rx="3" fill="#B9BFBB"/><rect x="468" y="664" width="44" height="52" rx="3" fill="#0B5F56"/><rect x="468" y="738" width="897" height="52" rx="3" fill="#B9BFBB"/><rect x="468" y="812" width="67" height="52" rx="3" fill="#0B5F56"/></svg>
+<div class="box" style="left:128px;top:260px;width:494px;height:140px;background:#DCE6FA;color:#1D4ED8;font-size:30px"><b>Train</b><br>the full network</div>
+<div class="box" style="left:713px;top:260px;width:494px;height:140px;background:#FBDEDA;color:#A61B1B;font-size:30px"><b>Cut</b><br>set the smallest weights to 0</div>
+<div class="box" style="left:1298px;top:260px;width:494px;height:140px;background:#D5EDE4;color:#0B5F56;font-size:30px"><b>Retrain</b><br>the weights that are left</div>
+<p class="t" style="left:1010px;top:484px;width:500px;font-size:28px;color:#0B5F56;text-align:center">repeat, cutting a little more</p>
+<p class="t" style="left:128px;top:596px;width:330px;font-size:28px;color:#16211F;text-align:left">AlexNet before</p>
+<p class="t" style="left:880px;top:594px;width:500px;font-size:28px;color:#16211F;text-align:left"><b>61 million weights</b></p>
+<p class="t" style="left:128px;top:670px;width:330px;font-size:28px;color:#16211F;text-align:left">AlexNet after</p>
+<p class="t" style="left:528px;top:668px;width:500px;font-size:28px;color:#16211F;text-align:left"><b>6.7 million, 9 times fewer</b></p>
+<p class="t" style="left:128px;top:744px;width:330px;font-size:28px;color:#16211F;text-align:left">VGG-16 before</p>
+<p class="t" style="left:1381px;top:742px;width:499px;font-size:28px;color:#16211F;text-align:left"><b>138 million weights</b></p>
+<p class="t" style="left:128px;top:818px;width:330px;font-size:28px;color:#16211F;text-align:left">VGG-16 after</p>
+<p class="t" style="left:551px;top:816px;width:500px;font-size:28px;color:#16211F;text-align:left"><b>10.3 million, 13 times fewer</b></p>
+<p class="foot">Han et al., 2015</p>
+<div class="pg"></div>
+<aside>The paper reports no loss of accuracy on ImageNet at these sizes. Retraining is what makes that possible: cutting the same weights without retraining hurts much sooner.
+Most of the weights removed in these two networks were in the large fully connected layers at the end. Networks designed later to be small, such as MobileNet, have less to cut.
+The 9 and 13 count weights, not time. The next slides show why the time does not fall by the same factor.</aside>
+</section>

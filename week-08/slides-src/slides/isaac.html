@@ -1,0 +1,20 @@
+<section id="isaac">
+<h2>In a full design, the converters dominate</h2>
+
+<p class="t" style="left:128px;top:235px;width:900px;font-size:30px;color:#16211F;text-align:left">Share of one ISAAC tile</p>
+<p class="t" style="left:128px;top:322px;width:130px;font-size:30px;color:#16211F;text-align:left">power</p>
+<div class="box" style="left:270px;top:300px;width:522px;height:90px;background:#FBDEDA;color:#A61B1B;font-size:30px">converters 58%</div>
+<div class="box" style="left:792px;top:300px;width:378px;height:90px;background:#E6E7E1;color:#16211F;font-size:28px">everything else</div>
+<p class="t" style="left:128px;top:452px;width:130px;font-size:30px;color:#16211F;text-align:left">area</p>
+<div class="box" style="left:270px;top:430px;width:279px;height:90px;background:#FBDEDA;color:#A61B1B;font-size:30px">converters 31%</div>
+<div class="box" style="left:549px;top:430px;width:621px;height:90px;background:#E6E7E1;color:#16211F;font-size:28px">everything else</div>
+<p class="t" style="left:1240px;top:290px;width:552px;font-size:30px;color:#16211F;text-align:left">The arrays that do all the multiplying are a small part of “everything else”.</p>
+<p class="t" style="left:1240px;top:430px;width:552px;font-size:30px;color:#16211F;text-align:left">ISAAC uses 128 × 128 arrays, 2-bit cells and 1-bit inputs: the numbers in this lecture.</p>
+<p class="t" style="left:128px;top:610px;width:1664px;font-size:32px;color:#16211F;text-align:left"><b>A neat trick:</b> if a column would give large sums, store 3 − w in place of w. The sums get small, and one subtraction repairs them. That saves one converter bit in every column.</p>
+<p class="t" style="left:128px;top:770px;width:1664px;font-size:32px;color:#16211F;text-align:left">The authors estimated 14.8 times the throughput and 5.5 times less energy than DaDianNao, a digital design of the time.</p>
+<p class="foot">Shafiee et al., ISAAC, 2016. A design study, not a built chip</p>
+<div class="pg"></div>
+<aside>The flipped column: sum of x(3 - w) = 3 times the sum of x, minus the sum of x times w. The sum of x is already being computed for the sign correction.
+Because it is a study made with models, treat the improvement figures as an estimate under the authors' assumptions.
+The lesson that has held up is the first half of the slide. When someone shows you an in-memory design, ask what the converters cost.</aside>
+</section>

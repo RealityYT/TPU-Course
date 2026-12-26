@@ -17,6 +17,9 @@ The structure starts from [MIT 6.5930, Hardware Architecture for Deep Learning](
 | [5](week-05/) | The compiler | [PDF](week-05/slides.pdf), [PowerPoint](week-05/slides.pptx) | [A compiler](week-05/lab/README.md) |
 | [Final project](project/README.md) | Build your TPU | | [Your TPU and the whole stack](project/lab/README.md) |
 | [Closing lecture](closing/) | TPU generations compared | [PDF](closing/slides.pdf), [PowerPoint](closing/slides.pptx) | a section of the project report |
+| [6](week-06/), optional | Sparsity | [PDF](week-06/slides.pdf), [PowerPoint](week-06/slides.pptx) | [Skip the zeros](week-06/lab/README.md) |
+| [7](week-07/), optional | Efficient models | [PDF](week-07/slides.pdf), [PowerPoint](week-07/slides.pptx) | [Make the work fit the chip](week-07/lab/README.md) |
+| [8](week-08/), optional | New technologies | [PDF](week-08/slides.pdf), [PowerPoint](week-08/slides.pptx) | [Multiply inside a memory](week-08/lab/README.md) |
 
 ## How to work through a week
 
@@ -25,11 +28,11 @@ The structure starts from [MIT 6.5930, Hardware Architecture for Deep Learning](
 3. Answer the key question with numbers, on paper.
 4. Do the lab: predict what your design will do, build it, and explain any gap.
 
-Every lab runs in simulation with [Icarus Verilog](https://github.com/steveicarus/iverilog) and Python 3. No FPGA board is needed.
+Every lab runs in simulation with [Icarus Verilog](https://github.com/steveicarus/iverilog) and Python 3. No FPGA board is needed. One part of the optional lab 8 also uses ngspice, which is free.
 
 ## Grading
 
-Half is the labs and half is the project. To pass, every lab's `check.py` passes and the project scores 70 of 100.
+Half is the labs and half is the project. To pass, every lab's `check.py` passes and the project scores 70 of 100. The optional weeks are not graded.
 
 ## Before you start
 
@@ -42,14 +45,12 @@ More depth on single topics, in any order.
 | Unit | Slides | Lab |
 | --- | --- | --- |
 | [Mapping](optional/mapping/) | [slides](optional/mapping/slides.pdf) | [lab](optional/mapping/lab/README.md) |
-| [Sparsity](optional/sparsity/) | [slides](optional/sparsity/slides.pdf) | [lab](optional/sparsity/lab/README.md) |
 | [Arithmetic circuits](optional/arithmetic-circuits/) | [slides](optional/arithmetic-circuits/slides.pdf) | [lab](optional/arithmetic-circuits/lab/README.md) |
 | [Systolic arrays](optional/systolic-arrays/) | [slides](optional/systolic-arrays/slides.pdf) | [lab](optional/systolic-arrays/lab/README.md) |
 | [Off-chip memory](optional/off-chip-memory/) | [slides](optional/off-chip-memory/slides.pdf) | [lab](optional/off-chip-memory/lab/README.md) |
 | [Networks of chips](optional/chip-networks/) | [slides](optional/chip-networks/slides.pdf) | [lab](optional/chip-networks/lab/README.md) |
 | [Splitting a model](optional/splitting-models/) | [slides](optional/splitting-models/slides.pdf) | [lab](optional/splitting-models/lab/README.md) |
 | [Layout, power and cost](optional/layout-power-cost/) | [slides](optional/layout-power-cost/slides.pdf) | [lab](optional/layout-power-cost/lab/README.md) |
-| [Compute in memory](optional/compute-in-memory/) | [slides](optional/compute-in-memory/slides.pdf) | |
 | [Transformers and the vector unit](optional/transformers/) | [slides](optional/transformers/slides.pdf) | |
 
 Also optional: [a harder project on the MLPerf Tiny benchmark](optional/mlperf-project/README.md) and [exams and more practice problems](optional/exams-and-problem-sets/).
