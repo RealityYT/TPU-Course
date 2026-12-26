@@ -19,7 +19,7 @@
 
 <p class="t " style="left:0px;top:4px;width:900px;font-size:28px;line-height:1.25;color:#16211F;text-align:left;white-space:nowrap;"><b>Overlapped:</b> load the next tile while this one is still working</p>
 </div>
-<p class="t " style="left:128px;top:775px;width:1620px;font-size:30px;">One at a time, a pass takes 86 cycles for 64 rows of useful work: 74% busy. Overlapping needs a <b>second weight register in every cell</b>, so the next tile can wait next to the one in use.</p>
+<p class="t " style="left:128px;top:775px;width:1620px;font-size:30px;">One at a time, a pass takes 86 cycles for 64 rows of useful work: 74% busy.&nbsp;<br>Overlapping needs a <b>second weight register in every cell</b>, so the next tile can wait next to the one in use.<br>So weights are loaded beforehand</p>
 <p class="foot">Bars drawn roughly to scale, one unit per clock cycle</p>
 <div class="pg"></div>
 <aside>8 cycles to load + 64 to stream + 14 to drain = 86 cycles, times 64 passes = 5,504 cycles for our lab multiply. The least possible is 262,144 divided by 64 cells = 4,096.

@@ -9,12 +9,7 @@ The notes under each slide carry the longer explanation, so read them as you go.
 The picture is an 8 by 8 grid seen in one cycle. The bright diagonal is one row of input passing through. Slides 5 to 16 explain why it is a diagonal.
 
 
-## 2. What a network is made of
-
-Almost all multiply-adds are in the first three rows. The rest still takes time.
-
-
-## 3. Most of a neural network is matrix multiply
+## 2. Most of a neural network is matrix multiply
 
 A fully connected layer is exactly this: N examples in a batch, K inputs, M outputs. Convolutions and attention also turn into matrix multiplies after reshaping.
 
@@ -25,7 +20,7 @@ Two properties matter for hardware. The operation never changes, so a cell can b
 We write N, K and M the same way in the course and the lab: N rows of input, K inputs each, M outputs.
 
 
-## 4. Moving a number costs far more than multiplying it
+## 3. Moving a number costs far more than multiplying it
 
 Figures are for a 7 nm process. The source gives memory energy per 64 bits: 7.5 pJ for 8 KB SRAM, 14 pJ for 1 MB SRAM, 250 to 450 pJ for HBM2. The chart divides by eight and uses the low end for HBM2.
 
@@ -34,7 +29,7 @@ The multiply-add is an int8 multiply (0.07 pJ) plus a 32-bit add (0.03 pJ).
 31 divided by 0.1 is about 310. Keep that ratio in mind: it explains the grid, the large on-chip memory, and why batch size matters.
 
 
-## 5. CPU, GPU and TPU differ in who plans the work
+## 4. CPU, GPU and TPU differ in who plans the work
 
 This is a simplification, and real chips borrow from each other: GPUs now contain matrix units, CPUs have vector and matrix extensions, and later TPUs have programmable cores beside the grid.
 
@@ -43,9 +38,9 @@ The useful question for any accelerator is: which decisions are made while runni
 In TPU v1, one MatrixMultiply instruction keeps the grid busy for hundreds of cycles.
 
 
-## 6. TPU transistor Level
+## 5. TPU transistor Level
 
-## 7. Start with one cell
+## 6. Start with one cell
 
 The two outputs are registers, so each hop takes one clock cycle. That is what lets a grid of thousands of cells run at the speed of one cell: no signal has to cross the whole chip in a cycle.
 
@@ -54,7 +49,7 @@ This is a weight-stationary cell: the weight stays put while inputs and sums mov
 In Lab T1 you write this cell in Verilog, with a second weight register so the next weight can be loaded early.
 
 
-## 8. One cell in SPICE: 3,894 transistors
+## 7. One cell in SPICE: 3,894 transistors
 
 The full netlist is week-01/spice/cell.sp. Run it with: ngspice -b cell.sp
 
@@ -67,7 +62,7 @@ The 8 spare-register selectors, which keep the old value unless shift is high, a
 The reset gates only clear the valid and swap bits.
 
 
-## 9. The small gates, transistor by transistor
+## 8. The small gates, transistor by transistor
 
 T means transistor. A gate with a small circle is a PMOS, which conducts when its gate is low. Without the circle it is an NMOS, which conducts when its gate is high.
 
@@ -76,7 +71,7 @@ Terminals with the same name are the same wire. That is how SPICE works too: you
 In the netlist these are .subckt inv, nand2, and2, tg and mux2. Start your own drawing with these and test each one before you build anything on top of it.
 
 
-## 10. The flip-flop: 16 transistors
+## 9. The flip-flop: 16 transistors
 
 Each half is a latch: a switch at the input, and a loop of two inverters that keeps the value when the switch is shut.
 
@@ -85,7 +80,7 @@ clkb is the inverted clock. One inverter in the cell makes it for all 58 flip-fl
 In the netlist this is .subckt dff.
 
 
-## 11. The full adder: 28 transistors
+## 10. The full adder: 28 transistors
 
 This is the standard mirror adder. It first makes the inverted carry, cob, then uses it to make the inverted sum, sb. An inverter on each gives co and s.
 
@@ -94,7 +89,7 @@ In the netlist this is .subckt fa, with every transistor listed and sized. Wider
 We simulated all 8 input combinations in ngspice and got the right sum and carry for each.
 
 
-## 12. Multiplier and adder: the same parts, repeated
+## 11. Multiplier and adder: the same parts, repeated
 
 You would not draw 89 full adders by hand. In SPICE each is one line that places the fa subcircuit and names its six connections. We generated those lines with a short script.
 
@@ -103,7 +98,7 @@ The signed method is called Baugh-Wooley. The two constant 1s go into columns 8 
 A few of the 57 adders in the multiplier only have two real inputs, with the third tied to ground. A hand-optimised design would use smaller half adders there.
 
 
-## 13. Wire the cells into a grid
+## 12. Wire the cells into a grid
 
 With an S by S grid, only the edges touch memory: S inputs come in and S sums go out per cycle, while S squared multiplies happen. For S = 256 that is 65,536 multiplies per cycle for 256 input bytes.
 
@@ -112,9 +107,9 @@ This is called a systolic array, a name H. T. Kung and Charles Leiserson chose b
 Row r of the grid holds row r of the weight tile, so grid row = k and grid column = m.
 
 
-## 14. Example of TPU Cell
+## 13. Example of TPU Cell
 
-## 15. TPU example: A 2 × 2 multiply (cycle 0)
+## 14. TPU example: A 2 × 2 multiply (cycle 0)
 
 Read every slide the same way. Blue arrows bring this cycle's input from the left. Green arrows bring this cycle's sum from above. Each cell box shows its stored weight and what it computes: a × w + sum from above. Grey arrows carry nothing useful this cycle.
 
@@ -123,21 +118,21 @@ Both a and the sum are held in registers, so what a cell produces in one cycle r
 A = [1 2; 3 4] is fed one column per grid row: the top row gets 1 then 3, and the bottom row gets 2 then 4, one cycle later. B = [5 6; 7 8] is already loaded.
 
 
-## 16. A 2 × 2 multiply: cycle 1
+## 15. A 2 × 2 multiply: cycle 1
 
 Read every slide the same way. Blue arrows bring this cycle's input from the left. Green arrows bring this cycle's sum from above. Each cell box shows its stored weight and what it computes: a × w + sum from above. Grey arrows carry nothing useful this cycle.
 
 Both a and the sum are held in registers, so what a cell produces in one cycle reaches its neighbour in the next.
 
 
-## 17. A 2 × 2 multiply: cycle 2
+## 16. A 2 × 2 multiply: cycle 2
 
 Read every slide the same way. Blue arrows bring this cycle's input from the left. Green arrows bring this cycle's sum from above. Each cell box shows its stored weight and what it computes: a × w + sum from above. Grey arrows carry nothing useful this cycle.
 
 Both a and the sum are held in registers, so what a cell produces in one cycle reaches its neighbour in the next.
 
 
-## 18. A 2 × 2 multiply: cycle 3
+## 17. A 2 × 2 multiply: cycle 3
 
 Read every slide the same way. Blue arrows bring this cycle's input from the left. Green arrows bring this cycle's sum from above. Each cell box shows its stored weight and what it computes: a × w + sum from above. Grey arrows carry nothing useful this cycle.
 
@@ -146,7 +141,7 @@ Both a and the sum are held in registers, so what a cell produces in one cycle r
 The whole pass takes 4 cycles for 2 rows on a 2 by 2 grid. Redo the four cycles on paper without looking. If you can do that, you understand the grid.
 
 
-## 19. Why each row starts one cycle late
+## 18. Why each row starts one cycle late
 
 This is the first column of the same 2 by 2 example: weights 5 on top and 7 below. The correct outputs are 1×5 + 2×7 = 19 and 3×5 + 4×7 = 43.
 
@@ -157,7 +152,7 @@ In general, input row n reaches cell (r, c) at cycle n + r + c. The last useful 
 In hardware the delay is a triangle of registers: row r gets r extra registers on its input.
 
 
-## 20. Every fetched value should be used many times
+## 19. Every fetched value should be used many times
 
 Inputs are read from an 8 KB on-chip memory at 0.94 pJ per byte; weights come from HBM2 at 31 pJ per byte. The multiply-add itself is 0.1 pJ. The formula leaves out the cost of writing sums and passing data between cells.
 
@@ -167,6 +162,8 @@ That is why a TPU loves large batches: with N = 1 you pay 31 pJ to do 0.1 pJ of 
 
 The catch is latency. A user waiting for an answer does not want to wait for 1,023 other users to fill the batch.
 
+
+## 20. The Gridification
 
 ## 21. A big matrix is cut into grid-sized tiles
 
@@ -199,7 +196,9 @@ The unified buffer is a scratchpad, not a cache. The program says exactly what g
 Later TPUs keep the shape and change the parts: off-chip HBM, a programmable vector unit in place of the fixed activation block, and floating point.
 
 
-## 24. Smaller numbers make a big grid affordable
+## 24. Timing Constraints
+
+## 25. Smaller numbers make a big grid affordable
 
 1.31 divided by 0.07 is about 19.
 
@@ -212,7 +211,7 @@ TPU v1 was int8 only and could not train. TPU v2 brought bfloat16 and training. 
 On the Urbana, one DSP block does one int8 multiply-add easily, which is why the lab uses int8.
 
 
-## 25. Sums need 32 bits, then shrink back to 8
+## 26. Sums need 32 bits, then shrink back to 8
 
 16,384 is 2 to the 14th. The largest signed 32-bit number is 2 to the 31st minus 1. Divide and you get 131,071 worst-case products, far more than any normal layer sums.
 
@@ -223,7 +222,7 @@ A common bug, in this lab too, is keeping only 16 bits of the sum. Small tests p
 The activation function, such as ReLU, usually becomes part of the clamp.
 
 
-## 26. Worked example: one column, then back to 8 bits
+## 27. Worked example: one column, then back to 8 bits
 
 Only three cells are shown; a real column has one cell for every weight in it. All the inputs and weights fit in 8 bits, but the products and the sum do not.
 
@@ -232,7 +231,9 @@ The factor 0.0025 is chosen beforehand from how large the sums get. Hardware has
 Rounding is done by adding half of 2 to the 23rd before shifting. A result above 127 would become 127, and below −128 would become −128.
 
 
-## 27. The six test programs: real work from Google
+## 28. Alphabet TPU Gen 1 Internal testing
+
+## 29. The six test programs: real work from Google
 
 These six stood for 95% of the neural network work on Google’s TPUs in July 2016. All of them are inference: using an already trained network.
 
@@ -243,7 +244,7 @@ Batch is how many requests are processed together. In the MLP and LSTM programs 
 Element-wise means one value at a time, such as adding two lists, which the matrix grid does not do.
 
 
-## 28. The roofline shows what is holding you back
+## 30. The roofline shows what is holding you back
 
 Both axes are logarithmic. The height of the slope at intensity I is 34 GB/s times I times 2 operations per multiply-add.
 
@@ -256,7 +257,7 @@ CNN1 is the interesting one. It sits right of the corner but far below the roof,
 You can draw this for any chip from two numbers: peak speed and memory bandwidth.
 
 
-## 29. For most programs, TPU v1’s grid was waiting
+## 31. For most programs, TPU v1’s grid was waiting
 
 These are the array active percentages from the paper's performance counter table. For the four MLP and LSTM programs the grid worked roughly a tenth of the time.
 
@@ -269,7 +270,7 @@ TPU v2 used HBM and two 128 by 128 grids instead of one 256 by 256: fewer cells 
 This is the main design lesson of the deck: balance beats size.
 
 
-## 30. The compiler does what a CPU does in hardware
+## 32. The compiler does what a CPU does in hardware
 
 The compiler for TPUs is called XLA. Its real pipeline: turn the model into a graph called HLO, optimise and fuse operations, schedule them, assign buffers, and emit code. The slide simplifies the names.
 
@@ -280,7 +281,7 @@ Groq's chip takes the idea to the extreme: the compiler knows what every unit do
 TPU v2 and later run bundles of eight operations in one 322-bit instruction, which the compiler fills.
 
 
-## 31. Large models need many chips, joined in a torus
+## 33. Large models need many chips, joined in a torus
 
 The pattern repeats at a larger scale: chips, like cells, mostly talk to their neighbours, because short links are cheap.
 
@@ -291,7 +292,7 @@ TPU v4 connects its blocks with optical switches made of tiny mirrors. The syste
 Google's 2026 inference chip, TPU 8i, moves away from the torus to a network with fewer hops, because serving large models needs quick exchanges between all chips.
 
 
-## 32. What a TPU does badly
+## 34. What a TPU does badly
 
 Each weakness is the other side of a strength. The fixed timing that removes control logic also removes the ability to react.
 
@@ -302,16 +303,16 @@ On sparsity: the course looks at designs such as Eyeriss, which save energy by s
 If you ever judge a new accelerator, look for this list first. Vendors rarely put it on slide one.
 
 
-## 33. Check yourself
+## 35. Check yourself
 
 Answer these on your own before moving on.
 
 
-## 34. Sources and further reading
+## 36. Sources and further reading
 
 All figures in this deck are our own drawings. Numbers come from the papers listed and are credited at the foot of each slide.
 
-Suggested order: Kung 1982 first, because it is short. Then the TPU v1 paper, sections 1 to 4. Then the roofline section of the same paper with slide 23 beside it. Leave the 2026 paper until you have finished the lab.
+Suggested order: Kung 1982 first, because it is short. Then the TPU v1 paper, sections 1 to 4. Then the roofline section of the same paper with the roofline slide beside it. Leave the 2026 paper until you have finished the lab.
 
 The MIT 6.5930 lectures on dataflow and mapping are the best next step after this deck.
 
