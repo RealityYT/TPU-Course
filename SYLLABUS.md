@@ -15,7 +15,7 @@ The structure starts from [MIT 6.5930, Hardware Architecture for Deep Learning](
 | --- | --- | --- | --- | --- | --- |
 | 1 | The matrix unit (L01, L02) | Book: Overview of Deep Neural Networks; Key Metrics and Design Objectives. TPU paper, sections 1 and 2 | A grid that never stops | your grid multiplies correctly, loads the next weights while working, and your formula predicts its cycles exactly | Matrix unit, weight FIFO idea |
 | 2 | 8-bit numbers and the activation unit (L02, L12) | Book: Reducing Precision; Kernel Computation. [Integer-only inference](https://arxiv.org/abs/1712.05877) | From 32-bit sums to 8-bit outputs | your rescale and activation hardware matches Python bit for bit, and an int8 digit classifier loses under 1 point of accuracy | 8-bit arithmetic, activation unit |
-| 3 | Memory, and what limits the chip (L05, L06) | Book: Designing DNN Accelerators. TPU paper, section 4 | Banked buffers | random traffic is served correctly and sums drain while new ones collect | Unified buffer, accumulators, weight memory |
+| 3 | Memory, and what limits the chip (L05, L06) | Book: Designing DNN Accelerators. TPU paper, section 4 | Banked buffers and the network that feeds them | random traffic from several units reaches the banks through your network, nothing is lost, and sums drain while new ones collect | Unified buffer, accumulators, weight memory |
 | 4 | Instructions and control (L06) | TPU paper, section 2 | Instructions that run themselves | three units run at once and no dependency is ever broken | Instruction set, control, DMA order |
 | 5 | The compiler (L03 to L06) | Book: Operation Mapping on Specialized Hardware. [TVM](https://arxiv.org/abs/1802.04799) | A compiler | 100 random networks give exact results and three benchmarks meet their cycle limits | Software stack |
 | Final project | Build your TPU | TPU paper, sections 4 and 7 | The whole chip | a chip built from your own parts runs a digit classifier from instructions, and one design change is measured | The whole chip |
@@ -23,16 +23,45 @@ The structure starts from [MIT 6.5930, Hardware Architecture for Deep Learning](
 
 Each lab is planned at 8 to 10 hours, and the project at 25 to 40.
 
+## Job skills
+
+The course is a side project that builds the skills used in chip design jobs, so that you are a stronger candidate for internships and new-graduate roles. It does not replace work experience. All hardware is written in SystemVerilog, and from week 1 you write tests as well as designs.
+
+| Week | Skill you practice | What you hand in for it |
+| --- | --- | --- |
+| 1 | SystemVerilog design and your first test bench | a test bench that catches three planted bugs in a cell |
+| 2 | Checking hardware against a reference model | random tests that compare your unit with Python, and a list of the corner cases they hit |
+| 3 | On-chip networks | the arbiters and crossbar between the requesters and the banks, with assertions that no request is lost or waits forever |
+| 4 | Verification planning | a test plan for the dispatcher, and counters that show which cases your tests reached |
+| 5 | Performance modeling | a cycle prediction for a compiled program, compared with the measured one |
+| Final project | Synthesis, timing and power | the longest path in your grid, one fix that shortens it, and area and power before and after |
+
+### Shared across the three courses
+
+TPU, GPU and CPU are separate courses, and each one leads on different skills. The GPU and CPU plans below are proposals until those syllabuses are written.
+
+| Skill | CPU course | GPU course | TPU course |
+| --- | --- | --- | --- |
+| Architecture and SystemVerilog design | yes | yes | yes |
+| Verification | first test benches | uses it | **leads** |
+| On-chip networks | | the link from cores to memory | **leads** |
+| Timing analysis | **leads**: setup, hold and pipelining | closing timing on a layout | longest path and area of the grid |
+| Power | | **leads** | estimate for the grid |
+| Design for test (scan chains, test patterns) | **leads**, on a small core | | explained in the closing lecture |
+| Layout, DRC, LVS and design for manufacturing | | **leads** | optional |
+
+What none of them can offer is work on advanced process nodes or with the commercial tools companies use.
+
 ## What each week's slides cover
 
 | Week | Slides |
 | --- | --- |
 | 1 | Why matrix multiply needs its own chip; one cell, down to its transistors; the grid; a 2 × 2 multiply cycle by cycle; why rows are staggered; tiles; overlapping load and compute |
 | 2 | Number formats; scales and zero points; why sums need 32 bits; rescaling, with a worked example; where the error comes from; ReLU, table functions and pooling |
-| 3 | The rest of the chip; block RAM, ports and banks; the unified buffer and accumulators; off-chip weights; Google's six test programs; the roofline; why TPU v1 sat idle |
+| 3 | The rest of the chip; block RAM, ports and banks; the unified buffer and accumulators; arbiters, crossbars and on-chip networks; off-chip weights; Google's six test programs; the roofline; why TPU v1 sat idle |
 | 4 | TPU v1's instructions; hazards; queues and tokens; deadlock; a program followed cycle by cycle |
 | 5 | From network to graph; fusion; tiling and loop order; buffer allocation; scheduling; predicting cycles; one layer compiled by hand |
-| Closing | TPU v1 to generation 8: what survived, what changed, and why; where your own design stands |
+| Closing | TPU v1 to generation 8: what survived, what changed, and why; how a chip is tested after it is made; where your own design stands |
 
 ## What is scaled down
 
