@@ -1,0 +1,4 @@
+<section id="s08"><h2>Tokens are counting semaphores</h2><div style="position:absolute;left:128px;top:230px;width:1664px;display:flex;flex-direction:column;gap:36px"><div style="background:#12312E;border-radius:12px;padding:28px 36px"><pre style="color:#F4F1E8;font-size:26px;line-height:1.45">unit A finishes  -&gt;  count[A→B] += 1
+unit B wants to start an instruction that waits for A→B:
+    if count[A→B] == 0: stall
+    else:               count[A→B] -= 1, start</pre></div><p style="font-size:30px;color:#16211F;">Counting matters: a unit can run ahead and leave several tokens behind. Waits consume them <b>in order</b>, so the k-th wait is released by the k-th signal.</p></div><div class="pg"></div><aside></aside></section>

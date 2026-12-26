@@ -1,0 +1,9 @@
+<section id="s06" class="tint"><h2>A multiplier is a square of AND gates</h2><div style="position:absolute;left:128px;top:230px;width:1664px;display:flex;flex-direction:column;gap:36px"><p style="font-size:30px;color:#16211F;">For unsigned numbers, a × b is the sum of the <b>partial products</b> a[j] AND b[i], each with weight 2^(i+j).</p><div style="background:#12312E;border-radius:12px;padding:28px 36px"><pre style="color:#F4F1E8;font-size:26px;line-height:1.45">                 1 0 1 1        a = 11
+               x 0 1 1 0        b = 6
+               ---------
+                 0 0 0 0        a x b0
+               1 0 1 1          a x b1
+             1 0 1 1            a x b2
+           0 0 0 0              a x b3
+           -------------
+           1 0 0 0 0 1 0        66</pre></div><p style="font-size:30px;color:#16211F;">An N-bit multiply needs N² AND gates and about N² full adders.</p></div><div class="pg"></div><aside>This is the whole reason multiplier cost grows with the square of the width, while adder cost grows linearly.</aside></section>

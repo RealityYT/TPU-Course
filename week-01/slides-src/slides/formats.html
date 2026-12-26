@@ -1,0 +1,29 @@
+<section id="formats">
+<h2>Smaller numbers make a big grid affordable</h2>
+<div class="fig" style="left:128px;top:280px;width:1664px;height:420px">
+<p class="box" style="left:240px;top:50px;width:36px;height:80px;background:#E4E6DF;color:#16211F;font-size:26px;border-radius:4px;font-weight:600;">±</p>
+<p class="box" style="left:280px;top:50px;width:316px;height:80px;background:#FBE7C8;color:#92400E;font-size:26px;border-radius:4px;font-weight:600;">8 exponent bits</p>
+<p class="box" style="left:600px;top:50px;width:916px;height:80px;background:#DCE6FB;color:#1D4ED8;font-size:26px;border-radius:4px;font-weight:600;">23 fraction bits</p>
+<p class="box" style="left:240px;top:180px;width:36px;height:80px;background:#E4E6DF;color:#16211F;font-size:26px;border-radius:4px;font-weight:600;">±</p>
+<p class="box" style="left:280px;top:180px;width:316px;height:80px;background:#FBE7C8;color:#92400E;font-size:26px;border-radius:4px;font-weight:600;">8 exponent bits</p>
+<p class="box" style="left:600px;top:180px;width:276px;height:80px;background:#DCE6FB;color:#1D4ED8;font-size:26px;border-radius:4px;font-weight:600;">7 fraction bits</p>
+<p class="box" style="left:240px;top:310px;width:316px;height:80px;background:#D3ECE6;color:#0B5F56;font-size:26px;border-radius:4px;font-weight:600;">8-bit integer</p>
+
+<p class="t " style="left:0px;top:70px;width:230px;font-size:32px;line-height:1.25;color:#16211F;text-align:left;font-weight:600;white-space:nowrap;">FP32</p>
+<p class="t " style="left:1540px;top:70px;width:124px;font-size:30px;line-height:1.25;color:#16211F;text-align:right;font-weight:600;white-space:nowrap;">1.31 pJ</p>
+<p class="t " style="left:0px;top:200px;width:230px;font-size:32px;line-height:1.25;color:#16211F;text-align:left;font-weight:600;white-space:nowrap;">bfloat16</p>
+<p class="t " style="left:1540px;top:200px;width:124px;font-size:30px;line-height:1.25;color:#16211F;text-align:right;font-weight:600;white-space:nowrap;">0.21 pJ</p>
+<p class="t " style="left:0px;top:330px;width:230px;font-size:32px;line-height:1.25;color:#16211F;text-align:left;font-weight:600;white-space:nowrap;">int8</p>
+<p class="t " style="left:1540px;top:330px;width:124px;font-size:30px;line-height:1.25;color:#16211F;text-align:right;font-weight:600;white-space:nowrap;">0.07 pJ</p>
+<p class="t " style="left:1364px;top:0px;width:300px;font-size:26px;line-height:1.25;color:#16211F;text-align:right;white-space:nowrap;">one multiply, 7 nm</p>
+</div>
+<p class="t " style="left:128px;top:730px;width:800px;font-size:30px;"><b>bfloat16</b> keeps the full range of FP32 and gives up precision. Training needs the range, because gradients can be tiny.</p>
+<p class="t " style="left:992px;top:730px;width:800px;font-size:30px;"><b>int8</b> is enough for running many trained models. A multiply costs about 1/19 of the energy of FP32.</p>
+<p class="foot">Energy: Jouppi et al., 2021, Table 2</p>
+<div class="pg"></div>
+<aside>1.31 divided by 0.07 is about 19.
+Multiplier size grows roughly with the square of the fraction width, so cutting 23 fraction bits to 7 saves much more than half. The exponent only needs an adder, so keeping all 8 exponent bits is cheap.
+Because the exponent is unchanged, converting FP32 to bfloat16 means dropping the low 16 bits, with rounding if you want better accuracy.
+TPU v1 was int8 only and could not train. TPU v2 brought bfloat16 and training. Newer chips add FP8 and FP4 as well.
+On the Urbana, one DSP block does one int8 multiply-add easily, which is why the lab uses int8.</aside>
+</section>

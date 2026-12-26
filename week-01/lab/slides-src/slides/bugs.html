@@ -1,0 +1,10 @@
+<section id="bugs">
+<h2>Read the failures: each bug leaves a pattern</h2>
+<div class="t" style="left:128px;top:260px;width:1664px"><table style="font-size:30px;width:1664px"><tr><th style="width:790px;">What check.py a shows</th><th style="width:874px;">Likely cause</th></tr><tr><td>Everything fails and the values are <b>x</b></td><td>The swap acts one value late, so the first row uses a weight that was never set</td></tr><tr><td>All 12 matrix shapes fail, but the all −128 test <b>passes</b></td><td>Something is unsigned. One unsigned operand makes the whole multiply unsigned</td></tr><tr><td>Tiny jobs pass, larger ones are off by <b>65,536</b></td><td>The sum was cut to 16 bits somewhere</td></tr><tr><td>The first row of C is right, then row 1 onwards is wrong</td><td>The multiplier always uses spare, which soon holds the next tile</td></tr></table></div>
+<p class="t " style="left:128px;top:765px;width:1664px;font-size:30px;">Verilog’s sign rules cause the most lost time here. Declare inputs, registers and the product <b>signed</b>, and check that every operand is.</p>
+<p class="foot">Patterns observed by breaking the worked solution in each way</p>
+<div class="pg"></div>
+<aside>We broke the working cell in each of these four ways and ran the checker, so these are observed patterns, not guesses.
+Why does the all −128 test pass with an unsigned bug? −128 as an unsigned byte is 128, and 128 × 128 = 16,384 = (−128) × (−128). The bug cancels itself. A test full of extreme values is not automatically a good test, which is why the checker also uses random matrices.
+In Verilog, if any operand of an expression is unsigned, all of them are treated as unsigned. A part select such as s[15:0] is always unsigned, even when s is signed.</aside>
+</section>

@@ -1,0 +1,23 @@
+<section id="requant" class="tint">
+<h2>Sums need 32 bits, then shrink back to 8</h2>
+<div class="fig" style="left:128px;top:300px;width:1664px;height:190px">
+<p class="box" style="left:0px;top:0px;width:284px;height:150px;background:#DCE6FB;color:#1D4ED8;font-size:28px;border-radius:8px;"><b>8 × 8 bits</b><br>input × weight</p>
+<p class="box" style="left:345px;top:0px;width:284px;height:150px;background:#E4E6DF;color:#16211F;font-size:28px;border-radius:8px;"><b>16 bits</b><br>one product</p>
+<p class="box" style="left:690px;top:0px;width:284px;height:150px;background:#D3ECE6;color:#0B5F56;font-size:28px;border-radius:8px;"><b>32 bits</b><br>sum of K products</p>
+<p class="box" style="left:1035px;top:0px;width:284px;height:150px;background:#FBE7C8;color:#92400E;font-size:28px;border-radius:8px;"><b>scale, round</b><br>multiply, then shift</p>
+<p class="box" style="left:1380px;top:0px;width:284px;height:150px;background:#DCE6FB;color:#1D4ED8;font-size:28px;border-radius:8px;"><b>8 bits</b><br>clamp to −128…127</p>
+<svg aria-label="Flow: int8 times int8, 16-bit product, 32-bit sum, scale and round, clamp, int8 output" width="1664" height="190" viewBox="0 0 1664 190" xmlns="http://www.w3.org/2000/svg" style="position:absolute;left:0px;top:0px;width:1664px;height:190px"><path d="M345.0 75.0 L328.0 66.8 L328.0 83.2 Z" fill="#16211F"/><path d="M284.0 75.0 L331.9 75.0" fill="none" stroke="#16211F" stroke-width="4"/><path d="M690.0 75.0 L673.0 66.8 L673.0 83.2 Z" fill="#16211F"/><path d="M629.0 75.0 L676.9 75.0" fill="none" stroke="#16211F" stroke-width="4"/><path d="M1035.0 75.0 L1018.0 66.8 L1018.0 83.2 Z" fill="#16211F"/><path d="M974.0 75.0 L1021.9 75.0" fill="none" stroke="#16211F" stroke-width="4"/><path d="M1380.0 75.0 L1363.0 66.8 L1363.0 83.2 Z" fill="#16211F"/><path d="M1319.0 75.0 L1366.9 75.0" fill="none" stroke="#16211F" stroke-width="4"/></svg>
+
+</div>
+<h3 class="t" style="left:128px;top:540px;width:780px;color:#16211F">Why 32 bits</h3>
+<p class="t " style="left:128px;top:595px;width:780px;font-size:30px;">The largest int8 product is (−128) × (−128) = 16,384. A signed 32-bit sum can hold 131,071 of those before it overflows.</p>
+<h3 class="t" style="left:992px;top:540px;width:800px;color:#16211F">Why shrink again</h3>
+<p class="t " style="left:992px;top:595px;width:800px;font-size:30px;">The next layer expects 8-bit inputs. A stored scale maps the range of sums that really occurs onto −128 to 127.</p>
+<p class="t " style="left:128px;top:790px;width:1664px;font-size:36px;color:#0B5F56;font-weight:600;">real value = scale × (stored integer − zero point)</p>
+<p class="foot">Method: Jacob et al., Integer-Arithmetic-Only Inference, 2017</p>
+<div class="pg"></div>
+<aside>16,384 is 2 to the 14th. The largest signed 32-bit number is 2 to the 31st minus 1. Divide and you get 131,071 worst-case products, far more than any normal layer sums.
+The scale step uses no floating point: multiply the 32-bit sum by a 32-bit integer, then shift right with rounding. The paper by Jacob and others, linked in the sources, gives the exact arithmetic.
+A common bug, in this lab too, is keeping only 16 bits of the sum. Small tests pass and large ones fail by exactly 65,536.
+The activation function, such as ReLU, usually becomes part of the clamp.</aside>
+</section>

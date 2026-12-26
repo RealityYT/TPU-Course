@@ -1,0 +1,37 @@
+<section id="stagger">
+<h2>Why each row starts one cycle late</h2>
+<div class="fig" style="left:128px;top:230px;width:1664px;height:540px">
+<p class="box" style="left:0px;top:115px;width:240px;height:110px;background:#DCE6FB;color:#1D4ED8;font-size:30px;border-radius:8px;">top: 1×5 = 5</p>
+<p class="box" style="left:0px;top:325px;width:240px;height:110px;background:#FBE1DE;color:#B42318;font-size:30px;border-radius:8px;font-weight:600;">2×7 + 0 = 14</p>
+<p class="box" style="left:280px;top:115px;width:240px;height:110px;background:#DCE6FB;color:#1D4ED8;font-size:30px;border-radius:8px;">top: 3×5 = 15</p>
+<p class="box" style="left:280px;top:325px;width:240px;height:110px;background:#FBE1DE;color:#B42318;font-size:30px;border-radius:8px;font-weight:600;">4×7 + 5 = 33</p>
+<p class="box" style="left:690px;top:115px;width:240px;height:110px;background:#DCE6FB;color:#1D4ED8;font-size:30px;border-radius:8px;">top: 1×5 = 5</p>
+<p class="box" style="left:690px;top:325px;width:240px;height:110px;background:#E4E6DF;color:#16211F;font-size:28px;border-radius:8px;">waits</p>
+<p class="box" style="left:1040px;top:115px;width:240px;height:110px;background:#DCE6FB;color:#1D4ED8;font-size:30px;border-radius:8px;">top: 3×5 = 15</p>
+<p class="box" style="left:1040px;top:325px;width:240px;height:110px;background:#D3ECE6;color:#0B5F56;font-size:30px;border-radius:8px;font-weight:600;">2×7 + 5 = 19</p>
+<p class="box" style="left:1390px;top:115px;width:240px;height:110px;background:#E4E6DF;color:#16211F;font-size:26px;border-radius:8px;">no more input</p>
+<p class="box" style="left:1390px;top:325px;width:240px;height:110px;background:#D3ECE6;color:#0B5F56;font-size:30px;border-radius:8px;font-weight:600;">4×7 + 15 = 43</p>
+<svg aria-label="Left: both rows start in the same cycle, and the bottom cell outputs 14 and 33, which are wrong. Right: the bottom row starts one cycle later, and it outputs 19 and 43, which are correct." width="1664" height="540" viewBox="0 0 1664 540" xmlns="http://www.w3.org/2000/svg" style="position:absolute;left:0px;top:0px;width:1664px;height:540px"><path d="M620 0 V530" stroke="#D5D8D0" stroke-width="3"/><path d="M120.0 478.0 L130.8 455.6 L109.2 455.6 Z" fill="#B42318"/><path d="M120.0 435.0 L120.0 460.7" fill="none" stroke="#B42318" stroke-width="6"/><path d="M400.0 478.0 L410.8 455.6 L389.2 455.6 Z" fill="#B42318"/><path d="M400.0 435.0 L400.0 460.7" fill="none" stroke="#B42318" stroke-width="6"/><path d="M1160.0 478.0 L1170.8 455.6 L1149.2 455.6 Z" fill="#0B5F56"/><path d="M1160.0 435.0 L1160.0 460.7" fill="none" stroke="#0B5F56" stroke-width="6"/><path d="M1510.0 478.0 L1520.8 455.6 L1499.2 455.6 Z" fill="#0B5F56"/><path d="M1510.0 435.0 L1510.0 460.7" fill="none" stroke="#0B5F56" stroke-width="6"/><path d="M370.0 325.0 L354.1 305.9 L345.2 325.6 Z" fill="#B42318"/><path d="M150.0 225.0 L354.3 317.8" fill="none" stroke="#B42318" stroke-width="6"/><path d="M1130.0 325.0 L1112.4 307.5 L1105.3 327.9 Z" fill="#0B5F56"/><path d="M840.0 225.0 L1113.7 319.4" fill="none" stroke="#0B5F56" stroke-width="6"/><path d="M1480.0 325.0 L1462.4 307.5 L1455.3 327.9 Z" fill="#0B5F56"/><path d="M1190.0 225.0 L1463.7 319.4" fill="none" stroke="#0B5F56" stroke-width="6"/></svg>
+<p class="t " style="left:0px;top:0px;width:540px;font-size:34px;line-height:1.25;color:#B42318;text-align:left;font-weight:600;white-space:nowrap;">Both rows start together</p>
+<p class="t " style="left:690px;top:0px;width:900px;font-size:34px;line-height:1.25;color:#0B5F56;text-align:left;font-weight:600;white-space:nowrap;">Bottom row starts one cycle later</p>
+<p class="t " style="left:0px;top:65px;width:240px;font-size:28px;line-height:1.25;color:#16211F;text-align:center;font-weight:600;white-space:nowrap;">Cycle 0</p>
+<p class="t " style="left:0px;top:488px;width:240px;font-size:34px;line-height:1.25;color:#B42318;text-align:center;font-weight:600;white-space:nowrap;">14 wrong</p>
+<p class="t " style="left:280px;top:65px;width:240px;font-size:28px;line-height:1.25;color:#16211F;text-align:center;font-weight:600;white-space:nowrap;">Cycle 1</p>
+<p class="t " style="left:280px;top:488px;width:240px;font-size:34px;line-height:1.25;color:#B42318;text-align:center;font-weight:600;white-space:nowrap;">33 wrong</p>
+<p class="t " style="left:690px;top:65px;width:240px;font-size:28px;line-height:1.25;color:#16211F;text-align:center;font-weight:600;white-space:nowrap;">Cycle 0</p>
+<p class="t " style="left:1040px;top:65px;width:240px;font-size:28px;line-height:1.25;color:#16211F;text-align:center;font-weight:600;white-space:nowrap;">Cycle 1</p>
+<p class="t " style="left:1040px;top:488px;width:240px;font-size:34px;line-height:1.25;color:#0B5F56;text-align:center;font-weight:600;white-space:nowrap;">19 correct</p>
+<p class="t " style="left:1390px;top:65px;width:240px;font-size:28px;line-height:1.25;color:#16211F;text-align:center;font-weight:600;white-space:nowrap;">Cycle 2</p>
+<p class="t " style="left:1390px;top:488px;width:240px;font-size:34px;line-height:1.25;color:#0B5F56;text-align:center;font-weight:600;white-space:nowrap;">43 correct</p>
+<p class="t " style="left:280px;top:244px;width:70px;font-size:32px;line-height:1.25;color:#B42318;text-align:left;font-weight:600;white-space:nowrap;">5</p>
+<p class="t " style="left:1005px;top:244px;width:70px;font-size:32px;line-height:1.25;color:#0B5F56;text-align:left;font-weight:600;white-space:nowrap;">5</p>
+<p class="t " style="left:1355px;top:244px;width:70px;font-size:32px;line-height:1.25;color:#0B5F56;text-align:left;font-weight:600;white-space:nowrap;">15</p>
+</div>
+<p class="t " style="left:128px;top:795px;width:1664px;font-size:30px;">The top cell’s sum takes <b>one cycle</b> to reach the cell below. The matching input has to arrive at the same time, so the bottom row starts one cycle later.</p>
+<p class="t " style="left:128px;top:895px;width:1664px;font-size:30px;color:#0B5F56;">On an S × S grid, row r starts r cycles late, and a pass of N rows takes <b>N + 2S − 2 cycles</b>.</p>
+<div class="pg"></div>
+<aside>This is the first column of the same 2 by 2 example: weights 5 on top and 7 below. The correct outputs are 1×5 + 2×7 = 19 and 3×5 + 4×7 = 43.
+On the left, the 2 reaches the bottom cell before the 5 does. It is added to nothing, and the 5 then meets the 4, which belongs to a different row of A.
+In general, input row n reaches cell (r, c) at cycle n + r + c. The last useful event is row N − 1 reaching cell (S − 1, S − 1), which gives N + 2S − 2 cycles. With N = 64 and S = 8 that is 78.
+In hardware the delay is a triangle of registers: row r gets r extra registers on its input.</aside>
+</section>

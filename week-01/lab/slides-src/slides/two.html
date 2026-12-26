@@ -1,0 +1,24 @@
+<section id="two" class="tint">
+<h2>Two weights per cell let loading hide behind work</h2>
+<div class="fig" style="left:128px;top:300px;width:790px;height:300px">
+<p class="box" style="left:0px;top:60px;width:360px;height:110px;background:#0B5F56;color:#FFFFFF;font-size:32px;border-radius:8px;font-weight:600;">active: tile 1</p>
+<p class="box" style="left:420px;top:60px;width:360px;height:110px;background:#FBE7C8;color:#92400E;font-size:30px;border-radius:8px;font-weight:600;">spare: filling with tile 2</p>
+
+<p class="t " style="left:0px;top:0px;width:700px;font-size:30px;line-height:1.25;color:#16211F;text-align:left;white-space:nowrap;"><b>While pass 1 runs</b></p>
+<p class="t " style="left:0px;top:190px;width:360px;font-size:28px;line-height:1.25;color:#0B5F56;text-align:center;white-space:nowrap;">used by the multiplier</p>
+<p class="t " style="left:420px;top:190px;width:360px;font-size:28px;line-height:1.25;color:#92400E;text-align:center;white-space:nowrap;">shifting in quietly</p>
+</div>
+<div class="fig" style="left:128px;top:600px;width:790px;height:250px">
+<p class="box" style="left:0px;top:60px;width:360px;height:110px;background:#0B5F56;color:#FFFFFF;font-size:32px;border-radius:8px;font-weight:600;">active: tile 2</p>
+<p class="box" style="left:420px;top:60px;width:360px;height:110px;background:#E4E6DF;color:#16211F;font-size:30px;border-radius:8px;font-weight:600;">spare: free for tile 3</p>
+<svg aria-label="At the swap, active takes tile 2 and spare is free again" width="790" height="250" viewBox="0 0 790 250" xmlns="http://www.w3.org/2000/svg" style="position:absolute;left:0px;top:0px;width:790px;height:250px"><path d="M360.0 115.0 L382.4 125.8 L382.4 104.2 Z" fill="#92400E"/><path d="M420.0 115.0 L377.3 115.0" fill="none" stroke="#92400E" stroke-width="6"/></svg>
+<p class="t " style="left:0px;top:0px;width:700px;font-size:30px;line-height:1.25;color:#16211F;text-align:left;white-space:nowrap;"><b>After the swap</b></p>
+</div>
+<p class="t " style="left:1040px;top:300px;width:752px;font-size:30px;">The spare register can shift while the active one multiplies. Neither disturbs the other.</p>
+<p class="t " style="left:1040px;top:440px;width:752px;font-size:30px;">The <b>swap</b> signal travels with the first input row of a pass. It crosses the grid along the same diagonal as the data.</p>
+<p class="t " style="left:1040px;top:625px;width:752px;font-size:30px;color:#0B5F56;font-weight:600;">So every cell changes weights at exactly the moment the new pass reaches it, and no cell has to wait for the others.</p>
+<div class="pg"></div>
+<aside>This trick is called double buffering. You will see it again and again: in display hardware, in DMA engines, and in TPU v1's own cells, which hold one active tile and one waiting.
+Cost: 8 flip-flops per cell. Benefit: up to a quarter of the run time in our example.
+Notice that during a swap different cells are on different tiles. The top left cell may already be working on tile 2 while the bottom right cell still finishes tile 1. That is correct and it is the point.</aside>
+</section>

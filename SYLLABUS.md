@@ -19,7 +19,7 @@ The structure starts from [MIT 6.5930, Hardware Architecture for Deep Learning](
 | 4 | Operations around the grid (L02) | Book: Kernel Computation. TPU paper, section 2 | The vector unit | ReLU, add, table functions and pooling match Python | Activation and pooling unit |
 | 5 | Instructions and control (L06) | TPU paper, section 2 | Instructions that run themselves | three units run at once and no dependency is ever broken | Instruction set, control, DMA order |
 | 6 | Mapping, partitioning and fusion (L03 to L06) | Book: Operation Mapping on Specialized Hardware. [TVM](https://arxiv.org/abs/1802.04799) | A compiler | 100 random networks give exact results and three benchmarks meet their cycle limits | Software stack |
-| Project | Assemble your TPU | TPU paper, sections 4 and 7 | Design project | your parts run a digit classifier as one machine, and one design change is measured | The whole chip |
+| Project | Assemble your TPU | TPU paper, sections 4 and 7 | Design project | a chip built from your grid and rescale unit runs a digit classifier from instructions, and one design change is measured | The whole chip |
 | 7 | TPU generations compared (L07 to L11 as background) | [TPU v2 to Ironwood](https://arxiv.org/pdf/2606.15870); [TPU 8t and 8i](https://cloud.google.com/blog/products/compute/tpu-8t-and-tpu-8i-technical-deep-dive). Book: Exploiting Sparsity; Advanced Technologies | Written comparison | you can say what changed in each generation, what it cost, and why | What came next |
 
 Lab time is about 47 hours, and the project 25 to 40.

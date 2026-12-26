@@ -1,0 +1,23 @@
+<section id="cell">
+<h2>Start with one cell</h2>
+<div class="fig" style="left:128px;top:290px;width:900px;height:560px">
+<div class="box" style="left:170px;top:80px;width:560px;height:400px;background:#FFFFFF;color:#16211F;font-size:26px;border-radius:14px;border:3px solid #16211F;"></div>
+<p class="box" style="left:220px;top:130px;width:170px;height:80px;background:#FBE7C8;color:#92400E;font-size:28px;border-radius:8px;font-weight:600;">weight w</p>
+<p class="box" style="left:220px;top:320px;width:130px;height:80px;background:#E4E6DF;color:#16211F;font-size:44px;border-radius:8px;">×</p>
+<p class="box" style="left:520px;top:320px;width:130px;height:80px;background:#D3ECE6;color:#0B5F56;font-size:44px;border-radius:8px;">+</p>
+<svg aria-label="One cell: input a enters from the left, partial sum enters from the top, the stored weight multiplies a and the result is added to the sum" width="900" height="560" viewBox="0 0 900 560" xmlns="http://www.w3.org/2000/svg" style="position:absolute;left:0px;top:0px;width:900px;height:560px"><path d="M220.0 360.0 L197.6 349.2 L197.6 370.8 Z" fill="#1D4ED8"/><path d="M0.0 360.0 L202.7 360.0" fill="none" stroke="#1D4ED8" stroke-width="6"/><path d="M285.0 320.0 L294.5 300.3 L275.5 300.3 Z" fill="#92400E"/><path d="M285.0 210.0 L285.0 304.8" fill="none" stroke="#92400E" stroke-width="5"/><path d="M520.0 360.0 L500.3 350.5 L500.3 369.5 Z" fill="#16211F"/><path d="M350.0 360.0 L504.8 360.0" fill="none" stroke="#16211F" stroke-width="5"/><path d="M585.0 320.0 L595.8 297.6 L574.2 297.6 Z" fill="#0B5F56"/><path d="M585.0 0.0 L585.0 302.7" fill="none" stroke="#0B5F56" stroke-width="6"/><path d="M585.0 560.0 L595.8 537.6 L574.2 537.6 Z" fill="#0B5F56"/><path d="M585.0 400.0 L585.0 542.7" fill="none" stroke="#0B5F56" stroke-width="6"/><path d="M900.0 440.0 L877.6 429.2 L877.6 450.8 Z" fill="#1D4ED8"/><path d="M120.0 360.0 L120.0 440.0 L882.7 440.0" fill="none" stroke="#1D4ED8" stroke-width="6"/></svg>
+<p class="t " style="left:0px;top:310px;width:160px;font-size:28px;line-height:1.25;color:#1D4ED8;text-align:left;font-weight:600;white-space:nowrap;">a in</p>
+<p class="t " style="left:760px;top:390px;width:140px;font-size:28px;line-height:1.25;color:#1D4ED8;text-align:left;font-weight:600;white-space:nowrap;">a out</p>
+<p class="t " style="left:605px;top:10px;width:200px;font-size:28px;line-height:1.25;color:#0B5F56;text-align:left;font-weight:600;white-space:nowrap;">sum in</p>
+<p class="t " style="left:605px;top:505px;width:200px;font-size:28px;line-height:1.25;color:#0B5F56;text-align:left;font-weight:600;white-space:nowrap;">sum out</p>
+</div>
+<h3 class="t" style="left:1100px;top:300px;width:690px;color:#16211F">Every clock cycle, a cell</h3>
+<div class="t" style="left:1100px;top:365px;width:680px"><ol style="font-size:30px"><li>multiplies the input by its stored weight</li><li>adds the result to the sum from above</li><li>passes the sum down and the input right</li></ol></div>
+<p class="t " style="left:1100px;top:620px;width:680px;font-size:38px;color:#0B5F56;font-weight:600;">sum out = sum in + a × w</p>
+<p class="t " style="left:1100px;top:705px;width:680px;font-size:30px;">It has no instructions, no address and no memory request. It only talks to its neighbours, so its wires stay short.</p>
+<p class="foot">Weight-stationary design, as in TPU v1</p>
+<div class="pg"></div>
+<aside>The two outputs are registers, so each hop takes one clock cycle. That is what lets a grid of thousands of cells run at the speed of one cell: no signal has to cross the whole chip in a cycle.
+This is a weight-stationary cell: the weight stays put while inputs and sums move. Other choices exist. In an output-stationary design the sum stays and the weights move. The course compares them in the dataflow unit.
+In Lab T1 you write this cell in Verilog, with a second weight register so the next weight can be loaded early.</aside>
+</section>

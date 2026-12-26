@@ -1,0 +1,21 @@
+<section id="energy" class="tint">
+<h2>Moving a number costs far more than multiplying it</h2>
+<div class="fig" style="left:128px;top:280px;width:1664px;height:420px">
+
+<svg aria-label="Bar chart: multiply-add 0.1 pJ, byte from 8 KB SRAM 0.94, byte from 1 MB SRAM 1.75, byte from HBM2 at least 31" width="1664" height="420" viewBox="0 0 1664 420" xmlns="http://www.w3.org/2000/svg" style="position:absolute;left:0px;top:0px;width:1664px;height:420px"><rect x="540" y="10" width="4.0" height="68" rx="3" fill="#0B5F56"/><rect x="540" y="115" width="27.1" height="68" rx="3" fill="#B45309"/><rect x="540" y="220" width="50.4" height="68" rx="3" fill="#B45309"/><rect x="540" y="325" width="900.0" height="68" rx="3" fill="#B45309"/></svg>
+<p class="t " style="left:0px;top:26px;width:520px;font-size:28px;line-height:1.25;color:#16211F;text-align:left;white-space:nowrap;">One 8-bit multiply-add</p>
+<p class="t " style="left:562px;top:24px;width:200px;font-size:30px;line-height:1.25;color:#16211F;text-align:left;font-weight:600;white-space:nowrap;">0.1 pJ</p>
+<p class="t " style="left:0px;top:131px;width:520px;font-size:28px;line-height:1.25;color:#16211F;text-align:left;white-space:nowrap;">Fetch 1 byte, 8 KB on-chip memory</p>
+<p class="t " style="left:585.072px;top:129px;width:200px;font-size:30px;line-height:1.25;color:#16211F;text-align:left;font-weight:600;white-space:nowrap;">0.94 pJ</p>
+<p class="t " style="left:0px;top:236px;width:520px;font-size:28px;line-height:1.25;color:#16211F;text-align:left;white-space:nowrap;">Fetch 1 byte, 1 MB on-chip memory</p>
+<p class="t " style="left:608.4px;top:234px;width:200px;font-size:30px;line-height:1.25;color:#16211F;text-align:left;font-weight:600;white-space:nowrap;">1.75 pJ</p>
+<p class="t " style="left:0px;top:341px;width:520px;font-size:28px;line-height:1.25;color:#16211F;text-align:left;white-space:nowrap;">Fetch 1 byte, HBM2 off the chip</p>
+<p class="t " style="left:1458.0px;top:339px;width:200px;font-size:30px;line-height:1.25;color:#16211F;text-align:left;font-weight:600;white-space:nowrap;">31 pJ</p>
+</div>
+<p class="t " style="left:128px;top:735px;width:1560px;font-size:30px;">One byte from off-chip memory costs as much energy as <b>about 310 multiply-adds</b>. So the design goal is not more multipliers. It is to use each fetched byte as many times as possible.</p>
+<p class="foot">Data: Jouppi et al., Ten Lessons From Three Generations, 2021, Table 2</p>
+<div class="pg"></div>
+<aside>Figures are for a 7 nm process. The source gives memory energy per 64 bits: 7.5 pJ for 8 KB SRAM, 14 pJ for 1 MB SRAM, 250 to 450 pJ for HBM2. The chart divides by eight and uses the low end for HBM2.
+The multiply-add is an int8 multiply (0.07 pJ) plus a 32-bit add (0.03 pJ).
+31 divided by 0.1 is about 310. Keep that ratio in mind: it explains the grid, the large on-chip memory, and why batch size matters.</aside>
+</section>

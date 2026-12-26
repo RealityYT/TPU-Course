@@ -1,0 +1,29 @@
+<section id="overlap" class="tint">
+<h2>The grid sits idle unless loading overlaps computing</h2>
+<div class="fig" style="left:128px;top:280px;width:1664px;height:190px">
+<p class="box" style="left:0px;top:50px;width:74px;height:70px;background:#FBE7C8;color:#92400E;font-size:26px;border-radius:4px;">8</p>
+<p class="box" style="left:77px;top:50px;width:611px;height:70px;background:#DCE6FB;color:#1D4ED8;font-size:26px;border-radius:4px;">stream 64 rows</p>
+<p class="box" style="left:691px;top:50px;width:131px;height:70px;background:#E4E6DF;color:#16211F;font-size:26px;border-radius:4px;">drain 14</p>
+<p class="box" style="left:826px;top:50px;width:74px;height:70px;background:#FBE7C8;color:#92400E;font-size:26px;border-radius:4px;">8</p>
+<p class="box" style="left:902px;top:50px;width:611px;height:70px;background:#DCE6FB;color:#1D4ED8;font-size:26px;border-radius:4px;">stream 64 rows</p>
+<p class="box" style="left:1517px;top:50px;width:131px;height:70px;background:#E4E6DF;color:#16211F;font-size:26px;border-radius:4px;">drain 14</p>
+
+<p class="t " style="left:0px;top:4px;width:700px;font-size:28px;line-height:1.25;color:#16211F;text-align:left;white-space:nowrap;"><b>One at a time:</b> load, stream, drain, then start again</p>
+<p class="t " style="left:0px;top:135px;width:600px;font-size:26px;line-height:1.25;color:#92400E;text-align:left;white-space:nowrap;">load weights: 8 cycles</p>
+</div>
+<div class="fig" style="left:128px;top:545px;width:1664px;height:190px">
+<p class="box" style="left:0px;top:50px;width:74px;height:70px;background:#FBE7C8;color:#92400E;font-size:26px;border-radius:4px;">8</p>
+<p class="box" style="left:77px;top:110px;width:611px;height:70px;background:#DCE6FB;color:#1D4ED8;font-size:26px;border-radius:4px;">stream 64 rows</p>
+<p class="box" style="left:614px;top:50px;width:74px;height:70px;background:#FBE7C8;color:#92400E;font-size:26px;border-radius:4px;">8</p>
+<p class="box" style="left:691px;top:110px;width:611px;height:70px;background:#DCE6FB;color:#1D4ED8;font-size:26px;border-radius:4px;">stream 64 rows</p>
+
+<p class="t " style="left:0px;top:4px;width:900px;font-size:28px;line-height:1.25;color:#16211F;text-align:left;white-space:nowrap;"><b>Overlapped:</b> load the next tile while this one is still working</p>
+</div>
+<p class="t " style="left:128px;top:775px;width:1620px;font-size:30px;">One at a time, a pass takes 86 cycles for 64 rows of useful work: 74% busy. Overlapping needs a <b>second weight register in every cell</b>, so the next tile can wait next to the one in use.</p>
+<p class="foot">Bars drawn roughly to scale, one unit per clock cycle</p>
+<div class="pg"></div>
+<aside>8 cycles to load + 64 to stream + 14 to drain = 86 cycles, times 64 passes = 5,504 cycles for our lab multiply. The least possible is 262,144 divided by 64 cells = 4,096.
+The drain part is wasteful because a cell at the top left finishes long before the bottom right cell does.
+The overlapped picture is a sketch, not an exact schedule. How closely two passes can follow each other is the main question of Lab T1, so the answer is not here.
+TPU v1 did the same thing: its cells keep one tile active while the next one shifts in.</aside>
+</section>

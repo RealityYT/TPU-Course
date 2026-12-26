@@ -1,0 +1,4 @@
+<section id="s02"><h2>This week</h2><div style="position:absolute;left:128px;top:230px;width:1664px;display:flex;flex-direction:column;gap:36px"><p style="font-size:32px;color:#0F5E56;"><b>Key question:</b> starting from three nested loops, how do you derive every possible grid, including which values stay still?</p><div style="background:#12312E;border-radius:12px;padding:28px 36px"><pre style="color:#F4F1E8;font-size:26px;line-height:1.45">for i in range(N):
+    for j in range(M):
+        for k in range(K):
+            C[i][j] += A[i][k] * B[k][j]</pre></div><p style="font-size:30px;color:#16211F;">The loops say <b>what</b> to compute. They do not say where or when. Choosing those two things is the whole design.</p></div><div class="pg"></div><aside>Weeks 1 to 3 used one grid as given. This week shows it is one choice among several, and how to find the others systematically.</aside></section>

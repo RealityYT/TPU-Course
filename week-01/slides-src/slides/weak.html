@@ -1,0 +1,21 @@
+<section id="weak">
+<h2>What a TPU does badly</h2>
+<div class="panel" style="left:128px;top:280px;width:816px;height:262px;background:#FFFFFF"></div>
+<h3 class="t" style="left:168px;top:312px;width:736px;color:#0B5F56">Few rows at a time</h3>
+<p class="t " style="left:168px;top:370px;width:736px;font-size:30px;">A pass costs 2S − 2 extra cycles and a full weight load, however few rows use it.</p>
+<div class="panel" style="left:976px;top:280px;width:816px;height:262px;background:#FFFFFF"></div>
+<h3 class="t" style="left:1016px;top:312px;width:736px;color:#0B5F56">Scattered lookups</h3>
+<p class="t " style="left:1016px;top:370px;width:736px;font-size:30px;">Embedding tables read a few random rows. A grid cannot help, so TPU v4 has separate units for them, 5 to 7× faster.</p>
+<div class="panel" style="left:128px;top:570px;width:816px;height:262px;background:#FFFFFF"></div>
+<h3 class="t" style="left:168px;top:602px;width:736px;color:#0B5F56">Sparse matrices</h3>
+<p class="t " style="left:168px;top:660px;width:736px;font-size:30px;">The grid multiplies zeros at full price. Skipping them would break the fixed timing.</p>
+<div class="panel" style="left:976px;top:570px;width:816px;height:262px;background:#FFFFFF"></div>
+<h3 class="t" style="left:1016px;top:602px;width:736px;color:#0B5F56">Shapes that change</h3>
+<p class="t " style="left:1016px;top:660px;width:736px;font-size:30px;">The plan is made for one shape. Others are padded up or compiled again.</p>
+<p class="foot">SparseCore figures: Jouppi et al., 2023</p>
+<div class="pg"></div>
+<aside>Each weakness is the other side of a strength. The fixed timing that removes control logic also removes the ability to react.
+On embeddings: TPU v4's SparseCores give 5 to 7 times the speed on models that rely on embeddings, for about 5% of the chip's area and power. A small specialised unit beside a large one is a common pattern.
+On sparsity: the course looks at designs such as Eyeriss, which save energy by switching off a multiplier when it sees a zero, without trying to skip the cycle.
+If you ever judge a new accelerator, look for this list first. Vendors rarely put it on slide one.</aside>
+</section>

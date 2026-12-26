@@ -1,0 +1,30 @@
+{
+ "title": "How GPUs work",
+ "order": [
+  "cover",
+  "split",
+  "kernel",
+  "warp",
+  "core",
+  "waiting",
+  "howmany",
+  "branch",
+  "stack",
+  "schedule",
+  "registers",
+  "banks",
+  "coalesce",
+  "misses",
+  "dram",
+  "roofline",
+  "matrix",
+  "v100",
+  "beyond",
+  "recap",
+  "check",
+  "sources"
+ ],
+ "fonts": [
+  "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400..800&family=JetBrains+Mono:wght@400;700&display=swap"
+ ]
+}

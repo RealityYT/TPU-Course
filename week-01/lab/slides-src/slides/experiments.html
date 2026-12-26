@@ -1,0 +1,16 @@
+<section id="experiments" class="tint">
+<h2>Use your formula to explore the design</h2>
+<div class="t" style="left:128px;top:270px;width:520px"><table style="font-size:30px;width:520px"><tr><th style="width:220px;text-align:right;">Rows N</th><th style="width:300px;text-align:right;">Grid busy</th></tr><tr><td style="text-align:right;">8</td><td style="text-align:right;"></td></tr><tr><td style="text-align:right;">15</td><td style="text-align:right;"></td></tr><tr><td style="text-align:right;">32</td><td style="text-align:right;"></td></tr><tr><td style="text-align:right;">64</td><td style="text-align:right;">99.5%</td></tr></table></div>
+<div class="t" style="left:700px;top:270px;width:520px"><table style="font-size:30px;width:520px"><tr><th style="width:250px;text-align:right;">Grid size S</th><th style="width:270px;text-align:right;">Grid busy</th></tr><tr><td style="text-align:right;">4</td><td style="text-align:right;"></td></tr><tr><td style="text-align:right;">8</td><td style="text-align:right;">99.5%</td></tr><tr><td style="text-align:right;">16</td><td style="text-align:right;"></td></tr><tr><td style="text-align:right;">32</td><td style="text-align:right;"></td></tr></table></div>
+<div class="t" style="left:1272px;top:270px;width:520px"><table style="font-size:30px;width:520px"><tr><th style="width:180px;text-align:right;">Wait G</th><th style="width:340px;text-align:right;">Cycles, N = 20</th></tr><tr><td style="text-align:right;">1</td><td style="text-align:right;"></td></tr><tr><td style="text-align:right;">2</td><td style="text-align:right;"></td></tr><tr><td style="text-align:right;">4</td><td style="text-align:right;"></td></tr><tr><td style="text-align:right;">8</td><td style="text-align:right;"></td></tr></table></div>
+<p class="t " style="left:128px;top:625px;width:520px;font-size:30px;">K = M = 64, S = 8. Where does it stop improving, and why there?</p>
+<p class="t " style="left:700px;top:625px;width:520px;font-size:30px;">64 × 64 × 64. Four times the cells, but how much faster?</p>
+<p class="t " style="left:1272px;top:625px;width:520px;font-size:30px;">K = M = 64, S = 8. At which G does the weight memory take over?</p>
+<p class="t " style="left:128px;top:790px;width:1664px;font-size:30px;color:#0B5F56;font-weight:600;">Write one or two sentences for each table. The reason matters more than the numbers.</p>
+<p class="foot">Two cells are filled in so you can check your formula</p>
+<div class="pg"></div>
+<aside>Predict each column before you run it. Being surprised is where the learning is.
+For the first table, relate the bend in the numbers to the two limits from Part B.
+For the second, compute cycles as well as the busy share. A bigger grid can be faster and less efficient at the same time, and someone has to decide which matters.
+For the third, set N = 20 and try every G from 1 to 8. The lab keeps G no larger than S. Then ask what N you would need to hide a slow weight memory. That is the batch size question in real life.</aside>
+</section>

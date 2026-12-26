@@ -1,0 +1,21 @@
+body { font-family: Inter, sans-serif; color: #16211F; font-size: 30px; line-height: 1.45; }
+section { background: #FAF8F3; counter-increment: page; }
+section.tint { background: #EAF0EA; }
+section.dark { background: #12312E; color: #F4F1E8; }
+h1, h2, h3 { font-family: "Space Grotesk", sans-serif; }
+h1 { font-size: 112px; font-weight: 700; line-height: 1.02; letter-spacing: -2px; }
+h2 { position: absolute; left: 128px; top: 92px; width: 1664px; font-size: 56px; font-weight: 600; line-height: 1.12; letter-spacing: -1px; }
+h3 { font-size: 34px; font-weight: 600; line-height: 1.25; }
+p { font-size: 30px; line-height: 1.45; margin: 0; }
+li { margin: 0 0 14px 0; }
+ul, ol { font-size: 30px; line-height: 1.45; margin: 0; padding-left: 44px; }
+pre { font-size: 28px; line-height: 1.5; margin: 0; }
+table { font-size: 28px; line-height: 1.35; }
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1480px; height: 32px; font-size: 24px; line-height: 32px; color: #5B6663; white-space: nowrap; }
+.pg { position: absolute; right: 128px; bottom: 64px; width: 100px; height: 32px; font-size: 24px; line-height: 32px; text-align: right; color: #5B6663; }
+.pg::after { content: counter(page); }
+.fig { position: absolute; }
+.t { position: absolute; }
+.box { position: absolute; box-sizing: border-box; align-content: center; text-align: center; border-radius: 8px; line-height: 1.25; }
+.big { font-family: "Space Grotesk", sans-serif; font-weight: 700; line-height: 1; letter-spacing: -2px; }
+.panel { position: absolute; box-sizing: border-box; border-radius: 12px; }

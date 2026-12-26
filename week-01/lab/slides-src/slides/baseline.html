@@ -1,0 +1,20 @@
+<section id="baseline" class="tint">
+<h2>Where the 5,504 cycles go</h2>
+<div class="fig" style="left:128px;top:280px;width:1664px;height:250px">
+<p class="box" style="left:0px;top:60px;width:151px;height:110px;background:#FBE7C8;color:#92400E;font-size:30px;border-radius:8px;font-weight:600;">8</p>
+<p class="box" style="left:155px;top:60px;width:1234px;height:110px;background:#DCE6FB;color:#1D4ED8;font-size:30px;border-radius:8px;font-weight:600;">64 cycles: stream the rows of A</p>
+<p class="box" style="left:1393px;top:60px;width:271px;height:110px;background:#E4E6DF;color:#16211F;font-size:30px;border-radius:8px;font-weight:600;">14: drain</p>
+
+<p class="t " style="left:0px;top:10px;width:500px;font-size:28px;line-height:1.25;color:#92400E;text-align:left;font-weight:600;white-space:nowrap;">load weights</p>
+<p class="t " style="left:0px;top:190px;width:900px;font-size:30px;line-height:1.25;color:#16211F;text-align:left;white-space:nowrap;">One pass = 86 cycles. The job needs 64 passes: 64 × 86 = 5,504.</p>
+</div>
+<h3 class="t" style="left:128px;top:590px;width:780px;color:#92400E">Loading: 8 cycles</h3>
+<p class="t " style="left:128px;top:645px;width:780px;font-size:30px;">One row of weights per cycle, for 8 rows. The grid computes nothing meanwhile.</p>
+<h3 class="t" style="left:992px;top:590px;width:800px;color:#16211F">Draining: 14 cycles</h3>
+<p class="t " style="left:992px;top:645px;width:800px;font-size:30px;">2S − 2 cycles for the last row to cross the diagonal. Most cells are already free, but nobody uses them.</p>
+<p class="t " style="left:128px;top:800px;width:1664px;font-size:30px;font-weight:600;">Together that is 22 idle cycles in every pass, or 1,408 over the whole job.</p>
+<div class="pg"></div>
+<aside>The numbers come straight from the starter sequencer: load, stream, wait for the grid to empty, start again.
+22 times 64 = 1,408. You will win back all but 22 of them: 5,504 − 4,118 = 1,386. One load at the start and one drain at the end can never be avoided.
+For the 64-row job the waste is 26%. Work out the same share for N = 8 rows and you will see why short jobs hurt.</aside>
+</section>

@@ -1,0 +1,35 @@
+<section id="roofline">
+<h2>The roofline shows what is holding you back</h2>
+<div class="fig" style="left:128px;top:270px;width:1120px;height:600px">
+
+<svg aria-label="Roofline chart for TPU v1 on log axes: speed rises with operations per byte until 1,350, then is flat at 92 TOPS; six measured programs sit below the roof" width="1120" height="600" viewBox="0 0 1120 600" xmlns="http://www.w3.org/2000/svg" style="position:absolute;left:0px;top:0px;width:1120px;height:600px"><path d="M110 490 H1070" stroke="#D5D8D0" stroke-width="2"/><path d="M110 255 H1070" stroke="#D5D8D0" stroke-width="2"/><path d="M110 20 H1070" stroke="#D5D8D0" stroke-width="2"/><path d="M110 20 V490" stroke="#D5D8D0" stroke-width="2"/><path d="M430 20 V490" stroke="#D5D8D0" stroke-width="2"/><path d="M750 20 V490" stroke="#D5D8D0" stroke-width="2"/><path d="M1070 20 V490" stroke="#D5D8D0" stroke-width="2"/><path d="M163.6 490.0 L792.0 28.5 L1070.0 28.5" fill="none" stroke="#16211F" stroke-width="6"/><circle cx="526.3" cy="233.9" r="11" fill="#B45309"/><circle cx="502.1" cy="258.1" r="11" fill="#B45309"/><circle cx="368.0" cy="356.5" r="11" fill="#B45309"/><circle cx="424.3" cy="384.9" r="11" fill="#B45309"/><circle cx="897.4" cy="35.4" r="11" fill="#B45309"/><circle cx="827.8" cy="219.9" r="11" fill="#B45309"/></svg>
+<p class="t " style="left:0px;top:474.0px;width:95px;font-size:26px;line-height:1.25;color:#16211F;text-align:right;white-space:nowrap;">1</p>
+<p class="t " style="left:0px;top:239.0px;width:95px;font-size:26px;line-height:1.25;color:#16211F;text-align:right;white-space:nowrap;">10</p>
+<p class="t " style="left:0px;top:4.0px;width:95px;font-size:26px;line-height:1.25;color:#16211F;text-align:right;white-space:nowrap;">100</p>
+<p class="t " style="left:50.0px;top:498px;width:120px;font-size:26px;line-height:1.25;color:#16211F;text-align:center;white-space:nowrap;">10</p>
+<p class="t " style="left:370.0px;top:498px;width:120px;font-size:26px;line-height:1.25;color:#16211F;text-align:center;white-space:nowrap;">100</p>
+<p class="t " style="left:690.0px;top:498px;width:120px;font-size:26px;line-height:1.25;color:#16211F;text-align:center;white-space:nowrap;">1,000</p>
+<p class="t " style="left:1010.0px;top:498px;width:120px;font-size:26px;line-height:1.25;color:#16211F;text-align:center;white-space:nowrap;">10,000</p>
+<p class="t " style="left:546.329598612474px;top:227.87229881174147px;width:140px;font-size:26px;line-height:1.25;color:#92400E;text-align:left;font-weight:600;white-space:nowrap;">MLP0</p>
+<p class="t " style="left:522.0989701522761px;top:256.1086424474325px;width:140px;font-size:26px;line-height:1.25;color:#92400E;text-align:left;font-weight:600;white-space:nowrap;">MLP1</p>
+<p class="t " style="left:387.9775916748439px;top:346.47259484425615px;width:140px;font-size:26px;line-height:1.25;color:#92400E;text-align:left;font-weight:600;white-space:nowrap;">LSTM0</p>
+<p class="t " style="left:444.3267945726619px;top:378.91786263457846px;width:140px;font-size:26px;line-height:1.25;color:#92400E;text-align:left;font-weight:600;white-space:nowrap;">LSTM1</p>
+<p class="t " style="left:867.3911004472325px;top:57.39286395776162px;width:140px;font-size:26px;line-height:1.25;color:#92400E;text-align:left;font-weight:600;white-space:nowrap;">CNN0</p>
+<p class="t " style="left:847.7721755796142px;top:203.9335085259857px;width:140px;font-size:26px;line-height:1.25;color:#92400E;text-align:left;font-weight:600;white-space:nowrap;">CNN1</p>
+<p class="t " style="left:110px;top:560px;width:960px;font-size:26px;line-height:1.25;color:#16211F;text-align:center;white-space:nowrap;">multiply-adds per byte of weights fetched</p>
+<p class="t " style="left:126px;top:24px;width:400px;font-size:26px;line-height:1.25;color:#16211F;text-align:left;white-space:nowrap;">trillion operations per second</p>
+</div>
+<h3 class="t" style="left:1310px;top:285px;width:482px;color:#16211F">On the slope</h3>
+<p class="t " style="left:1310px;top:335px;width:482px;font-size:30px;">Memory is the limit. More multipliers would sit idle.</p>
+<h3 class="t" style="left:1310px;top:470px;width:482px;color:#16211F">On the flat part</h3>
+<p class="t " style="left:1310px;top:520px;width:482px;font-size:30px;">The grid is the limit. This is where you want to be.</p>
+<h3 class="t" style="left:1310px;top:655px;width:482px;color:#16211F">The corner</h3>
+<p class="t " style="left:1310px;top:705px;width:482px;font-size:30px;">1,350 multiply-adds per byte. Four of Google’s six programs were far to its left.</p>
+<p class="foot">Data: Jouppi et al., 2017</p>
+<div class="pg"></div>
+<aside>Both axes are logarithmic. The height of the slope at intensity I is 34 GB/s times I times 2 operations per multiply-add.
+The corner is where the two limits meet: 45.9 trillion multiply-adds per second divided by 34 billion bytes per second = 1,350.
+MLP and LSTM are fully connected and recurrent networks: each weight is used only once per example, so their intensity is about the batch size. CNN weights are reused across the image, so CNN intensity is high.
+CNN1 is the interesting one. It sits right of the corner but far below the roof, because many of its layers use only part of the grid and it also waits for weights. A roofline gives an upper limit, not a prediction.
+You can draw this for any chip from two numbers: peak speed and memory bandwidth.</aside>
+</section>

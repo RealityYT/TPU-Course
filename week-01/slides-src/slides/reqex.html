@@ -1,0 +1,23 @@
+<section id="reqex">
+<h2>Worked example: one column, then back to 8 bits</h2>
+<h3 class="t" style="left:128px;top:200px;width:700px;color:#16211F">In the cells: multiply and add</h3>
+<div class="fig" style="left:128px;top:270px;width:760px;height:640px">
+<p class="box" style="left:0px;top:0px;width:700px;height:150px;background:#D3ECE6;color:#0B5F56;font-size:30px;border-radius:8px;">cell 1: 100 × 50 = 5,000<br>sum so far: 0 + 5,000 = <b>5,000</b></p>
+<p class="box" style="left:0px;top:200px;width:700px;height:150px;background:#D3ECE6;color:#0B5F56;font-size:30px;border-radius:8px;">cell 2: 90 × 70 = 6,300<br>sum so far: 5,000 + 6,300 = <b>11,300</b></p>
+<p class="box" style="left:0px;top:400px;width:700px;height:150px;background:#D3ECE6;color:#0B5F56;font-size:30px;border-radius:8px;">cell 3: 43 × 25 = 1,075<br>sum so far: 11,300 + 1,075 = <b>12,375</b></p>
+<svg aria-label="The running sum passes down from cell 1 to cell 3" width="760" height="640" viewBox="0 0 760 640" xmlns="http://www.w3.org/2000/svg" style="position:absolute;left:0px;top:0px;width:760px;height:640px"><path d="M350 200 L341 183 L359 183 Z" fill="#16211F"/><path d="M350 150 L350 186" fill="none" stroke="#16211F" stroke-width="4"/><path d="M350 400 L341 383 L359 383 Z" fill="#16211F"/><path d="M350 350 L350 386" fill="none" stroke="#16211F" stroke-width="4"/><path d="M350 610 L341 593 L359 593 Z" fill="#16211F"/><path d="M350 550 L350 596" fill="none" stroke="#16211F" stroke-width="4"/></svg>
+</div>
+<p class="t" style="left:128px;top:890px;width:760px;font-size:28px;">12,375 leaves the bottom of the column as a 32-bit number.</p>
+<h3 class="t" style="left:992px;top:200px;width:800px;color:#16211F">After the column: scale and clamp</h3>
+<div class="fig" style="left:992px;top:270px;width:800px;height:640px">
+<p class="box" style="left:0px;top:0px;width:800px;height:130px;background:#FBE7C8;color:#92400E;font-size:30px;border-radius:8px;">We want 12,375 × 0.0025<br>0.0025 ≈ 20,972 ÷ 2²³</p>
+<p class="box" style="left:0px;top:170px;width:800px;height:130px;background:#FBE7C8;color:#92400E;font-size:30px;border-radius:8px;"><b>Multiply:</b> 12,375 × 20,972<br>= 259,528,500</p>
+<p class="box" style="left:0px;top:340px;width:800px;height:130px;background:#FBE7C8;color:#92400E;font-size:30px;border-radius:8px;"><b>Shift right 23 bits</b>, rounding<br>259,528,500 ÷ 8,388,608 = 30.94</p>
+<p class="box" style="left:0px;top:510px;width:800px;height:130px;background:#DCE6FB;color:#1D4ED8;font-size:30px;border-radius:8px;">Round to <b>31</b>. It is inside −128…127,<br>so the 8-bit output is <b>31</b></p>
+<svg aria-label="Scale, then shift, then round and clamp" width="800" height="640" viewBox="0 0 800 640" xmlns="http://www.w3.org/2000/svg" style="position:absolute;left:0px;top:0px;width:800px;height:640px"><path d="M400 170 L391 153 L409 153 Z" fill="#16211F"/><path d="M400 130 L400 156" fill="none" stroke="#16211F" stroke-width="4"/><path d="M400 340 L391 323 L409 323 Z" fill="#16211F"/><path d="M400 300 L400 326" fill="none" stroke="#16211F" stroke-width="4"/><path d="M400 510 L391 493 L409 493 Z" fill="#16211F"/><path d="M400 470 L400 496" fill="none" stroke="#16211F" stroke-width="4"/></svg>
+</div>
+<div class="pg"></div>
+<aside>Only three cells are shown; a real column has one cell for every weight in it. All the inputs and weights fit in 8 bits, but the products and the sum do not.
+The factor 0.0025 is chosen beforehand from how large the sums get. Hardware has no decimals, so it multiplies by a whole number and then drops bits.
+Rounding is done by adding half of 2 to the 23rd before shifting. A result above 127 would become 127, and below −128 would become −128.</aside>
+</section>

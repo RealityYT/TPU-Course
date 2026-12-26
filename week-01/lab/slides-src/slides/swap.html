@@ -1,0 +1,11 @@
+<section id="swap">
+<h2>The swap must apply to the value that carries it</h2>
+<div class="t" style="left:128px;top:270px;width:1664px"><table style="font-size:30px;width:1664px"><tr><th style="width:140px;">Cycle</th><th style="width:440px;">a_in</th><th style="width:140px;">sw_in</th><th style="width:484px;">Weight in the multiply</th><th style="width:460px;">Active after this clock edge</th></tr><tr><td>10</td><td>last value of tile 1</td><td>0</td><td>tile 1</td><td>tile 1</td></tr><tr><td>11</td><td><b>first value of tile 2</b></td><td><b>1</b></td><td><b>tile 2, taken from spare</b></td><td>tile 2</td></tr><tr><td>12</td><td>second value of tile 2</td><td>0</td><td>tile 2</td><td>tile 2</td></tr></table></div>
+<h3 class="t" style="left:128px;top:610px;width:780px;color:#92400E">The trap</h3>
+<p class="t " style="left:128px;top:665px;width:780px;font-size:30px;">A register changes at the end of the cycle. If you only copy spare into active, the first value still sees the old weight.</p>
+<h3 class="t" style="left:992px;top:610px;width:800px;color:#0B5F56">The question to answer</h3>
+<p class="t " style="left:992px;top:665px;width:800px;font-size:30px;">In cycle 11, where can the multiplier get the new weight, if active does not hold it yet?</p>
+<div class="pg"></div>
+<aside>Draw this as a waveform on paper before you write the code. Put clk, a_in, sw_in, spare, active and s_out on it.
+The cost of the answer is one 8-bit multiplexer in front of the multiplier. In Part D you will see whether it lands on your slowest path.</aside>
+</section>

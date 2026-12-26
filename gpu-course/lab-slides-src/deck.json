@@ -1,0 +1,29 @@
+{
+ "title": "Build your first GPU: Labs C1 and G0",
+ "order": [
+  "cover",
+  "goal",
+  "routes",
+  "lane",
+  "test",
+  "flow",
+  "layout",
+  "timing",
+  "sweep",
+  "arch",
+  "order",
+  "isa",
+  "regs",
+  "warps",
+  "port",
+  "program",
+  "predict",
+  "board",
+  "bugs",
+  "next",
+  "sources"
+ ],
+ "fonts": [
+  "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400..800&family=JetBrains+Mono:wght@400;700&display=swap"
+ ]
+}

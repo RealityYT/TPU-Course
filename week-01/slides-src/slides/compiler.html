@@ -1,0 +1,25 @@
+<section id="compiler">
+<h2>The compiler does what a CPU does in hardware</h2>
+<div class="fig" style="left:128px;top:290px;width:1664px;height:170px">
+<p class="box" style="left:0px;top:0px;width:240px;height:140px;background:#E4E6DF;color:#16211F;font-size:25px;border-radius:8px;"><b>Model</b><br>JAX or PyTorch</p>
+<p class="box" style="left:281px;top:0px;width:240px;height:140px;background:#DCE6FB;color:#16211F;font-size:25px;border-radius:8px;"><b>Graph</b><br>about matrices, not cells</p>
+<p class="box" style="left:562px;top:0px;width:240px;height:140px;background:#DCE6FB;color:#16211F;font-size:25px;border-radius:8px;"><b>Fuse</b><br>join steps, skip memory</p>
+<p class="box" style="left:843px;top:0px;width:240px;height:140px;background:#D3ECE6;color:#16211F;font-size:25px;border-radius:8px;"><b>Schedule</b><br>pick an order</p>
+<p class="box" style="left:1124px;top:0px;width:240px;height:140px;background:#D3ECE6;color:#16211F;font-size:25px;border-radius:8px;"><b>Assign memory</b><br>fix every address</p>
+<p class="box" style="left:1405px;top:0px;width:240px;height:140px;background:#FBE7C8;color:#16211F;font-size:25px;border-radius:8px;"><b>Program</b><br>for the chip</p>
+<svg aria-label="Compiler flow from the model to the executable" width="1664" height="170" viewBox="0 0 1664 170" xmlns="http://www.w3.org/2000/svg" style="position:absolute;left:0px;top:0px;width:1664px;height:170px"><path d="M281.0 70.0 L264.0 61.8 L264.0 78.2 Z" fill="#16211F"/><path d="M240.0 70.0 L267.9 70.0" fill="none" stroke="#16211F" stroke-width="4"/><path d="M562.0 70.0 L545.0 61.8 L545.0 78.2 Z" fill="#16211F"/><path d="M521.0 70.0 L548.9 70.0" fill="none" stroke="#16211F" stroke-width="4"/><path d="M843.0 70.0 L826.0 61.8 L826.0 78.2 Z" fill="#16211F"/><path d="M802.0 70.0 L829.9 70.0" fill="none" stroke="#16211F" stroke-width="4"/><path d="M1124.0 70.0 L1107.0 61.8 L1107.0 78.2 Z" fill="#16211F"/><path d="M1083.0 70.0 L1110.9 70.0" fill="none" stroke="#16211F" stroke-width="4"/><path d="M1405.0 70.0 L1388.0 61.8 L1388.0 78.2 Z" fill="#16211F"/><path d="M1364.0 70.0 L1391.9 70.0" fill="none" stroke="#16211F" stroke-width="4"/></svg>
+
+</div>
+<h3 class="t" style="left:128px;top:520px;width:500px;color:#16211F">It can plan because</h3>
+<p class="t " style="left:128px;top:572px;width:500px;font-size:30px;">matrix sizes are known before the program runs, and the on-chip memory is a scratchpad the program controls.</p>
+<h3 class="t" style="left:710px;top:520px;width:500px;color:#16211F">It must plan</h3>
+<p class="t " style="left:710px;top:572px;width:500px;font-size:30px;">which data sits on the chip, when each tile loads, and how a layer is cut to fit the grid.</p>
+<h3 class="t" style="left:1292px;top:520px;width:500px;color:#16211F">The price</h3>
+<p class="t " style="left:1292px;top:572px;width:500px;font-size:30px;">A new input shape usually means compiling again, and work that depends on the data is hard to plan.</p>
+<p class="foot">XLA stages simplified from the OpenXLA documentation</p>
+<div class="pg"></div>
+<aside>The compiler for TPUs is called XLA. Its real pipeline: turn the model into a graph called HLO, optimise and fuse operations, schedule them, assign buffers, and emit code. The slide simplifies the names.
+Fusion is often the largest win. If a matrix multiply is followed by an addition and a ReLU, running them as one step means the result never makes an extra trip through memory.
+Groq's chip takes the idea to the extreme: the compiler knows what every unit does in every cycle, and there are no caches or arbiters at all.
+TPU v2 and later run bundles of eight operations in one 322-bit instruction, which the compiler fills.</aside>
+</section>

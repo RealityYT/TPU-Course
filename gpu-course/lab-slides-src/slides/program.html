@@ -1,0 +1,13 @@
+<section id="program" data-transition="fade">
+<h2>The matrix program’s inner loop is seven instructions</h2>
+<div class="b ink" style="left:128px;top:250px;width:1000px;height:430px;justify-content:flex-start;padding:0 32px"><p class="code" style="">loop:
+  lb   r6, 0(r2)     # A[i][k]
+  lb   r7, 0(r3)     # B[k][j]
+  mul8 r6, r6, r7
+  add  r5, r5, r6    # running sum
+  addi r2, r2, 1     # next in row
+  addi r3, r3, 64    # next in column
+  bne  r2, r4, loop</p></div><div class="card " style="left:1190px;top:250px;width:602px;height:430px"><h3>One thread per answer</h3><p>C has 4,096 elements, so use 4,096 threads. Thread <span class="mono">t</span> computes row <span class="mono">t / 64</span> and column <span class="mono">t mod 64</span>.<br><br>Each warp then holds 8 neighboring columns of one row.</p></div><p class="t30" style="left:128px;top:730px;width:1664px;">With 32 threads on the GPU at a time, each thread finishes one element, adds 32 to its number and starts again, for 128 rounds. The whole job issues about <b>234,500</b> instructions, and 229,376 of them are in this loop.</p>
+<p class="src">My program, checked in a software model: all 4,096 answers were correct</p>
+<aside>Check the count yourself: 4,096 threads divided by 8 per warp is 512 warp-sized jobs, times 64 passes, times 7 instructions, which is 229,376. The rest is setup before each loop and the store after it. All threads in a warp loop the same number of times, so there is no divergence in this program. Use the nested if test from stage 6 to exercise the stack.</aside>
+</section>

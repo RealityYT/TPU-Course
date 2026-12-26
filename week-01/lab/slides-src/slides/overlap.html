@@ -1,0 +1,23 @@
+<section id="overlap" class="tint">
+<h2>Part B: load the next tile while this one runs</h2>
+<div class="fig" style="left:128px;top:270px;width:1664px;height:330px">
+<p class="box" style="left:330px;top:0px;width:415px;height:80px;background:#DCE6FB;color:#1D4ED8;font-size:28px;border-radius:8px;font-weight:600;">tile 1</p>
+<p class="box" style="left:750px;top:0px;width:415px;height:80px;background:#DCE6FB;color:#1D4ED8;font-size:28px;border-radius:8px;font-weight:600;">tile 2</p>
+<p class="box" style="left:1170px;top:0px;width:415px;height:80px;background:#DCE6FB;color:#1D4ED8;font-size:28px;border-radius:8px;font-weight:600;">tile 3</p>
+<p class="box" style="left:230px;top:120px;width:95px;height:80px;background:#FBE7C8;color:#92400E;font-size:28px;border-radius:8px;font-weight:600;">1</p>
+<p class="box" style="left:650px;top:120px;width:95px;height:80px;background:#FBE7C8;color:#92400E;font-size:28px;border-radius:8px;font-weight:600;">2</p>
+<p class="box" style="left:1070px;top:120px;width:95px;height:80px;background:#FBE7C8;color:#92400E;font-size:28px;border-radius:8px;font-weight:600;">3</p>
+<svg aria-label="Sketch: weight loads for the next tile sit under the rows of the current tile" width="1664" height="330" viewBox="0 0 1664 330" xmlns="http://www.w3.org/2000/svg" style="position:absolute;left:0px;top:0px;width:1664px;height:330px"><path d="M330.0 205.0 L321.8 222.0 L338.2 222.0 Z" fill="#16211F"/><path d="M330.0 240.0 L330.0 218.1" fill="none" stroke="#16211F" stroke-width="4"/><path d="M750.0 205.0 L741.8 222.0 L758.2 222.0 Z" fill="#16211F"/><path d="M750.0 240.0 L750.0 218.1" fill="none" stroke="#16211F" stroke-width="4"/><path d="M1170.0 205.0 L1161.8 222.0 L1178.2 222.0 Z" fill="#16211F"/><path d="M1170.0 240.0 L1170.0 218.1" fill="none" stroke="#16211F" stroke-width="4"/></svg>
+<p class="t " style="left:0px;top:24px;width:200px;font-size:28px;line-height:1.25;color:#1D4ED8;text-align:left;font-weight:600;white-space:nowrap;">rows of A</p>
+<p class="t " style="left:0px;top:144px;width:200px;font-size:28px;line-height:1.25;color:#92400E;text-align:left;font-weight:600;white-space:nowrap;">weights</p>
+<p class="t " style="left:230px;top:250px;width:1000px;font-size:28px;line-height:1.25;color:#16211F;text-align:left;white-space:nowrap;">each tile must be fully loaded before its first row enters</p>
+</div>
+<p class="t " style="left:128px;top:640px;width:780px;font-size:30px;">Split the sequencer into <b>two small machines</b>. The loader sends weights. The streamer sends rows of A and raises swap with row 0.</p>
+<p class="t " style="left:992px;top:640px;width:800px;font-size:30px;">They need to agree on two things only: when a tile is ready to use, and when the spare registers are free to be overwritten.</p>
+<p class="t " style="left:128px;top:820px;width:1664px;font-size:30px;color:#0B5F56;font-weight:600;">Keep the Part A tests passing at every step. They check your new schedule too.</p>
+<p class="foot">Sketch, not to scale</p>
+<div class="pg"></div>
+<aside>The starter version uses one counter for everything, which is why it cannot overlap. Two counters with a small handshake are easier to get right than one clever state machine.
+The picture shows the easy case, where streaming takes much longer than loading. The harder case is a short N, on the next slide.
+Weights go in with row S−1 first, because it has the furthest to travel. With G greater than 1, the weight memory gives one row every G cycles, so shift pulses must be spaced out.</aside>
+</section>

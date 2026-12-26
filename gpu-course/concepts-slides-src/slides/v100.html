@@ -1,0 +1,6 @@
+<section id="v100" data-transition="fade">
+<h2>A real GPU repeats the core and adds memory</h2>
+<table style="margin-top:48px"><tr><th style="width:640px"></th><th style="width:480px">Your lab GPU</th><th style="width:544px">NVIDIA V100</th></tr><tr><td>Cores (NVIDIA calls them SMs)</td><td>1</td><td>80</td></tr><tr><td>Main arithmetic lanes</td><td>8, integer</td><td>5,120, 32-bit floating point</td></tr><tr><td>Threads per warp</td><td>8</td><td>32</td></tr><tr><td>Registers</td><td>2 KB</td><td>20 MB</td></tr><tr><td>Shared cache</td><td>4 KB, from Lab G4</td><td>6 MB level 2</td></tr><tr><td>Memory bandwidth</td><td>1.3 GB/s</td><td>900 GB/s</td></tr><tr><td>Clock</td><td>83 MHz on the FPGA</td><td>1,530 MHz boost</td></tr></table>
+<p class="src">NVIDIA Volta whitepaper; your GPU’s numbers are the lab targets</p>
+<aside>The numbers are far apart, but the parts match. A V100 core has the same warp table, scheduler, register banks and coalescing memory port, only larger and more refined. The chip then adds a network that connects the 80 cores to shared cache and memory. V100 is from 2017. I use it because NVIDIA published more detail about it than about most later chips, and it is the example in your reading list.</aside>
+</section>

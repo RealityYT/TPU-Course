@@ -1,0 +1,18 @@
+<section id="setup">
+<h2>Set up, then do the parts in order</h2>
+<div class="panel" style="left:128px;top:270px;width:1000px;height:400px;background:#12312E"></div>
+<pre class="t" style="left:176px;top:310px;width:900px;color:#F4F1E8"># from the repository root
+cd week-01/lab
+
+python3 check.py a    # right answers?
+python3 check.py b    # fast enough?
+python3 check.py c    # formula matches?
+python3 check.py      # everything</pre>
+<h3 class="t" style="left:1190px;top:285px;width:602px;color:#16211F">You need</h3>
+<div class="t" style="left:1190px;top:340px;width:602px"><ul style="font-size:30px"><li>Python 3</li><li>Icarus Verilog, with iverilog and vvp on your path</li><li>Vivado, for Part D only</li></ul></div>
+<p class="t " style="left:128px;top:730px;width:1664px;font-size:30px;">Every check fails until Part A works, because the test bench multiplies real matrices on your grid. Start with Part A and do not touch the sequencer until it passes.</p>
+<div class="pg"></div>
+<aside>On Ubuntu or WSL: sudo apt install iverilog. On a Mac with Homebrew: brew install icarus-verilog. On Windows there is an installer.
+The checker takes a folder option, so you can keep several versions: python3 check.py a --dir my_version
+A failed check prints the first few wrong entries of C with the expected values. Those numbers are your best clue, as slide 9 shows.</aside>
+</section>

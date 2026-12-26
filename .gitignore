@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.vcd
+*.vvp
+utilization.txt
+timing.txt
+.Xil/
+*.jou
+*.log
+_all.html
+model.json

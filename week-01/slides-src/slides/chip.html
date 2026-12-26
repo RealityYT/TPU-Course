@@ -1,0 +1,24 @@
+<section id="chip">
+<h2>The rest of the chip exists to feed the grid</h2>
+<div class="fig" style="left:128px;top:280px;width:1080px;height:590px">
+<p class="box" style="left:400px;top:0px;width:330px;height:90px;background:#FBE7C8;color:#92400E;font-size:26px;border-radius:8px;font-weight:600;">Weight memory<br>8 GiB, off chip</p>
+<p class="box" style="left:400px;top:190px;width:330px;height:170px;background:#0B5F56;color:#FFFFFF;font-size:30px;border-radius:8px;font-weight:600;">Matrix unit<br>256 × 256 cells</p>
+<p class="box" style="left:0px;top:190px;width:280px;height:170px;background:#DCE6FB;color:#1D4ED8;font-size:28px;border-radius:8px;font-weight:600;">Unified buffer<br>24 MiB</p>
+<p class="box" style="left:400px;top:440px;width:330px;height:90px;background:#D3ECE6;color:#0B5F56;font-size:26px;border-radius:8px;font-weight:600;">Accumulators<br>4 MiB of 32-bit sums</p>
+<p class="box" style="left:0px;top:440px;width:280px;height:90px;background:#E4E6DF;color:#16211F;font-size:26px;border-radius:8px;font-weight:600;">Activation, pooling</p>
+<p class="box" style="left:850px;top:190px;width:230px;height:170px;background:#E4E6DF;color:#16211F;font-size:26px;border-radius:8px;font-weight:600;">Host computer<br>over PCIe</p>
+<svg aria-label="Block diagram of TPU v1: weight memory feeds the matrix unit, the unified buffer feeds inputs, sums go to accumulators, then activation, then back to the buffer" width="1080" height="590" viewBox="0 0 1080 590" xmlns="http://www.w3.org/2000/svg" style="position:absolute;left:0px;top:0px;width:1080px;height:590px"><path d="M565.0 190.0 L575.8 167.6 L554.2 167.6 Z" fill="#B45309"/><path d="M565.0 90.0 L565.0 172.7" fill="none" stroke="#B45309" stroke-width="6"/><path d="M400.0 275.0 L377.6 264.2 L377.6 285.8 Z" fill="#1D4ED8"/><path d="M280.0 275.0 L382.7 275.0" fill="none" stroke="#1D4ED8" stroke-width="6"/><path d="M565.0 440.0 L575.8 417.6 L554.2 417.6 Z" fill="#0B5F56"/><path d="M565.0 360.0 L565.0 422.7" fill="none" stroke="#0B5F56" stroke-width="6"/><path d="M280.0 485.0 L302.4 495.8 L302.4 474.2 Z" fill="#0B5F56"/><path d="M400.0 485.0 L297.3 485.0" fill="none" stroke="#0B5F56" stroke-width="6"/><path d="M140.0 360.0 L129.2 382.4 L150.8 382.4 Z" fill="#1D4ED8"/><path d="M140.0 440.0 L140.0 377.3" fill="none" stroke="#1D4ED8" stroke-width="6"/><path d="M140.0 190.0 L148.2 173.0 L131.8 173.0 Z" fill="#5B6663"/><path d="M965.0 190.0 L965.0 162.0 L140.0 162.0 L140.0 176.9" fill="none" stroke="#5B6663" stroke-width="4"/></svg>
+<p class="t " style="left:585px;top:104px;width:300px;font-size:28px;line-height:1.25;color:#92400E;text-align:left;font-weight:600;white-space:nowrap;">34 GB/s</p>
+</div>
+<p class="t " style="left:1290px;top:285px;width:502px;font-size:30px;font-weight:600;">65,536 cells × 700 MHz</p>
+<p class="t " style="left:1290px;top:330px;width:502px;font-size:30px;">92 trillion operations per second</p>
+<h3 class="t" style="left:1290px;top:430px;width:502px;color:#16211F">Read the loop</h3>
+<p class="t " style="left:1290px;top:482px;width:502px;font-size:30px;">Inputs leave the buffer, cross the grid, turn into sums, pass through the activation function and return to the buffer for the next layer.</p>
+<p class="t " style="left:1290px;top:745px;width:502px;font-size:30px;color:#92400E;font-weight:600;">The narrow spot is the 34 GB/s of weight memory.</p>
+<p class="foot">Redrawn and simplified from Jouppi et al., 2017</p>
+<div class="pg"></div>
+<aside>This is TPU v1, in use in Google data centres since 2015 and still the clearest example. Each multiply-add counts as two operations: 65,536 times 0.7 GHz times 2 = 92 trillion.
+A weight tile is 256 by 256 bytes = 64 KiB. At 34 GB/s it takes about 1,349 cycles to arrive, while the grid needs only 256 cycles to shift it in. So a tile must be reused for more than a thousand rows, or the grid waits for memory.
+The unified buffer is a scratchpad, not a cache. The program says exactly what goes where.
+Later TPUs keep the shape and change the parts: off-chip HBM, a programmable vector unit in place of the fixed activation block, and floating point.</aside>
+</section>

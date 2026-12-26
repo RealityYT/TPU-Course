@@ -1,0 +1,5 @@
+<section id="s14"><h2>Packing two products</h2><div style="position:absolute;left:128px;top:230px;width:1664px;display:flex;flex-direction:column;gap:36px"><div style="background:#12312E;border-radius:12px;padding:28px 36px"><pre style="color:#F4F1E8;font-size:26px;line-height:1.45">both = (b1 &lt;&lt; 16) + b0           25 bits
+p    = a * both                  = (a*b1 &lt;&lt; 16) + a*b0
+
+p0 = p[15:0]                     the low product, exact
+p1 = p[31:16] + p[15]            give back the borrow</pre></div><p style="font-size:30px;color:#16211F;">When a·b0 is negative, its sign bits run into the upper half and lower it by one. Adding bit 15 back repairs it. Only the operand <b>a</b> is shared, which is exactly what happens to an input moving along a row of the grid.</p></div><div class="pg"></div><aside>Because an input value is multiplied by the weights of two neighbouring cells, two cells can share one DSP block. Packing chains of accumulated products needs spare guard bits, which limits how many sums can be added before correcting.</aside></section>

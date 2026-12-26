@@ -1,0 +1,18 @@
+<section id="vivado">
+<h2>Part D: build the grid in Vivado</h2>
+<div class="panel" style="left:128px;top:270px;width:900px;height:110px;background:#12312E"></div>
+<pre class="t" style="left:168px;top:304px;width:840px;color:#F4F1E8">vivado -mode batch -source synth.tcl</pre>
+<p class="t " style="left:128px;top:430px;width:900px;font-size:30px;">This builds the 8 × 8 grid alone for your Urbana’s chip, the Spartan-7 XC7S50, and asks for a 100 MHz clock. Nothing is loaded onto the board yet.</p>
+<h3 class="t" style="left:128px;top:620px;width:900px;color:#16211F">Work out the top speed</h3>
+<p class="t " style="left:128px;top:672px;width:900px;font-size:34px;color:#0B5F56;font-weight:600;">longest path = 10 ns − worst slack</p>
+<p class="t " style="left:128px;top:728px;width:900px;font-size:34px;color:#0B5F56;font-weight:600;">top clock = 1 ÷ longest path</p>
+<h3 class="t" style="left:1110px;top:280px;width:682px;color:#16211F">Write down</h3>
+<div class="t" style="left:1110px;top:340px;width:682px"><table style="font-size:28px;width:682px"><tr><th style="width:470px;">From the reports</th><th style="width:212px;">Yours</th></tr><tr><td>DSP blocks, out of 120</td><td></td></tr><tr><td>Flip-flops</td><td></td></tr><tr><td>LUTs</td><td></td></tr><tr><td>Worst slack, ns</td><td></td></tr><tr><td>Slowest path, from and to</td><td></td></tr></table></div>
+<p class="t " style="left:1110px;top:745px;width:682px;font-size:30px;">Predict the DSP count first. How large could S be before the chip runs out?</p>
+<p class="foot">Chip: AMD Spartan-7 XC7S50, 120 DSP blocks</p>
+<div class="pg"></div>
+<aside>Run it from the lab folder. It reads starter/pe.v, so do it after Part A passes. Results land in utilization.txt and timing.txt; the slowest path is printed at the end.
+Honest warning: we have not been able to run this script in Vivado ourselves, only the same Verilog in the free tool Yosys, which used 64 DSP blocks. If the script complains about the part name, compare it with the marking on your chip. Send any error message and we will fix the script.
+If worst slack is negative, the formula still works: subtracting a negative number makes the path longer than 10 ns.
+Then look at where the slowest path runs. Is it the multiply-add inside the DSP block, the weight multiplexer, or a wire between cells? One pipeline register might fix it. What would that do to the timing of the grid?</aside>
+</section>

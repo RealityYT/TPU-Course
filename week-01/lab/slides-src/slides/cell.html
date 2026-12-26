@@ -1,0 +1,26 @@
+<section id="cell">
+<h2>Part A: write one cell</h2>
+<div class="fig" style="left:128px;top:270px;width:980px;height:610px">
+<div class="box" style="left:230px;top:110px;width:520px;height:390px;background:#FFFFFF;color:#16211F;font-size:26px;border-radius:14px;border:3px solid #16211F;"></div>
+<p class="box" style="left:270px;top:150px;width:150px;height:80px;background:#FBE7C8;color:#92400E;font-size:28px;border-radius:8px;font-weight:600;">spare</p>
+<p class="box" style="left:270px;top:280px;width:150px;height:80px;background:#FBE7C8;color:#92400E;font-size:28px;border-radius:8px;font-weight:600;">active</p>
+<p class="box" style="left:560px;top:260px;width:150px;height:100px;background:#D3ECE6;color:#0B5F56;font-size:28px;border-radius:8px;font-weight:600;">× then +</p>
+<svg aria-label="Ports of the cell: a, valid and swap pass from left to right; sum and weight pass from top to bottom" width="980" height="610" viewBox="0 0 980 610" xmlns="http://www.w3.org/2000/svg" style="position:absolute;left:0px;top:0px;width:980px;height:610px"><path d="M345.0 150.0 L354.5 130.3 L335.5 130.3 Z" fill="#92400E"/><path d="M345.0 0.0 L345.0 134.8" fill="none" stroke="#92400E" stroke-width="5"/><path d="M345.0 280.0 L354.5 260.3 L335.5 260.3 Z" fill="#92400E"/><path d="M345.0 230.0 L345.0 264.8" fill="none" stroke="#92400E" stroke-width="5" stroke-dasharray="10 7"/><path d="M560.0 320.0 L540.3 310.5 L540.3 329.5 Z" fill="#92400E"/><path d="M420.0 320.0 L544.8 320.0" fill="none" stroke="#92400E" stroke-width="5"/><path d="M635.0 260.0 L644.5 240.3 L625.5 240.3 Z" fill="#0B5F56"/><path d="M635.0 0.0 L635.0 244.8" fill="none" stroke="#0B5F56" stroke-width="5"/><path d="M635.0 610.0 L644.5 590.3 L625.5 590.3 Z" fill="#0B5F56"/><path d="M635.0 360.0 L635.0 594.8" fill="none" stroke="#0B5F56" stroke-width="5"/><path d="M250.0 610.0 L259.5 590.3 L240.5 590.3 Z" fill="#92400E"/><path d="M300.0 230.0 L300.0 255.0 L250.0 255.0 L250.0 594.8" fill="none" stroke="#92400E" stroke-width="5"/><path d="M860.0 440.0 L840.3 430.5 L840.3 449.5 Z" fill="#1D4ED8"/><path d="M120.0 440.0 L844.8 440.0" fill="none" stroke="#1D4ED8" stroke-width="5"/></svg>
+<p class="t " style="left:365px;top:20px;width:200px;font-size:28px;line-height:1.25;color:#92400E;text-align:left;font-weight:600;white-space:nowrap;">w_in, shift</p>
+<p class="t " style="left:655px;top:20px;width:200px;font-size:28px;line-height:1.25;color:#0B5F56;text-align:left;font-weight:600;white-space:nowrap;">s_in</p>
+<p class="t " style="left:655px;top:550px;width:200px;font-size:28px;line-height:1.25;color:#0B5F56;text-align:left;font-weight:600;white-space:nowrap;">s_out</p>
+<p class="t " style="left:270px;top:550px;width:200px;font-size:28px;line-height:1.25;color:#92400E;text-align:left;font-weight:600;white-space:nowrap;">w_out</p>
+<p class="t " style="left:0px;top:395px;width:220px;font-size:28px;line-height:1.25;color:#1D4ED8;text-align:left;font-weight:600;white-space:nowrap;">a_in, v_in,<br>sw_in</p>
+<p class="t " style="left:775px;top:340px;width:220px;font-size:28px;line-height:1.25;color:#1D4ED8;text-align:left;font-weight:600;white-space:nowrap;">a_out, v_out,<br>sw_out</p>
+<p class="t " style="left:365px;top:238px;width:190px;font-size:26px;line-height:1.25;color:#92400E;text-align:left;white-space:nowrap;">on swap</p>
+</div>
+<div class="t" style="left:1160px;top:285px;width:632px"><ol style="font-size:30px"><li>When <b>shift</b> is high, spare takes w_in.</li><li>a, valid and swap move right, one register per cell.</li><li>s_out ← s_in + a_in × weight, all <b>signed</b>.</li><li>When valid and swap are both high, <b>this</b> value of a already uses the spare weight.</li><li>Reset clears v_out and sw_out.</li></ol></div>
+<p class="t " style="left:1160px;top:740px;width:632px;font-size:30px;color:#0B5F56;font-weight:600;">About 15 lines of Verilog.</p>
+<p class="foot">Port names match starter/pe.v</p>
+<div class="pg"></div>
+<aside>Every output is registered. w_out is simply the spare register, so weights shift down the column one row per cycle.
+a_in and the weight are 8 bits signed. The sum is 32 bits signed.
+Blue wires go straight through a register to the next cell on the right. They are drawn as one line to keep the picture simple. The multiplier takes a_in directly, before that register.
+Rule 4 is the hard one. The next two slides are about it.
+One question to settle early: what should s_out do when v_in is low? Read the test bench to see whether it matters.</aside>
+</section>

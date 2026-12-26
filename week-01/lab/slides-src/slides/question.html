@@ -1,0 +1,45 @@
+<section id="question">
+<h2>The key question: how soon can the next pass start?</h2>
+<div class="fig" style="left:128px;top:270px;width:760px;height:600px">
+<p class="box" style="left:0px;top:0px;width:116px;height:98px;background:#0B5F56;color:#FFFFFF;font-size:28px;border-radius:8px;font-weight:600;">new</p>
+<p class="box" style="left:124px;top:0px;width:116px;height:98px;background:#0B5F56;color:#FFFFFF;font-size:28px;border-radius:8px;font-weight:600;">new</p>
+<p class="box" style="left:248px;top:0px;width:116px;height:98px;background:#0B5F56;color:#FFFFFF;font-size:28px;border-radius:8px;font-weight:600;">new</p>
+<p class="box" style="left:372px;top:0px;width:116px;height:98px;background:#0B5F56;color:#FFFFFF;font-size:28px;border-radius:8px;font-weight:600;">new</p>
+<p class="box" style="left:496px;top:0px;width:116px;height:98px;background:#F2B84B;color:#16211F;font-size:28px;border-radius:8px;font-weight:600;">swap</p>
+<p class="box" style="left:0px;top:106px;width:116px;height:98px;background:#0B5F56;color:#FFFFFF;font-size:28px;border-radius:8px;font-weight:600;">new</p>
+<p class="box" style="left:124px;top:106px;width:116px;height:98px;background:#0B5F56;color:#FFFFFF;font-size:28px;border-radius:8px;font-weight:600;">new</p>
+<p class="box" style="left:248px;top:106px;width:116px;height:98px;background:#0B5F56;color:#FFFFFF;font-size:28px;border-radius:8px;font-weight:600;">new</p>
+<p class="box" style="left:372px;top:106px;width:116px;height:98px;background:#F2B84B;color:#16211F;font-size:28px;border-radius:8px;font-weight:600;">swap</p>
+<p class="box" style="left:496px;top:106px;width:116px;height:98px;background:#FBE7C8;color:#92400E;font-size:28px;border-radius:8px;font-weight:600;">old</p>
+<p class="box" style="left:0px;top:212px;width:116px;height:98px;background:#0B5F56;color:#FFFFFF;font-size:28px;border-radius:8px;font-weight:600;">new</p>
+<p class="box" style="left:124px;top:212px;width:116px;height:98px;background:#0B5F56;color:#FFFFFF;font-size:28px;border-radius:8px;font-weight:600;">new</p>
+<p class="box" style="left:248px;top:212px;width:116px;height:98px;background:#F2B84B;color:#16211F;font-size:28px;border-radius:8px;font-weight:600;">swap</p>
+<p class="box" style="left:372px;top:212px;width:116px;height:98px;background:#FBE7C8;color:#92400E;font-size:28px;border-radius:8px;font-weight:600;">old</p>
+<p class="box" style="left:496px;top:212px;width:116px;height:98px;background:#FBE7C8;color:#92400E;font-size:28px;border-radius:8px;font-weight:600;">old</p>
+<p class="box" style="left:0px;top:318px;width:116px;height:98px;background:#0B5F56;color:#FFFFFF;font-size:28px;border-radius:8px;font-weight:600;">new</p>
+<p class="box" style="left:124px;top:318px;width:116px;height:98px;background:#F2B84B;color:#16211F;font-size:28px;border-radius:8px;font-weight:600;">swap</p>
+<p class="box" style="left:248px;top:318px;width:116px;height:98px;background:#FBE7C8;color:#92400E;font-size:28px;border-radius:8px;font-weight:600;">old</p>
+<p class="box" style="left:372px;top:318px;width:116px;height:98px;background:#FBE7C8;color:#92400E;font-size:28px;border-radius:8px;font-weight:600;">old</p>
+<p class="box" style="left:496px;top:318px;width:116px;height:98px;background:#FBE7C8;color:#92400E;font-size:28px;border-radius:8px;font-weight:600;">old</p>
+<p class="box" style="left:0px;top:424px;width:116px;height:98px;background:#F2B84B;color:#16211F;font-size:28px;border-radius:8px;font-weight:600;">swap</p>
+<p class="box" style="left:124px;top:424px;width:116px;height:98px;background:#FBE7C8;color:#92400E;font-size:28px;border-radius:8px;font-weight:600;">old</p>
+<p class="box" style="left:248px;top:424px;width:116px;height:98px;background:#FBE7C8;color:#92400E;font-size:28px;border-radius:8px;font-weight:600;">old</p>
+<p class="box" style="left:372px;top:424px;width:116px;height:98px;background:#FBE7C8;color:#92400E;font-size:28px;border-radius:8px;font-weight:600;">old</p>
+<p class="box" style="left:496px;top:424px;width:116px;height:98px;background:#FBE7C8;color:#92400E;font-size:28px;border-radius:8px;font-weight:600;">old</p>
+
+<p class="t " style="left:0px;top:545px;width:760px;font-size:28px;line-height:1.25;color:#16211F;text-align:left;white-space:nowrap;">the grid in the middle of a swap</p>
+</div>
+<p class="t " style="left:880px;top:275px;width:912px;font-size:30px;font-weight:600;">Two limits decide it. The later one wins.</p>
+<h3 class="t" style="left:880px;top:350px;width:912px;color:#1D4ED8">Limit 1: the input port</h3>
+<p class="t " style="left:880px;top:400px;width:912px;font-size:30px;">Only one row of A can enter per cycle, so N rows take N cycles.</p>
+<h3 class="t" style="left:880px;top:510px;width:912px;color:#92400E">Limit 2: the spare registers</h3>
+<p class="t " style="left:880px;top:560px;width:912px;font-size:30px;">A cell marked “old” has not taken its spare weight yet. If you shift now, you overwrite it.</p>
+<div class="panel" style="left:880px;top:680px;width:912px;height:170px;background:#D3ECE6"></div>
+<p class="t " style="left:912px;top:700px;width:848px;font-size:28px;">When does the <b>last</b> cell swap? When may shifting start again? How long does loading take? Work it out on paper for S = 8, first with G = 1 and then with G = 6.</p>
+<div class="pg"></div>
+<aside>This is the heart of the lab, so the answer is not here or in the starter code.
+A useful way to start: draw a small grid, S = 3, and mark the cycle at which each cell swaps, counting from the first row of the pass. You know the formula for when row 0 reaches a cell.
+Then mark the cycle at which each shift pulse overwrites each row of spare registers. Shift pulses hit the whole grid at once; the swap crosses it diagonally. The two patterns must not collide.
+You can be more or less careful about this. A simple safe rule is enough to meet the limits in the checker.
+Once you have a formula, test it at N much larger than 2S and N much smaller. Those are the two sides of the later-one-wins rule.</aside>
+</section>

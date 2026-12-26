@@ -1,0 +1,8 @@
+<section id="stuck">
+<h2>Stuck? Go through these in order</h2>
+<div class="t" style="left:128px;top:270px;width:1640px"><ol style="font-size:32px"><li>Make the job smaller: N = 1, one tile, S = 4. Work out the answer by hand.</li><li>Look at cell (0, 0) alone. Does it use the right weight for the first value?</li><li>Follow one sum down one column. It should pick up one product per row.</li><li>Only then look at the second tile, and at the swap.</li><li>Schedule trouble? Go back to the starter sequencer. If your cell passes with it, the cell is fine.</li></ol></div>
+<div class="pg"></div>
+<aside>The order goes from the smallest thing that can be wrong to the largest.
+The checker chooses its own shapes. To try a tiny one, look at how check.py passes sizes to the test bench and copy that command.
+You can also ask in the project chat. Paste the first few wrong entries that the checker prints; they usually identify the bug.</aside>
+</section>

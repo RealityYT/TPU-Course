@@ -1,0 +1,6 @@
+<section id="bugs" data-transition="fade">
+<h2>When it breaks, start with these</h2>
+<table style="margin-top:48px"><tr><th style="width:800px">What you see</th><th style="width:864px">Likely cause</th></tr><tr><td>Answers are right for lane 0 and wrong elsewhere</td><td>All lanes share a write enable or a register read</td></tr><tr><td>One warp works and four do not</td><td>Warp number missing from an address or a pipeline stage</td></tr><tr><td>Negative numbers come out wrong</td><td>A byte load that fills with zeros instead of the sign bit</td></tr><tr><td>Every value is one step old</td><td>Block RAM’s extra cycle not counted</td></tr><tr><td>The program never ends</td><td>Branch target off by one, or the finished bit never set</td></tr><tr><td>4 warps are only 2 times faster</td><td>Busy bit cleared late, or loads not merging</td></tr></table>
+<p class="src">Common faults in this kind of design, from my own reasoning rather than a survey</p>
+<aside>Find the first wrong value, not the last. Have the software model print every register write with the warp, lane, register and value, and have your Verilog print the same. Then compare the two files and look at the first line that differs. This turns a day of staring at waveforms into a few minutes, and it is how real GPU teams debug.</aside>
+</section>

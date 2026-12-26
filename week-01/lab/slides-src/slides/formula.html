@@ -1,0 +1,17 @@
+<section id="formula">
+<h2>Part C: predict the cycle count without simulating</h2>
+<div class="fig" style="left:128px;top:290px;width:1664px;height:170px">
+<p class="box" style="left:0px;top:0px;width:400px;height:150px;background:#FBE7C8;color:#92400E;font-size:30px;border-radius:8px;"><b>first load</b><br>depends on S and G</p>
+<p class="box" style="left:520px;top:0px;width:560px;height:150px;background:#DCE6FB;color:#1D4ED8;font-size:30px;border-radius:8px;"><b>(passes − 1) × gap</b><br>your answer from Part B</p>
+<p class="box" style="left:1200px;top:0px;width:464px;height:150px;background:#D3ECE6;color:#0B5F56;font-size:30px;border-radius:8px;"><b>last pass</b><br>depends on N and S</p>
+
+<p class="t " style="left:400px;top:45px;width:120px;font-size:48px;line-height:1.25;color:#16211F;text-align:center;white-space:nowrap;">+</p>
+<p class="t " style="left:1080px;top:45px;width:120px;font-size:48px;line-height:1.25;color:#16211F;text-align:center;white-space:nowrap;">+</p>
+</div>
+<p class="t " style="left:128px;top:530px;width:1664px;font-size:30px;">Write it as <b>cycles(N, K, M, S, G)</b> in perf.py. The checker compares it with your hardware on 12 matrix shapes, and it must match <b>exactly</b>.</p>
+<div class="t" style="left:128px;top:670px;width:1600px"><ul style="font-size:30px"><li>Round up when K or M does not divide evenly by S.</li><li>Check the cases with one pass only. The gap term should vanish.</li><li>If you are off by one, decide whether you count cycles or the spaces between them.</li></ul></div>
+<div class="pg"></div>
+<aside>Exact is a deliberate choice. A model that is roughly right hides misunderstandings. A model that is exactly right on 12 shapes means you know what the hardware does.
+Architects write such a model before the hardware exists, and use it to choose S, the memory bandwidth and the buffer sizes. Later units build on yours.
+The function utilization, already in the file, uses your cycle count to work out how busy the grid is.</aside>
+</section>

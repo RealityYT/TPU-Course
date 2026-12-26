@@ -1,0 +1,4 @@
+<section id="s05"><h2>The problem: the matrix is bigger than the chip</h2><div style="position:absolute;left:128px;top:230px;width:1664px;display:flex;flex-direction:column;gap:36px"><div style="background:#12312E;border-radius:12px;padding:28px 36px"><pre style="color:#F4F1E8;font-size:26px;line-height:1.45">for each n-tile:
+    for each k-tile:
+        for each m-tile:
+            run the grid on A[n,k] and B[k,m], adding into C[n,m]</pre></div><p style="font-size:30px;color:#16211F;">The buffer holds one tile of each of A, B and C. Each time a loop moves on, some tiles must be fetched and some can stay.</p></div><div class="pg"></div><aside>Any of the six orders of the three tile loops gives the right answer.</aside></section>

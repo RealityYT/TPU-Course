@@ -1,0 +1,18 @@
+<section id="reuse" class="tint">
+<h2>Every fetched value should be used many times</h2>
+<p class="t " style="left:128px;top:235px;width:1664px;font-size:44px;font-weight:600;">energy per multiply-add ≈ E<sub>mac</sub> + <span style="color:#1D4ED8">E<sub>input</sub> ÷ S</span> + <span style="color:#92400E">E<sub>weight</sub> ÷ N</span></p>
+<div class="panel" style="left:128px;top:340px;width:800px;height:480px;background:#DCE6FB"></div>
+<div class="panel" style="left:992px;top:340px;width:800px;height:480px;background:#FBE7C8"></div>
+<h3 class="t" style="left:172px;top:372px;width:712px;color:#1D4ED8">A wider grid shares each input</h3>
+<p class="t " style="left:172px;top:425px;width:712px;font-size:30px;">One input byte serves S cells, so each pays 1/S of its cost.</p>
+<div class="t" style="left:172px;top:550px;width:712px"><table style="font-size:28px;width:712px"><tr><th style="text-align:right;">Grid size S</th><th style="text-align:right;">Input cost per multiply-add</th></tr><tr><td style="text-align:right;">1</td><td style="text-align:right;">0.94 pJ</td></tr><tr><td style="text-align:right;">8</td><td style="text-align:right;">0.12 pJ</td></tr><tr><td style="text-align:right;">256</td><td style="text-align:right;">0.004 pJ</td></tr></table></div>
+<h3 class="t" style="left:1036px;top:372px;width:712px;color:#92400E">More rows share each weight</h3>
+<p class="t " style="left:1036px;top:425px;width:712px;font-size:30px;">One weight is loaded once and used for N rows of input.</p>
+<div class="t" style="left:1036px;top:550px;width:712px"><table style="font-size:28px;width:712px"><tr><th style="text-align:right;">Rows N</th><th style="text-align:right;">Weight cost per multiply-add</th></tr><tr><td style="text-align:right;">1</td><td style="text-align:right;">31 pJ</td></tr><tr><td style="text-align:right;">64</td><td style="text-align:right;">0.49 pJ</td></tr><tr><td style="text-align:right;">1,024</td><td style="text-align:right;">0.03 pJ</td></tr></table></div>
+<p class="foot">Our estimate, from the energy figures on slide 3</p>
+<div class="pg"></div>
+<aside>Inputs are read from an 8 KB on-chip memory at 0.94 pJ per byte; weights come from HBM2 at 31 pJ per byte. The multiply-add itself is 0.1 pJ. The formula leaves out the cost of writing sums and passing data between cells.
+This is the whole argument for the TPU in one line. S is fixed when you design the chip. N is chosen by the person running the model, and it is roughly the batch size.
+That is why a TPU loves large batches: with N = 1 you pay 31 pJ to do 0.1 pJ of work.
+The catch is latency. A user waiting for an answer does not want to wait for 1,023 other users to fill the batch.</aside>
+</section>
