@@ -232,7 +232,18 @@ The factor 0.0025 is chosen beforehand from how large the sums get. Hardware has
 Rounding is done by adding half of 2 to the 23rd before shifting. A result above 127 would become 127, and below −128 would become −128.
 
 
-## 27. The roofline shows what is holding you back
+## 27. The six test programs: real work from Google
+
+These six stood for 95% of the neural network work on Google’s TPUs in July 2016. All of them are inference: using an already trained network.
+
+The paper names RankBrain, part of the translation system, Inception and AlphaGo, but does not say which number each one is.
+
+Batch is how many requests are processed together. In the MLP and LSTM programs each weight is used once per request, so math per weight byte equals the batch size. CNNs reuse each weight across the picture, so their number is far higher.
+
+Element-wise means one value at a time, such as adding two lists, which the matrix grid does not do.
+
+
+## 28. The roofline shows what is holding you back
 
 Both axes are logarithmic. The height of the slope at intensity I is 34 GB/s times I times 2 operations per multiply-add.
 
@@ -245,7 +256,7 @@ CNN1 is the interesting one. It sits right of the corner but far below the roof,
 You can draw this for any chip from two numbers: peak speed and memory bandwidth.
 
 
-## 28. For most programs, TPU v1’s grid was waiting
+## 29. For most programs, TPU v1’s grid was waiting
 
 These are the array active percentages from the paper's performance counter table. For the four MLP and LSTM programs the grid worked roughly a tenth of the time.
 
@@ -258,7 +269,7 @@ TPU v2 used HBM and two 128 by 128 grids instead of one 256 by 256: fewer cells 
 This is the main design lesson of the deck: balance beats size.
 
 
-## 29. The compiler does what a CPU does in hardware
+## 30. The compiler does what a CPU does in hardware
 
 The compiler for TPUs is called XLA. Its real pipeline: turn the model into a graph called HLO, optimise and fuse operations, schedule them, assign buffers, and emit code. The slide simplifies the names.
 
@@ -269,7 +280,7 @@ Groq's chip takes the idea to the extreme: the compiler knows what every unit do
 TPU v2 and later run bundles of eight operations in one 322-bit instruction, which the compiler fills.
 
 
-## 30. Large models need many chips, joined in a torus
+## 31. Large models need many chips, joined in a torus
 
 The pattern repeats at a larger scale: chips, like cells, mostly talk to their neighbours, because short links are cheap.
 
@@ -280,7 +291,7 @@ TPU v4 connects its blocks with optical switches made of tiny mirrors. The syste
 Google's 2026 inference chip, TPU 8i, moves away from the torus to a network with fewer hops, because serving large models needs quick exchanges between all chips.
 
 
-## 31. Peak speed grew much faster than memory bandwidth
+## 32. Peak speed grew much faster than memory bandwidth
 
 Speeds are bfloat16 except v1, which is int8 only. Ironwood reaches twice its figure in FP8.
 
@@ -293,7 +304,7 @@ In 2026 Google split the line: TPU 8t for training and TPU 8i for serving, the l
 Exercise: work out the roofline corner for each row. Peak operations per second divided by bytes per second tells you how much reuse each chip demands.
 
 
-## 32. What a TPU does badly
+## 33. What a TPU does badly
 
 Each weakness is the other side of a strength. The fixed timing that removes control logic also removes the ability to react.
 
@@ -304,12 +315,12 @@ On sparsity: the course looks at designs such as Eyeriss, which save energy by s
 If you ever judge a new accelerator, look for this list first. Vendors rarely put it on slide one.
 
 
-## 33. Check yourself
+## 34. Check yourself
 
 Answer these on your own before moving on.
 
 
-## 34. Sources and further reading
+## 35. Sources and further reading
 
 All figures in this deck are our own drawings. Numbers come from the papers listed and are credited at the foot of each slide.
 
