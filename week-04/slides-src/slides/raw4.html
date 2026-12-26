@@ -1,0 +1,20 @@
+<section id="raw4">
+<h2>The hazard: using data before it exists</h2>
+
+<p class="t" style="left:128px;top:235px;width:900px;font-size:30px;color:#16211F;text-align:left"><b>No checks</b></p>
+<p class="t" style="left:128px;top:300px;width:270px;font-size:26px;color:#16211F;text-align:left">load weights</p>
+<p class="t" style="left:128px;top:384px;width:270px;font-size:26px;color:#16211F;text-align:left">multiply</p>
+<div class="box" style="left:420px;top:290px;width:477px;height:62px;background:#FCE7C8;color:#8A3E0C;font-size:24px">load tile 2</div>
+<div class="box" style="left:600px;top:374px;width:597px;height:62px;background:#FBDEDA;color:#A61B1B;font-size:24px">multiply with tile 2</div>
+<p class="t" style="left:1230px;top:310px;width:560px;font-size:28px;color:#A61B1B;text-align:left">The multiply starts at cycle 3, and most of the tile has not arrived. The answer is wrong, and nothing reports it.</p>
+<p class="t" style="left:128px;top:530px;width:900px;font-size:30px;color:#16211F;text-align:left"><b>With a wait</b></p>
+<p class="t" style="left:128px;top:595px;width:270px;font-size:26px;color:#16211F;text-align:left">load weights</p>
+<p class="t" style="left:128px;top:679px;width:270px;font-size:26px;color:#16211F;text-align:left">multiply</p>
+<div class="box" style="left:420px;top:585px;width:477px;height:62px;background:#FCE7C8;color:#8A3E0C;font-size:24px">load tile 2</div>
+<div class="box" style="left:420px;top:669px;width:477px;height:62px;background:#E6E7E1;color:#16211F;font-size:24px">waits</div>
+<div class="box" style="left:900px;top:669px;width:597px;height:62px;background:#D5EDE4;color:#0B5F56;font-size:24px">multiply with tile 2</div>
+<p class="t" style="left:128px;top:800px;width:1664px;font-size:32px;color:#16211F;text-align:left">The wait costs 5 cycles here and makes the answer right. The question for this week is <b>who inserts it</b>: the hardware, the compiler, or both.</p>
+<div class="pg"></div>
+<aside>The multiply would have started at cycle 3 and now starts at 8, so the wait is 5 cycles.
+The dangerous part is the silence. A CPU programmer never sees this because the hardware checks every register. An accelerator that skips the checks to save area has to get the order right some other way.</aside>
+</section>

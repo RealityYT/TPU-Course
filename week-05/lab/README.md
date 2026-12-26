@@ -1,29 +1,28 @@
-# Lab 5: Instructions that run themselves
+# Lab 5: A compiler
 
-Your accelerator has three parts that can work at once: the copy engine, the grid and the vector unit. You build the control that starts each one in order, and then decide where they must wait for each other. Plan on about 8 hours.
+You have a machine with a copy engine, a grid and a vector unit, a buffer too small for the data, and tokens to keep them in step. Write the program that turns a description of a network into instructions for it. Python only. Plan on about 10 hours.
 
 Slides: [week 5](../slides.pdf). Run every command from this folder.
 
 | File | What it is |
 | --- | --- |
-| `starter/dispatch.v` | Part A: three queues and six token counters. You write it. |
-| `starter/sync.py` | Part B: choose the tokens. You write it. |
-| `common/isa.py` | The three units, the token numbering, and an ideal dispatcher. Read it first. |
-| `common/tb.v` | Plays the three units. Do not edit. |
+| `starter/compiler.py` | You write it. |
+| `common/machine.py` | The machine: instructions, their timing, and a simulator. It is the specification. |
+| `common/isa.py` | Units and tokens, from week 4. |
 | `check.py` | Runs the tests. |
 
-## Part A: the dispatcher
+## Part A: right answers
 
-Each unit has its own queue. An instruction at the head of a queue starts when its unit is idle and every token in its wait mask is there. When it finishes, it gives the tokens in its signal mask.
+    python3 check.py
 
-    python3 check.py a
+The simulator reads each instruction's data when it starts and writes when it finishes, so a missing token produces wrong numbers. Every network is run with three different sets of running times.
 
-## Part B: enough synchronization, and no more
+Do it in steps: first tile everything and run one instruction at a time (chain every instruction to the one before), then add the real tokens.
 
-Given which buffers each instruction reads and writes, produce the masks. Too few tokens and results are wrong. Too many and the units take turns instead of working together. Tokens are counted, not named, so think about which signal each wait will consume.
+## Part B: fast
 
-    python3 check.py b
+The cycle limits can only be met if the three units work at the same time. Watch the order of instructions in your program: each unit runs its own in order, so one instruction waiting for a token blocks all those behind it.
 
-The test compares your program's running time with the best possible on 1,000 random programs.
+Before running the benchmarks, predict the busiest unit for each one.
 
-**Hand in:** both files, and a drawing of a case where one missing token gives a wrong answer only for some running times.
+**Hand in:** the compiler, a timeline of the three units for the "wide layers" benchmark, and what you would do next to make it faster.

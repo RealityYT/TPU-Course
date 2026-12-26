@@ -1,0 +1,35 @@
+<section id="gantt4">
+<h2>Overlap in numbers: 72 cycles become 44</h2>
+
+<p class="t" style="left:128px;top:225px;width:1600px;font-size:28px;color:#16211F;text-align:left"><b>One at a time:</b> three jobs, each 8 + 10 + 6 = 24 cycles</p>
+<p class="t" style="left:128px;top:285px;width:190px;font-size:26px;color:#16211F;text-align:left">load</p>
+<p class="t" style="left:128px;top:353px;width:190px;font-size:26px;color:#16211F;text-align:left">multiply</p>
+<p class="t" style="left:128px;top:421px;width:190px;font-size:26px;color:#16211F;text-align:left">activate</p>
+<div class="box" style="left:340px;top:275px;width:157px;height:56px;background:#FCE7C8;color:#8A3E0C;font-size:24px">1</div>
+<div class="box" style="left:500px;top:343px;width:197px;height:56px;background:#0B5F56;color:#FFFFFF;font-size:24px">1</div>
+<div class="box" style="left:700px;top:411px;width:117px;height:56px;background:#D5EDE4;color:#0B5F56;font-size:24px">1</div>
+<div class="box" style="left:820px;top:275px;width:157px;height:56px;background:#FCE7C8;color:#8A3E0C;font-size:24px">2</div>
+<div class="box" style="left:980px;top:343px;width:197px;height:56px;background:#0B5F56;color:#FFFFFF;font-size:24px">2</div>
+<div class="box" style="left:1180px;top:411px;width:117px;height:56px;background:#D5EDE4;color:#0B5F56;font-size:24px">2</div>
+<div class="box" style="left:1300px;top:275px;width:157px;height:56px;background:#FCE7C8;color:#8A3E0C;font-size:24px">3</div>
+<div class="box" style="left:1460px;top:343px;width:197px;height:56px;background:#0B5F56;color:#FFFFFF;font-size:24px">3</div>
+<div class="box" style="left:1660px;top:411px;width:117px;height:56px;background:#D5EDE4;color:#0B5F56;font-size:24px">3</div>
+<p class="t" style="left:128px;top:525px;width:1600px;font-size:28px;color:#16211F;text-align:left"><b>One queue per unit:</b> each unit starts as soon as its data and its turn arrive</p>
+<p class="t" style="left:128px;top:585px;width:190px;font-size:26px;color:#16211F;text-align:left">load</p>
+<p class="t" style="left:128px;top:653px;width:190px;font-size:26px;color:#16211F;text-align:left">multiply</p>
+<p class="t" style="left:128px;top:721px;width:190px;font-size:26px;color:#16211F;text-align:left">activate</p>
+<div class="box" style="left:340px;top:575px;width:157px;height:56px;background:#FCE7C8;color:#8A3E0C;font-size:24px">1</div>
+<div class="box" style="left:500px;top:575px;width:157px;height:56px;background:#FCE7C8;color:#8A3E0C;font-size:24px">2</div>
+<div class="box" style="left:660px;top:575px;width:157px;height:56px;background:#FCE7C8;color:#8A3E0C;font-size:24px">3</div>
+<div class="box" style="left:500px;top:643px;width:197px;height:56px;background:#0B5F56;color:#FFFFFF;font-size:24px">1</div>
+<div class="box" style="left:700px;top:643px;width:197px;height:56px;background:#0B5F56;color:#FFFFFF;font-size:24px">2</div>
+<div class="box" style="left:900px;top:643px;width:197px;height:56px;background:#0B5F56;color:#FFFFFF;font-size:24px">3</div>
+<div class="box" style="left:700px;top:711px;width:117px;height:56px;background:#D5EDE4;color:#0B5F56;font-size:24px">1</div>
+<div class="box" style="left:900px;top:711px;width:117px;height:56px;background:#D5EDE4;color:#0B5F56;font-size:24px">2</div>
+<div class="box" style="left:1100px;top:711px;width:117px;height:56px;background:#D5EDE4;color:#0B5F56;font-size:24px">3</div>
+<p class="t" style="left:1260px;top:600px;width:532px;font-size:28px;color:#16211F;text-align:left">The multiply row has no gaps after cycle 8. It is the slowest unit, so it now sets the pace.</p>
+<p class="t" style="left:128px;top:820px;width:1664px;font-size:32px;color:#16211F;text-align:left">Every extra job adds 10 cycles, not 24. For many jobs the speedup approaches 24 ÷ 10 = <b>2.4 times</b>.</p>
+<div class="pg"></div>
+<aside>Check it by hand. Loads end at 8, 16 and 24. Multiplies run 8 to 18, 18 to 28 and 28 to 38. Activations run 18 to 24, 28 to 34 and 38 to 44.
+The total for n jobs is 24 + 10 × (n - 1). At n = 3 that is 44. The gain is limited by the slowest unit, so speeding up loading would change nothing here.</aside>
+</section>

@@ -1,0 +1,25 @@
+<section id="life5">
+<h2>Values that are never alive together can share space</h2>
+
+<p class="t" style="left:420px;top:235px;width:290px;font-size:28px;color:#16211F;text-align:center"><b>layer 1</b></p>
+<p class="t" style="left:720px;top:235px;width:290px;font-size:28px;color:#16211F;text-align:center"><b>layer 2</b></p>
+<p class="t" style="left:1020px;top:235px;width:290px;font-size:28px;color:#16211F;text-align:center"><b>layer 3</b></p>
+<p class="t" style="left:128px;top:310px;width:280px;font-size:28px;color:#16211F;text-align:left">input, 4 KB</p>
+<div class="box" style="left:420px;top:290px;width:290px;height:76px;background:#DCE6FA;color:#1D4ED8;font-size:26px">alive</div>
+<p class="t" style="left:128px;top:402px;width:280px;font-size:28px;color:#16211F;text-align:left">hidden 1, 8 KB</p>
+<div class="box" style="left:420px;top:382px;width:590px;height:76px;background:#D5EDE4;color:#0B5F56;font-size:26px">alive</div>
+<p class="t" style="left:128px;top:494px;width:280px;font-size:28px;color:#16211F;text-align:left">hidden 2, 4 KB</p>
+<div class="box" style="left:720px;top:474px;width:590px;height:76px;background:#FCE7C8;color:#8A3E0C;font-size:26px">alive</div>
+<p class="t" style="left:128px;top:586px;width:280px;font-size:28px;color:#16211F;text-align:left">output, 2 KB</p>
+<div class="box" style="left:1020px;top:566px;width:290px;height:76px;background:#E6E7E1;color:#16211F;font-size:26px">alive</div>
+<p class="t" style="left:420px;top:675px;width:290px;font-size:30px;color:#16211F;text-align:center"><b>12 KB</b></p>
+<p class="t" style="left:720px;top:675px;width:290px;font-size:30px;color:#16211F;text-align:center"><b>12 KB</b></p>
+<p class="t" style="left:1020px;top:675px;width:290px;font-size:30px;color:#16211F;text-align:center"><b>6 KB</b></p>
+<p class="t" style="left:128px;top:675px;width:280px;font-size:28px;color:#16211F;text-align:left">needed at once</p>
+<p class="t" style="left:1380px;top:290px;width:412px;font-size:30px;color:#16211F;text-align:left">A space of its own for each value: 4 + 8 + 4 + 2 = <b>18 KB</b>.</p>
+<p class="t" style="left:1380px;top:460px;width:412px;font-size:30px;color:#16211F;text-align:left">Sharing space: the busiest layer needs <b>12 KB</b>.</p>
+<p class="t" style="left:128px;top:790px;width:1664px;font-size:32px;color:#16211F;text-align:left">A value is alive from the step that makes it to the last step that reads it. The compiler knows both, so it can plan every address before the program runs.</p>
+<div class="pg"></div>
+<aside>Layer 1 reads the input (4) and writes hidden 1 (8), so 12 KB are in use. Layer 2 reads hidden 1 (8) and writes hidden 2 (4), again 12. Layer 3 needs 4 + 2 = 6.
+Hidden 2 can take the space the input used, because the input is dead once layer 1 is done. This is the same idea as register allocation in an ordinary compiler, except the pieces have different sizes.</aside>
+</section>

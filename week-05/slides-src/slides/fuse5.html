@@ -1,0 +1,19 @@
+<section id="fuse5">
+<h2>Fusion removes trips through memory</h2>
+<svg class="fig" xmlns="http://www.w3.org/2000/svg" aria-label="Fusion removes trips through memory" style="left:0px;top:0px" width="1920" height="1080" viewBox="0 0 1920 1080"><path d="M356 348 L396 348" fill="none" stroke="#16211F" stroke-width="4"/><path d="M412 348 L396 339 L396 357 Z" fill="#16211F"/><path d="M644 348 L684 348" fill="none" stroke="#16211F" stroke-width="4"/><path d="M700 348 L684 339 L684 357 Z" fill="#16211F"/><path d="M932 348 L972 348" fill="none" stroke="#16211F" stroke-width="4"/><path d="M988 348 L972 339 L972 357 Z" fill="#16211F"/><path d="M1220 348 L1260 348" fill="none" stroke="#16211F" stroke-width="4"/><path d="M1276 348 L1260 339 L1260 357 Z" fill="#16211F"/><path d="M1508 348 L1548 348" fill="none" stroke="#16211F" stroke-width="4"/><path d="M1564 348 L1548 339 L1548 357 Z" fill="#16211F"/><path d="M932 620 L1260 620" fill="none" stroke="#16211F" stroke-width="4"/><path d="M1276 620 L1260 611 L1260 629 Z" fill="#16211F"/></svg>
+<p class="t" style="left:128px;top:235px;width:800px;font-size:30px;color:#16211F;text-align:left"><b>Before:</b> three operations, results stored in between</p>
+<div class="box" style="left:128px;top:300px;width:224px;height:96px;background:#0B5F56;color:#FFFFFF;font-size:28px">matmul</div>
+<div class="box" style="left:416px;top:300px;width:224px;height:96px;background:#DCE6FA;color:#1D4ED8;font-size:28px">buffer</div>
+<div class="box" style="left:704px;top:300px;width:224px;height:96px;background:#D5EDE4;color:#0B5F56;font-size:28px">add bias</div>
+<div class="box" style="left:992px;top:300px;width:224px;height:96px;background:#DCE6FA;color:#1D4ED8;font-size:28px">buffer</div>
+<div class="box" style="left:1280px;top:300px;width:224px;height:96px;background:#D5EDE4;color:#0B5F56;font-size:28px">ReLU</div>
+<div class="box" style="left:1568px;top:300px;width:224px;height:96px;background:#DCE6FA;color:#1D4ED8;font-size:28px">buffer</div>
+<p class="t" style="left:128px;top:500px;width:800px;font-size:30px;color:#16211F;text-align:left"><b>After:</b> one operation</p>
+<div class="box" style="left:128px;top:565px;width:800px;height:110px;background:#0B5F56;color:#FFFFFF;font-size:28px">matmul, add bias, ReLU: values stay on the wires</div>
+<div class="box" style="left:1280px;top:572px;width:224px;height:96px;background:#DCE6FA;color:#1D4ED8;font-size:28px">buffer</div>
+<p class="t" style="left:128px;top:740px;width:1664px;font-size:32px;color:#16211F;text-align:left">Five trips to or from the buffer become one. The arithmetic is identical.</p>
+<p class="t" style="left:128px;top:820px;width:1664px;font-size:32px;color:#16211F;text-align:left">It works when the next step needs only the value that has just been made. Softmax needs the whole row first, so it cannot join.</p>
+<div class="pg"></div>
+<aside>Count the trips before: write, read, write, read, write, which is five. After fusion only the final write is left.
+On TPU v1 this matches the hardware: the accumulators feed the activation unit directly. The compiler’s job is to notice when a chain of operations in the graph fits that path.</aside>
+</section>

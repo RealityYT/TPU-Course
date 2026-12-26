@@ -1,0 +1,19 @@
+<section id="rmw">
+<h2>Adding into memory: the second add reads too early</h2>
+
+<p class="t" style="left:420px;top:240px;width:400px;font-size:28px;color:#16211F;text-align:center"><b>cycle 1</b></p>
+<p class="t" style="left:840px;top:240px;width:400px;font-size:28px;color:#16211F;text-align:center"><b>cycle 2</b></p>
+<p class="t" style="left:1260px;top:240px;width:400px;font-size:28px;color:#16211F;text-align:center"><b>cycle 3</b></p>
+<p class="t" style="left:128px;top:322px;width:280px;font-size:28px;color:#16211F;text-align:left">add 5 to entry 7</p>
+<p class="t" style="left:128px;top:432px;width:280px;font-size:28px;color:#16211F;text-align:left">add 3 to entry 7</p>
+<div class="box" style="left:420px;top:300px;width:400px;height:84px;background:#DCE6FA;color:#1D4ED8;font-size:26px">read entry 7: gets <b>10</b></div>
+<div class="box" style="left:840px;top:300px;width:400px;height:84px;background:#D5EDE4;color:#0B5F56;font-size:26px">10 + 5, write <b>15</b></div>
+<div class="box" style="left:840px;top:410px;width:400px;height:84px;background:#FBDEDA;color:#A61B1B;font-size:26px">read entry 7: gets <b>10</b></div>
+<div class="box" style="left:1260px;top:410px;width:400px;height:84px;background:#FBDEDA;color:#A61B1B;font-size:26px">10 + 3, write <b>13</b></div>
+<p class="t" style="left:128px;top:560px;width:1664px;font-size:32px;color:#A61B1B;text-align:left">The answer should be 18. The second read left before the first write arrived, so the 5 is lost.</p>
+<div class="box" style="left:128px;top:670px;width:1664px;height:150px;background:#D5EDE4;color:#0B5F56;font-size:30px"><b>The fix is forwarding.</b> If the entry being read is the one being written this cycle,<br>use the value on its way in and ignore the old one: 15 + 3 = <b>18</b>.</div>
+<div class="pg"></div>
+<aside>10 + 5 + 3 = 18, but the memory ends up holding 13. Nothing is wrong with either add; the problem is only the timing.
+CPU designers call this a read-after-write hazard and use the same cure. In Lab 3 the check is one comparator between the address being read and the address being written, plus a multiplexer.
+Test it with two adds to the same entry in a row, then three, then with a one-cycle gap.</aside>
+</section>

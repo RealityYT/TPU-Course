@@ -1,4 +1,4 @@
-"""Project: fit your week 2 network onto the week 6 machine.
+"""Project: fit your week 2 network onto the week 5 machine.
 
 The machine has matrix multiply, rescale and ReLU. It has no "add a bias".
 So each layer's inputs get two extra columns that always hold 127 and 1, and you

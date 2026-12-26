@@ -1,6 +1,6 @@
 # Design project
 
-Assemble your own small TPU v1, run a digit classifier on it, then improve one thing and measure the gain. It uses your grid from [week 1](../week-01/), your 8-bit network and rescale unit from [week 2](../week-02/) and your compiler from [week 6](../week-06/). The buffers, activation unit and dispatcher of weeks 3 to 5 are what a larger version of the chip would use; reusing them inside your chip is a good design change to study. The stages follow the project in [MIT 6.5930](https://csg.csail.mit.edu/6.5930/syllabus.html). Plan on 25 to 40 hours.
+Assemble your own small TPU v1, run a digit classifier on it, then improve one thing and measure the gain. It uses your grid from [week 1](../week-01/), your 8-bit network and rescale unit from [week 2](../week-02/) and your compiler from [week 5](../week-05/). The buffers, activation unit and dispatcher of weeks 2 to 4 are what a larger version of the chip would use; reusing them inside your chip is a good design change to study. The stages follow the project in [MIT 6.5930](https://csg.csail.mit.edu/6.5930/syllabus.html). Plan on 25 to 40 hours.
 
 ## Stages
 

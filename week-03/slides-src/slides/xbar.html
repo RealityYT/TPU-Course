@@ -1,0 +1,19 @@
+<section id="xbar">
+<h2>The on-chip network: any reader to any bank</h2>
+<svg class="fig" xmlns="http://www.w3.org/2000/svg" aria-label="The on-chip network: any reader to any bank" style="left:0px;top:0px" width="1920" height="1080" viewBox="0 0 1920 1080"><path d="M332 312 L960 312" fill="none" stroke="#1D4ED8" stroke-width="4"/><path d="M332 442 L960 442" fill="none" stroke="#1D4ED8" stroke-width="4"/><path d="M332 572 L960 572" fill="none" stroke="#1D4ED8" stroke-width="4"/><path d="M332 702 L960 702" fill="none" stroke="#1D4ED8" stroke-width="4"/><path d="M440 250 L440 800" fill="none" stroke="#0B5F56" stroke-width="4"/><path d="M600 250 L600 800" fill="none" stroke="#0B5F56" stroke-width="4"/><path d="M760 250 L760 800" fill="none" stroke="#0B5F56" stroke-width="4"/><path d="M920 250 L920 800" fill="none" stroke="#0B5F56" stroke-width="4"/><rect x="748" y="300" width="24" height="24" rx="3" fill="#8A3E0C"/><rect x="428" y="430" width="24" height="24" rx="3" fill="#8A3E0C"/><rect x="908" y="560" width="24" height="24" rx="3" fill="#8A3E0C"/><rect x="588" y="690" width="24" height="24" rx="3" fill="#8A3E0C"/></svg>
+<div class="box" style="left:128px;top:270px;width:200px;height:84px;background:#DCE6FA;color:#1D4ED8;font-size:26px">weights</div>
+<div class="box" style="left:128px;top:400px;width:200px;height:84px;background:#DCE6FA;color:#1D4ED8;font-size:26px">inputs</div>
+<div class="box" style="left:128px;top:530px;width:200px;height:84px;background:#DCE6FA;color:#1D4ED8;font-size:26px">results</div>
+<div class="box" style="left:128px;top:660px;width:200px;height:84px;background:#DCE6FA;color:#1D4ED8;font-size:26px">host</div>
+<div class="box" style="left:375px;top:804px;width:130px;height:70px;background:#D5EDE4;color:#0B5F56;font-size:24px">bank 0</div>
+<div class="box" style="left:535px;top:804px;width:130px;height:70px;background:#D5EDE4;color:#0B5F56;font-size:24px">bank 1</div>
+<div class="box" style="left:695px;top:804px;width:130px;height:70px;background:#D5EDE4;color:#0B5F56;font-size:24px">bank 2</div>
+<div class="box" style="left:855px;top:804px;width:130px;height:70px;background:#D5EDE4;color:#0B5F56;font-size:24px">bank 3</div>
+<p class="t" style="left:1060px;top:260px;width:732px;font-size:30px;color:#16211F;text-align:left">This is a <b>crossbar</b>. Every crossing is a switch. An orange square is a switch that is closed this cycle.</p>
+<p class="t" style="left:1060px;top:440px;width:732px;font-size:30px;color:#16211F;text-align:left">At the foot of each bank column sits an <b>arbiter</b>. It picks one reader when several ask.</p>
+<p class="t" style="left:1060px;top:600px;width:732px;font-size:30px;color:#16211F;text-align:left">Four readers reach four banks at once here, because each asked for a different one.</p>
+<p class="t" style="left:1060px;top:740px;width:732px;font-size:30px;color:#16211F;text-align:left">The data also has to find its way back to the right reader, one cycle later.</p>
+<div class="pg"></div>
+<aside>Read a row as one reader’s request wire and a column as one bank’s input. A closed switch joins them for a cycle. At most one switch per column may be closed, which is what the arbiter guarantees.
+The four names are examples of units that would share a buffer. On the return trip the design must remember who asked, because the block RAM answers a cycle later. A one-cycle-old copy of the grant is enough.</aside>
+</section>

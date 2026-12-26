@@ -1,0 +1,17 @@
+<section id="flow2">
+<h2>Where the 8-bit work happens in the chip</h2>
+<svg class="fig" xmlns="http://www.w3.org/2000/svg" aria-label="Where the 8-bit work happens in the chip" style="left:0px;top:0px" width="1920" height="1080" viewBox="0 0 1920 1080"><path d="M372 405 L464 405" fill="none" stroke="#16211F" stroke-width="4"/><path d="M480 405 L464 396 L464 414 Z" fill="#16211F"/><path d="M728 405 L820 405" fill="none" stroke="#16211F" stroke-width="4"/><path d="M836 405 L820 396 L820 414 Z" fill="#16211F"/><path d="M1084 405 L1176 405" fill="none" stroke="#16211F" stroke-width="4"/><path d="M1192 405 L1176 396 L1176 414 Z" fill="#16211F"/><path d="M1440 405 L1532 405" fill="none" stroke="#16211F" stroke-width="4"/><path d="M1548 405 L1532 396 L1532 414 Z" fill="#16211F"/><path d="M1672 484 L1672 590 L248 590 L248 504" fill="none" stroke="#1D4ED8" stroke-width="4"/><path d="M248 488 L257 504 L239 504 Z" fill="#1D4ED8"/></svg>
+<div class="box" style="left:128px;top:330px;width:240px;height:150px;background:#DCE6FA;color:#1D4ED8;font-size:26px"><b>Unified buffer</b><br>8-bit values</div>
+<div class="box" style="left:484px;top:330px;width:240px;height:150px;background:#0B5F56;color:#FFFFFF;font-size:26px"><b>Matrix unit</b><br>8 × 8 bits</div>
+<div class="box" style="left:840px;top:330px;width:240px;height:150px;background:#D5EDE4;color:#0B5F56;font-size:26px"><b>Accumulators</b><br>32-bit sums</div>
+<div class="box" style="left:1196px;top:330px;width:240px;height:150px;background:#FCE7C8;color:#8A3E0C;font-size:26px"><b>Rescale</b><br>32 bits to 8</div>
+<div class="box" style="left:1552px;top:330px;width:240px;height:150px;background:#FCE7C8;color:#8A3E0C;font-size:26px"><b>Activation</b><br>ReLU, tables, pooling</div>
+<p class="t" style="left:760px;top:604px;width:420px;font-size:26px;color:#1D4ED8;text-align:center">8-bit results feed the next layer</p>
+<div class="box" style="left:1180px;top:290px;width:628px;height:6px;background:#FCE7C8;color:#8A3E0C;font-size:26px"></div>
+<p class="t" style="left:1180px;top:235px;width:628px;font-size:28px;color:#8A3E0C;text-align:center">You build these two in Lab 2</p>
+<p class="t" style="left:128px;top:730px;width:1664px;font-size:32px;color:#16211F;text-align:left">Values are 8 bits wherever they are <b>stored or moved</b>, and 32 bits only while they are being <b>added up</b>.</p>
+<p class="foot">Simplified from Jouppi et al., 2017</p>
+<div class="pg"></div>
+<aside>Follow the loop once. An 8-bit input leaves the buffer, meets an 8-bit weight in the grid, and joins a 32-bit sum in the accumulators. Before that sum can become an input to the next layer it has to shrink back to 8 bits.
+In TPU v1 the shrinking and the activation function sit side by side after the accumulators, so this lab builds them together. The TPU paper does not describe the circuit, so the split into two boxes is ours.</aside>
+</section>

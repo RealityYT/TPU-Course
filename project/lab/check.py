@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Project checker: your whole stack, from a picture to a digit.
 
-    python3 check.py               your own parts from weeks 1, 2 and 6, and your plan.py
+    python3 check.py               your own parts from weeks 1, 2 and 5, and your plan.py
     python3 check.py --solutions   the worked answers instead
 
 Needs Python 3 and Icarus Verilog. Takes a minute or two.
@@ -10,10 +10,10 @@ import argparse, importlib.util, pathlib, subprocess, sys, tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-sys.path[:0] = [str(ROOT / "week-02/lab/common"), str(ROOT / "week-06/lab/common")]
+sys.path[:0] = [str(ROOT / "week-02/lab/common"), str(ROOT / "week-05/lab/common")]
 import digits, machine
 
-SIZE = 16            # the grid size in the week 6 machine
+SIZE = 16            # the grid size in the week 5 machine
 BUF, ACC = 24576, 2048
 
 def load(path, name):
@@ -121,7 +121,7 @@ def main():
     if a.solutions and not (ROOT / "solutions").exists():
         sys.exit("This copy does not include the worked answers.")
     parts = {n: ROOT / (f"solutions/week-{n:02d}/lab" if a.solutions else f"week-{n:02d}/lab/starter")
-             for n in (1, 2, 6)}
+             for n in (1, 2, 5)}
     own = ROOT / "solutions/project/lab" if a.solutions else (HERE / a.dir).resolve()
     failures = 0
     def report(ok, text):
@@ -131,7 +131,7 @@ def main():
 
     try:
         quantize = load(parts[2] / "quantize.py", "quantize")
-        compiler = load(parts[6] / "compiler.py", "compiler")
+        compiler = load(parts[5] / "compiler.py", "compiler")
         planner = load(own / "plan.py", "plan")
         model = digits.train()
         calibration = [x for x, _ in digits.data(200, seed=3)]

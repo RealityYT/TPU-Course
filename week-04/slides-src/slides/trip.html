@@ -1,0 +1,17 @@
+<section id="trip">
+<h2>Where an instruction comes from, and where it goes</h2>
+<svg class="fig" xmlns="http://www.w3.org/2000/svg" aria-label="Where an instruction comes from, and where it goes" style="left:0px;top:0px" width="1920" height="1080" viewBox="0 0 1920 1080"><path d="M382 495 L500 495" fill="none" stroke="#16211F" stroke-width="4"/><path d="M516 495 L500 486 L500 504 Z" fill="#16211F"/><path d="M774 495 L880 495 L880 286 L980 286" fill="none" stroke="#16211F" stroke-width="3"/><path d="M996 286 L980 277 L980 295 Z" fill="#16211F"/><path d="M774 495 L880 495 L880 404 L980 404" fill="none" stroke="#16211F" stroke-width="3"/><path d="M996 404 L980 395 L980 413 Z" fill="#16211F"/><path d="M774 495 L880 495 L880 522 L980 522" fill="none" stroke="#16211F" stroke-width="3"/><path d="M996 522 L980 513 L980 531 Z" fill="#16211F"/><path d="M774 495 L880 495 L880 640 L980 640" fill="none" stroke="#16211F" stroke-width="3"/><path d="M996 640 L980 631 L980 649 Z" fill="#16211F"/><path d="M774 495 L880 495 L880 758 L980 758" fill="none" stroke="#16211F" stroke-width="3"/><path d="M996 758 L980 749 L980 767 Z" fill="#16211F"/></svg>
+<div class="box" style="left:128px;top:430px;width:250px;height:130px;background:#E6E7E1;color:#16211F;font-size:26px"><b>Host CPU</b><br>runs the program</div>
+<p class="t" style="left:382px;top:430px;width:140px;font-size:26px;color:#16211F;text-align:center">PCIe</p>
+<div class="box" style="left:520px;top:430px;width:250px;height:130px;background:#DCE6FA;color:#1D4ED8;font-size:26px"><b>Instruction queue</b><br>on the TPU</div>
+<div class="box" style="left:1000px;top:240px;width:792px;height:92px;background:#DCE6FA;color:#1D4ED8;font-size:28px"><b>Read_Host_Memory</b>: inputs into the buffer</div>
+<div class="box" style="left:1000px;top:358px;width:792px;height:92px;background:#FCE7C8;color:#8A3E0C;font-size:28px"><b>Read_Weights</b>: weight memory to the FIFO</div>
+<div class="box" style="left:1000px;top:476px;width:792px;height:92px;background:#0B5F56;color:#FFFFFF;font-size:28px"><b>MatrixMultiply</b>: buffer through the grid</div>
+<div class="box" style="left:1000px;top:594px;width:792px;height:92px;background:#D5EDE4;color:#0B5F56;font-size:28px"><b>Activate</b>: sums to 8-bit results</div>
+<div class="box" style="left:1000px;top:712px;width:792px;height:92px;background:#DCE6FA;color:#1D4ED8;font-size:28px"><b>Write_Host_Memory</b>: results back</div>
+<p class="t" style="left:128px;top:860px;width:1664px;font-size:30px;color:#16211F;text-align:left">The TPU never fetches its own program. The host sends each instruction to it.</p>
+<p class="foot">Instruction names: Jouppi et al., 2017</p>
+<div class="pg"></div>
+<aside>These five are the main instructions the paper names. It mentions a few others, such as synchronization and configuration, without details.
+Because the host sends the instructions, TPU v1 needs no instruction fetch, no branch logic and no program counter. The authors describe it as closer to a floating-point coprocessor than to a GPU.</aside>
+</section>

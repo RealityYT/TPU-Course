@@ -1,24 +1,58 @@
 #!/usr/bin/env python3
 """Lab 4 checker. Usage: python3 check.py [a|b|all] [--dir starter]"""
-import argparse, importlib.util, math, pathlib, random, subprocess, sys, tempfile
+import argparse, importlib.util, pathlib, random, re, subprocess, sys, tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
-clamp = lambda v: max(-128, min(127, v))
+sys.path.insert(0, str(HERE / "common"))
+import isa
 
-def definition(f, in_scale, out_scale):
-    return [clamp(round(f((i if i < 128 else i - 256) * in_scale) / out_scale)) for i in range(256)]
+def program(rng, n, buffers=6):
+    out = []
+    for _ in range(n):
+        names = rng.sample(range(buffers), 3)
+        out.append((rng.randrange(3), set(names[:rng.randint(0, 2)]), {names[2]}, rng.randint(1, 30)))
+    return out
 
-def run(d, op, width, pairs, lut):
+def hazards(prog):
+    for i, (_, r, w, _) in enumerate(prog):
+        for j, (_, r2, w2, _) in enumerate(prog[:i]):
+            if w2 & (r | w) or r2 & w:
+                yield j, i
+
+def ideal_time(prog):
+    """Each unit in order, each instruction after the ones it has a hazard with."""
+    free, finish = [0, 0, 0], []
+    preds = [[] for _ in prog]
+    for j, i in hazards(prog):
+        preds[i].append(j)
+    for i, (u, _, _, d) in enumerate(prog):
+        start = max([free[u]] + [finish[j] for j in preds[i]])
+        finish.append(start + d)
+        free[u] = start + d
+    return max(finish)
+
+def hardware(d, prog, masks):
     with tempfile.TemporaryDirectory() as t:
         t = pathlib.Path(t)
-        (t / "lut.hex").write_text("".join(f"{v & 255:02x}\n" for v in lut))
-        (t / "in.txt").write_text("".join(f"{a} {b}\n" for a, b in pairs))
-        b = subprocess.run(["iverilog", "-g2012", "-o", t / "sim", f"-Ptb.OP={op}", f"-Ptb.WIDTH={width}", HERE / "common/tb.v", d / "vector.v"],
+        (t / "prog.hex").write_text("".join(
+            f"{(p[0] << 20) | (w << 14) | (s << 8) | p[3]:06x}\n" for p, (w, s) in zip(prog, masks)))
+        b = subprocess.run(["iverilog", "-g2012", "-o", t / "sim", f"-Ptb.COUNT={len(prog)}", HERE / "common/tb.v", d / "dispatch.v"],
                            capture_output=True, text=True)
         if b.returncode:
             sys.exit(b.stderr)
-        subprocess.run(["vvp", "-n", "sim"], cwd=t, capture_output=True, timeout=300)
-        return [int(v) if v.lstrip("-").isdigit() else None for v in (t / "out.txt").read_text().split()]
+        out = subprocess.run(["vvp", "-n", "sim"], cwd=t, capture_output=True, text=True, timeout=300).stdout
+    m = re.search(r"WRONG (\d+) CYCLES (\d+)", out)
+    return (int(m.group(1)), int(m.group(2)), out) if m else (1, 0, out)
+
+def reference_masks(prog):
+    """A safe but slow set of masks, to test the hardware on its own: chain everything."""
+    wait, signal = [0] * len(prog), [0] * len(prog)
+    for i in range(1, len(prog)):
+        if prog[i - 1][0] != prog[i][0]:
+            bit = 1 << isa.token(prog[i - 1][0], prog[i][0])
+            signal[i - 1] |= bit
+            wait[i] |= bit
+    return list(zip(wait, signal))
 
 def main():
     p = argparse.ArgumentParser()
@@ -31,42 +65,45 @@ def main():
         nonlocal failures
         failures += not ok
         print(("ok    " if ok else "FAIL  ") + text)
-    rng = random.Random(9)
-    value = lambda: rng.choice([-128, 127, -1, 0, 1]) if rng.random() < 0.1 else rng.randint(-128, 127)
-    pairs = [(value(), value()) for _ in range(3000)]
-    def check(label, got, want):
-        bad = [i for i, (g, w) in enumerate(zip(got, want)) if g != w]
-        ok = len(got) == len(want) and not bad
-        extra = "" if ok else f": {len(got)} results, want {len(want)}" + (f"; first wrong is number {bad[0]}: got {got[bad[0]]}, want {want[bad[0]]}" if bad else "")
-        report(ok, label + extra)
     if a.part in ("a", "all"):
-        print("Part A: the four operations")
-        noise = [rng.randint(-128, 127) for _ in range(256)]
-        check("ReLU", run(d, 0, 8, pairs, noise), [max(x, 0) for x, _ in pairs])
-        check("saturating add", run(d, 1, 8, pairs, noise), [clamp(x + y) for x, y in pairs])
-        check("table lookup", run(d, 2, 8, pairs, noise), [noise[x & 255] for x, _ in pairs])
-        for width, height, images in ((2, 2, 20), (8, 6, 5), (64, 4, 3), (26, 26, 2)):
-            imgs = [[[rng.randint(-128, 127) for _ in range(width)] for _ in range(height)] for _ in range(images)]
-            stream = [(v, 0) for img in imgs for row in img for v in row]
-            want = [max(img[r][c], img[r][c+1], img[r+1][c], img[r+1][c+1])
-                    for img in imgs for r in range(0, height, 2) for c in range(0, width, 2)]
-            check(f"max pool, {images} images of {width} x {height}", run(d, 3, width, stream, noise), want)
+        print("Part A: the dispatcher")
+        rng = random.Random(8)
+        for n in (10, 100, 600):
+            prog = program(rng, n)
+            for label, masks in (("no tokens", [(0, 0)] * n), ("all chained", reference_masks(prog))):
+                wrong, got, out = hardware(d, prog, masks)
+                limit = max(t[1] for t in isa.schedule([x[0] for x in prog], masks, [x[3] for x in prog])) + 3 * n + 10
+                if label == "no tokens":
+                    # The dispatcher takes one instruction a cycle and queues are short,
+                    # so a unit can hold the others up; allow for that.
+                    limit = sum(x[3] for x in prog) * 2 // 3 + 3 * n + 40
+                report(wrong == 0 and got <= limit, f"{n} instructions, {label}: {got} cycles (limit {limit})"
+                       + ("" if wrong == 0 else "\n" + out.strip()[:400]))
     if a.part in ("b", "all"):
-        print("Part B: activation tables")
-        spec = importlib.util.spec_from_file_location("tables", d / "tables.py")
+        print("Part B: tokens that are enough, and no more")
+        spec = importlib.util.spec_from_file_location("sync", d / "sync.py")
         mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
-        gelu = lambda x: 0.5 * x * (1 + math.erf(x / math.sqrt(2)))
-        for name, f, si, so in (("sigmoid", lambda x: 1 / (1 + math.exp(-x)), 0.05, 1 / 127), ("GELU", gelu, 0.04, 0.04), ("tanh", math.tanh, 0.03, 1 / 127)):
-            try:
-                t = mod.table(f, si, so)
-            except NotImplementedError:
-                report(False, "table() is not written yet")
-                break
-            report(list(t) == definition(f, si, so), f"{name} table matches the definition")
-            if (d / "vector.v").exists():
-                got = run(d, 2, 8, pairs[:500], t)
-                worst = max((abs(g * so - f(x * si)) for g, (x, _) in zip(got, pairs) if g is not None and -128 < g < 127), default=9)
-                report(len(got) == 500 and None not in got and worst <= so / 2 + 1e-9, f"{name} through your hardware: worst error {worst:.4f}, half a step is {so/2:.4f}")
+        rng = random.Random(9)
+        unsafe = slow = 0
+        try:
+            for trial in range(1000):
+                prog = program(rng, rng.randint(2, 30), rng.choice([3, 6, 12]))
+                masks = mod.insert_sync(prog)
+                times = isa.schedule([x[0] for x in prog], masks, [x[3] for x in prog])
+                if times is None or any(times[i][0] < times[j][1] for j, i in hazards(prog)):
+                    unsafe += 1
+                elif max(t[1] for t in times) > ideal_time(prog):
+                    slow += 1
+            report(unsafe == 0, f"1,000 random programs, {unsafe} with a hazard or deadlock")
+            report(slow == 0 and unsafe == 0, f"{slow} programs run slower than they need to")
+        except NotImplementedError:
+            report(False, "insert_sync() is not written yet")
+        if (d / "sync.py").exists() and not failures:
+            prog = program(random.Random(10), 500)
+            masks = mod.insert_sync(prog)
+            wrong, got, out = hardware(d, prog, masks)
+            report(wrong == 0 and got <= ideal_time(prog) + 2 * len(prog),
+                   f"500 instructions with your tokens on your hardware: {got} cycles, ideal {ideal_time(prog)}, one after another {sum(x[3] for x in prog)}")
     print("\nAll checks passed." if not failures else f"\n{failures} checks failed.")
     sys.exit(bool(failures))
 

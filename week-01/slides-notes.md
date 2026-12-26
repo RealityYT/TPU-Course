@@ -185,114 +185,7 @@ The overlapped picture is a sketch, not an exact schedule. How closely two passe
 TPU v1 did the same thing: its cells keep one tile active while the next one shifts in.
 
 
-## 23. The rest of the chip exists to feed the grid
-
-This is TPU v1, in use in Google data centres since 2015 and still the clearest example. Each multiply-add counts as two operations: 65,536 times 0.7 GHz times 2 = 92 trillion.
-
-A weight tile is 256 by 256 bytes = 64 KiB. At 34 GB/s it takes about 1,349 cycles to arrive, while the grid needs only 256 cycles to shift it in. So a tile must be reused for more than a thousand rows, or the grid waits for memory.
-
-The unified buffer is a scratchpad, not a cache. The program says exactly what goes where.
-
-Later TPUs keep the shape and change the parts: off-chip HBM, a programmable vector unit in place of the fixed activation block, and floating point.
-
-
-## 24. Timing Constraints
-
-## 25. Smaller numbers make a big grid affordable
-
-1.31 divided by 0.07 is about 19.
-
-Multiplier size grows roughly with the square of the fraction width, so cutting 23 fraction bits to 7 saves much more than half. The exponent only needs an adder, so keeping all 8 exponent bits is cheap.
-
-Because the exponent is unchanged, converting FP32 to bfloat16 means dropping the low 16 bits, with rounding if you want better accuracy.
-
-TPU v1 was int8 only and could not train. TPU v2 brought bfloat16 and training. Newer chips add FP8 and FP4 as well.
-
-On the Urbana, one DSP block does one int8 multiply-add easily, which is why the lab uses int8.
-
-
-## 26. Sums need 32 bits, then shrink back to 8
-
-16,384 is 2 to the 14th. The largest signed 32-bit number is 2 to the 31st minus 1. Divide and you get 131,071 worst-case products, far more than any normal layer sums.
-
-The scale step uses no floating point: multiply the 32-bit sum by a 32-bit integer, then shift right with rounding. The paper by Jacob and others, linked in the sources, gives the exact arithmetic.
-
-A common bug, in this lab too, is keeping only 16 bits of the sum. Small tests pass and large ones fail by exactly 65,536.
-
-The activation function, such as ReLU, usually becomes part of the clamp.
-
-
-## 27. Worked example: one column, then back to 8 bits
-
-Only three cells are shown; a real column has one cell for every weight in it. All the inputs and weights fit in 8 bits, but the products and the sum do not.
-
-The factor 0.0025 is chosen beforehand from how large the sums get. Hardware has no decimals, so it multiplies by a whole number and then drops bits.
-
-Rounding is done by adding half of 2 to the 23rd before shifting. A result above 127 would become 127, and below −128 would become −128.
-
-
-## 28. Alphabet TPU Gen 1 Internal testing
-
-## 29. The six test programs: real work from Google
-
-These six stood for 95% of the neural network work on Google’s TPUs in July 2016. All of them are inference: using an already trained network.
-
-The paper names RankBrain, part of the translation system, Inception and AlphaGo, but does not say which number each one is.
-
-Batch is how many requests are processed together. In the MLP and LSTM programs each weight is used once per request, so math per weight byte equals the batch size. CNNs reuse each weight across the picture, so their number is far higher.
-
-Element-wise means one value at a time, such as adding two lists, which the matrix grid does not do.
-
-
-## 30. The roofline shows what is holding you back
-
-Both axes are logarithmic. The height of the slope at intensity I is 34 GB/s times I times 2 operations per multiply-add.
-
-The corner is where the two limits meet: 45.9 trillion multiply-adds per second divided by 34 billion bytes per second = 1,350.
-
-MLP and LSTM are fully connected and recurrent networks: each weight is used only once per example, so their intensity is about the batch size. CNN weights are reused across the image, so CNN intensity is high.
-
-CNN1 is the interesting one. It sits right of the corner but far below the roof, because many of its layers use only part of the grid and it also waits for weights. A roofline gives an upper limit, not a prediction.
-
-You can draw this for any chip from two numbers: peak speed and memory bandwidth.
-
-
-## 31. For most programs, TPU v1’s grid was waiting
-
-These are the array active percentages from the paper's performance counter table. For the four MLP and LSTM programs the grid worked roughly a tenth of the time.
-
-The averages come from the paper's own what-if model, in which each part of the design is scaled in turn.
-
-Why can a bigger grid be slower? Tiles get larger, so more of each tile is padding, and there are more rows and columns to fill and drain. It is the same effect as in the tiling slide.
-
-TPU v2 used HBM and two 128 by 128 grids instead of one 256 by 256: fewer cells but far better fed.
-
-This is the main design lesson of the deck: balance beats size.
-
-
-## 32. The compiler does what a CPU does in hardware
-
-The compiler for TPUs is called XLA. Its real pipeline: turn the model into a graph called HLO, optimise and fuse operations, schedule them, assign buffers, and emit code. The slide simplifies the names.
-
-Fusion is often the largest win. If a matrix multiply is followed by an addition and a ReLU, running them as one step means the result never makes an extra trip through memory.
-
-Groq's chip takes the idea to the extreme: the compiler knows what every unit does in every cycle, and there are no caches or arbiters at all.
-
-TPU v2 and later run bundles of eight operations in one 322-bit instruction, which the compiler fills.
-
-
-## 33. Large models need many chips, joined in a torus
-
-The pattern repeats at a larger scale: chips, like cells, mostly talk to their neighbours, because short links are cheap.
-
-In a ring all-reduce over p chips, the data is cut into p pieces. Each chip sends about 2(p − 1)/p times the data size in total, so the time hardly grows with p for large messages. The course derives this in the unit on scaling out.
-
-TPU v4 connects its blocks with optical switches made of tiny mirrors. The system can route around broken machines and change the torus shape per job. The paper puts these switches below 5% of system cost.
-
-Google's 2026 inference chip, TPU 8i, moves away from the torus to a network with fewer hops, because serving large models needs quick exchanges between all chips.
-
-
-## 34. What a TPU does badly
+## 23. What a TPU does badly
 
 Each weakness is the other side of a strength. The fixed timing that removes control logic also removes the ability to react.
 
@@ -303,16 +196,16 @@ On sparsity: the course looks at designs such as Eyeriss, which save energy by s
 If you ever judge a new accelerator, look for this list first. Vendors rarely put it on slide one.
 
 
-## 35. Check yourself
+## 24. Check yourself
 
 Answer these on your own before moving on.
 
 
-## 36. Sources and further reading
+## 25. Sources and further reading
 
 All figures in this deck are our own drawings. Numbers come from the papers listed and are credited at the foot of each slide.
 
-Suggested order: Kung 1982 first, because it is short. Then the TPU v1 paper, sections 1 to 4. Then the roofline section of the same paper with the roofline slide beside it. Leave the 2026 paper until you have finished the lab.
+Suggested order: Kung 1982 first, because it is short. Then the TPU v1 paper, sections 1 to 4. The roofline section comes back in week 3. Leave the 2026 paper until you have finished the lab.
 
 The MIT 6.5930 lectures on dataflow and mapping are the best next step after this deck.
 

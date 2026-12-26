@@ -1,6 +1,6 @@
-# Week 1: Workloads and the matrix unit
+# Week 1: The matrix unit
 
-**Key question:** what does a network ask of hardware, and why did the first TPU sit idle?
+**Key question:** why does a network need its own chip, and how does a grid of cells multiply matrices?
 
 | Do this | File |
 | --- | --- |

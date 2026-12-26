@@ -1,0 +1,19 @@
+<section id="tile5">
+<h2>Tiling a layer that does not fit evenly</h2>
+
+<div class="box" style="left:240px;top:270px;width:202px;height:202px;background:#0B5F56;color:#FFFFFF;font-size:26px"><b>1</b><br>8 × 8</div>
+<div class="box" style="left:448px;top:270px;width:98px;height:202px;background:#FCE7C8;color:#8A3E0C;font-size:26px"><b>2</b><br>8 × 4</div>
+<div class="box" style="left:240px;top:478px;width:202px;height:202px;background:#0B5F56;color:#FFFFFF;font-size:26px"><b>3</b><br>8 × 8</div>
+<div class="box" style="left:448px;top:478px;width:98px;height:202px;background:#FCE7C8;color:#8A3E0C;font-size:26px"><b>4</b><br>8 × 4</div>
+<div class="box" style="left:240px;top:686px;width:202px;height:98px;background:#FCE7C8;color:#8A3E0C;font-size:26px"><b>5</b><br>4 × 8</div>
+<div class="box" style="left:448px;top:686px;width:98px;height:98px;background:#FCE7C8;color:#8A3E0C;font-size:26px"><b>6</b><br>4 × 4</div>
+<p class="t" style="left:240px;top:796px;width:312px;font-size:26px;color:#16211F;text-align:center">M = 12 outputs</p>
+<p class="t" style="left:110px;top:504px;width:130px;font-size:26px;color:#16211F;text-align:left">K = 20<br>inputs</p>
+<p class="t" style="left:720px;top:270px;width:1072px;font-size:32px;color:#16211F;text-align:left">Weights of 20 × 12 on an 8 × 8 grid need ⌈20 ÷ 8⌉ × ⌈12 ÷ 8⌉ = 3 × 2 = <b>6 passes</b>.</p>
+<p class="t" style="left:720px;top:420px;width:1072px;font-size:32px;color:#16211F;text-align:left">Only the two green tiles fill the grid. The orange ones leave cells doing nothing.</p>
+<p class="t" style="left:720px;top:560px;width:1072px;font-size:32px;color:#16211F;text-align:left">Cells with a useful weight: 240 of 6 × 64 = 384, or <b>62.5%</b>.</p>
+<p class="t" style="left:720px;top:680px;width:1072px;font-size:32px;color:#16211F;text-align:left">Tiles 1, 3 and 5 add into the <b>same</b> output columns, so their sums must meet in the accumulators before anything is activated.</p>
+<div class="pg"></div>
+<aside>20 × 12 = 240 useful weights. Six passes of an 8 × 8 grid have room for 384. 240 / 384 = 0.625.
+Down a column of tiles the outputs are the same and the inputs differ, so partial sums add up. Across a row the inputs are the same and the outputs differ. Which direction the compiler walks first decides whether it reuses inputs or finishes outputs early.</aside>
+</section>

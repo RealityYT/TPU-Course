@@ -1,0 +1,16 @@
+<section id="levels">
+<h2>Every step away from the grid is bigger and slower</h2>
+<svg class="fig" xmlns="http://www.w3.org/2000/svg" aria-label="Every step away from the grid is bigger and slower" style="left:0px;top:0px" width="1920" height="1080" viewBox="0 0 1920 1080"><path d="M128 630 L1368 630" fill="none" stroke="#A61B1B" stroke-width="4" stroke-dasharray="10 8"/></svg>
+<div class="box" style="left:488px;top:250px;width:520px;height:104px;background:#0B5F56;color:#FFFFFF;font-size:28px"><b>Weights in the cells</b>: 64 KiB per tile</div>
+<div class="box" style="left:368px;top:380px;width:760px;height:104px;background:#D5EDE4;color:#0B5F56;font-size:28px"><b>Accumulators</b>: 4 MiB</div>
+<div class="box" style="left:248px;top:510px;width:1000px;height:104px;background:#DCE6FA;color:#1D4ED8;font-size:28px"><b>Unified buffer</b>: 24 MiB</div>
+<div class="box" style="left:128px;top:640px;width:1240px;height:104px;background:#FCE7C8;color:#8A3E0C;font-size:28px"><b>Weight memory</b>, off the chip: 8 GiB at 34 GB/s</div>
+<p class="t" style="left:1420px;top:606px;width:372px;font-size:28px;color:#A61B1B;text-align:left">edge of the chip</p>
+<p class="t" style="left:1420px;top:270px;width:372px;font-size:26px;color:#16211F;text-align:left">read by every cell, every cycle</p>
+<p class="t" style="left:1420px;top:650px;width:372px;font-size:28px;color:#8A3E0C;text-align:left">the narrow spot</p>
+<p class="t" style="left:128px;top:800px;width:1664px;font-size:32px;color:#16211F;text-align:left">A full tile is 65,536 weights. At 34 GB/s it takes about 1.9 microseconds to fetch, or roughly <b>1,350 cycles</b> at 700 MHz. That is the time each tile has to stay useful.</p>
+<p class="foot">Sizes: Jouppi et al., 2017</p>
+<div class="pg"></div>
+<aside>65,536 bytes / 34 billion bytes per second = 1.93 microseconds. At 700 MHz a cycle is 1.43 nanoseconds, so that is about 1,350 cycles.
+Keep this number. It is the same 1,350 that marks the corner of the roofline later in this deck: a program that uses each weight fewer than about 1,350 times has the grid waiting for the next tile.</aside>
+</section>

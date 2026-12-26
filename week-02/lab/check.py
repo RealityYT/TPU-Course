@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lab 2 checker. Usage: python3 check.py [a|b|c|all] [--dir starter]
+"""Lab 2 checker. Usage: python3 check.py [a|b|c|d|e|all] [--dir starter]
 
 Needs Python 3 and Icarus Verilog. The first run trains the network (under a minute).
 """
@@ -45,7 +45,7 @@ def cases(n):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("part", nargs="?", default="all", choices=["a", "b", "c", "all"])
+    p.add_argument("part", nargs="?", default="all", choices=["a", "b", "c", "d", "e", "all"])
     p.add_argument("--dir", default="starter")
     a = p.parse_args()
     d = (HERE / a.dir).resolve()
@@ -92,6 +92,11 @@ def main():
         got = hardware(d, seen)
         wrong = sum(g != rescale(*k) for k, g in zip(seen, got))
         report(len(seen) > 0 and len(got) == len(seen) and not wrong, f"{len(seen)} rescales from real pictures, {wrong} wrong")
+    if a.part in ("d", "e", "all"):
+        r = subprocess.run([sys.executable, str(HERE / "check_activation.py"), a.part, "--dir", str(d)], capture_output=True, text=True)
+        lines = r.stdout.strip().split("\n")
+        print("\n".join(l for l in lines[:-1] if l) + r.stderr)
+        failures += r.stdout.count("FAIL  ") or bool(r.returncode)
     print("\nAll checks passed." if not failures else f"\n{failures} checks failed.")
     sys.exit(bool(failures))
 

@@ -1,0 +1,19 @@
+<section id="sizes">
+<h2>The grids, drawn to scale</h2>
+<svg class="fig" xmlns="http://www.w3.org/2000/svg" aria-label="The grids, drawn to scale" style="left:0px;top:0px" width="1920" height="1080" viewBox="0 0 1920 1080"><rect x="128" y="290" width="210" height="210" rx="3" fill="#0B5F56"/><rect x="400" y="290" width="105" height="105" rx="3" fill="#5FA596"/><rect x="513" y="290" width="105" height="105" rx="3" fill="#5FA596"/><rect x="672" y="290" width="105" height="105" rx="3" fill="#5FA596"/><rect x="785" y="290" width="105" height="105" rx="3" fill="#5FA596"/><rect x="672" y="403" width="105" height="105" rx="3" fill="#5FA596"/><rect x="785" y="403" width="105" height="105" rx="3" fill="#5FA596"/><rect x="1004" y="290" width="105" height="105" rx="3" fill="#5FA596"/><rect x="1117" y="290" width="105" height="105" rx="3" fill="#5FA596"/><rect x="1004" y="403" width="105" height="105" rx="3" fill="#5FA596"/><rect x="1117" y="403" width="105" height="105" rx="3" fill="#5FA596"/><rect x="1004" y="516" width="105" height="105" rx="3" fill="#5FA596"/><rect x="1117" y="516" width="105" height="105" rx="3" fill="#5FA596"/><rect x="1004" y="629" width="105" height="105" rx="3" fill="#5FA596"/><rect x="1117" y="629" width="105" height="105" rx="3" fill="#5FA596"/><rect x="1336" y="290" width="210" height="210" rx="3" fill="#0B5F56"/><rect x="1554" y="290" width="210" height="210" rx="3" fill="#0B5F56"/><rect x="1336" y="508" width="210" height="210" rx="3" fill="#0B5F56"/><rect x="1554" y="508" width="210" height="210" rx="3" fill="#0B5F56"/></svg>
+<p class="t" style="left:128px;top:225px;width:320px;font-size:28px;color:#16211F;text-align:left"><b>v1</b>, 2015</p>
+<p class="t" style="left:128px;top:770px;width:320px;font-size:28px;color:#16211F;text-align:left">65,536 cells</p>
+<p class="t" style="left:400px;top:225px;width:320px;font-size:28px;color:#16211F;text-align:left"><b>v2</b>, 2017</p>
+<p class="t" style="left:400px;top:770px;width:320px;font-size:28px;color:#16211F;text-align:left">32,768 cells</p>
+<p class="t" style="left:672px;top:225px;width:320px;font-size:28px;color:#16211F;text-align:left"><b>v3</b>, 2018</p>
+<p class="t" style="left:672px;top:770px;width:320px;font-size:28px;color:#16211F;text-align:left">65,536 cells</p>
+<p class="t" style="left:1004px;top:225px;width:320px;font-size:28px;color:#16211F;text-align:left"><b>v4, v5p</b>, 2021, 2023</p>
+<p class="t" style="left:1004px;top:770px;width:320px;font-size:28px;color:#16211F;text-align:left">131,072 cells</p>
+<p class="t" style="left:1336px;top:225px;width:320px;font-size:28px;color:#16211F;text-align:left"><b>Ironwood</b>, 2025</p>
+<p class="t" style="left:1336px;top:770px;width:320px;font-size:28px;color:#16211F;text-align:left">262,144 cells</p>
+<p class="t" style="left:128px;top:850px;width:1500px;font-size:28px;color:#5B6663;text-align:left">Large squares are 256 × 256 cells, small ones 128 × 128.</p>
+<p class="foot">Data: Jouppi et al., 2017 and 2026</p>
+<div class="pg"></div>
+<aside>Cells per chip: v1 has one grid of 256 × 256. v2 went down to two of 128 × 128, because its cells do bfloat16 and because smaller grids waste less on layers that do not fill them. The later chips added more grids, and Ironwood returned to the large size.
+A cell is not the same thing in each generation: v1’s is int8 only. The figure compares the number of cells, not their speed. Clock rates rose too.</aside>
+</section>

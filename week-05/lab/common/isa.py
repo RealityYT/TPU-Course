@@ -1,4 +1,4 @@
-"""The toy machine of weeks 5 and 6: three units that run at the same time."""
+"""The toy machine of weeks 4 and 5: three units that run at the same time."""
 MEM, GRID, VEC = 0, 1, 2           # load/store, matrix multiply, vector operations
 NAMES = ["mem", "grid", "vec"]
 

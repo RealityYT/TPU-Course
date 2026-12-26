@@ -1,0 +1,12 @@
+<section id="stairs">
+<h2>Quantizing turns a smooth line into stairs</h2>
+<svg class="fig" xmlns="http://www.w3.org/2000/svg" aria-label="Quantizing turns a smooth line into stairs" style="left:0px;top:0px" width="1920" height="1080" viewBox="0 0 1920 1080"><path d="M250 300 L250 800 L970 800" fill="none" stroke="#16211F" stroke-width="3"/><path d="M250 800 L890 320" fill="none" stroke="#8A3E0C" stroke-width="3" stroke-dasharray="10 8"/><path d="M250 800 L290 800 L290 740 L370 740 L370 680 L450 680 L450 620 L530 620 L530 560 L610 560 L610 500 L690 500 L690 440 L770 440 L770 380 L850 380 L850 320 L890 320" fill="none" stroke="#1D4ED8" stroke-width="6"/></svg>
+<p class="t" style="left:380px;top:820px;width:500px;font-size:26px;color:#16211F;text-align:center">real value going in</p>
+<p class="t" style="left:128px;top:240px;width:420px;font-size:26px;color:#16211F;text-align:left">value it is stored as</p>
+<p class="t" style="left:1080px;top:300px;width:712px;font-size:30px;color:#16211F;text-align:left"><b style="color:#8A3E0C">Dashed:</b> what you wanted.<br><b style="color:#1D4ED8">Solid:</b> what 8 bits can store.</p>
+<p class="t" style="left:1080px;top:440px;width:712px;font-size:30px;color:#16211F;text-align:left">Each stair is one step wide. The gap between the lines is the rounding error, never more than <b>half a step</b>.</p>
+<p class="t" style="left:1080px;top:620px;width:712px;font-size:30px;color:#16211F;text-align:left">With 255 stairs across the range, a smaller range means smaller stairs, and a smaller error.</p>
+<div class="pg"></div>
+<aside>The drawing has 8 stairs so you can see them; int8 with a symmetric scale has 255, from -127 to 127.
+The largest error is at the edge between two stairs, where the true value sits exactly halfway. That is why choosing the scale is the whole game: the number of stairs is fixed, so the only thing you control is how much range they have to cover.</aside>
+</section>

@@ -1,26 +1,29 @@
-# Lab 4: The vector unit
+# Lab 4: Instructions that run themselves
 
-The grid only multiplies and adds. Everything else in a network happens beside it: activation functions, adding two layers together, pooling. You build one lane of the unit that does this. Plan on about 7 hours.
+Your accelerator has three parts that can work at once: the copy engine, the grid and the vector unit. You build the control that starts each one in order, and then decide where they must wait for each other. Plan on about 8 hours.
 
 Slides: [week 4](../slides.pdf). Run every command from this folder.
 
 | File | What it is |
 | --- | --- |
-| `starter/vector.v` | Part A: ReLU, saturating add, table lookup, 2 × 2 max pooling. You write it. |
-| `starter/tables.py` | Part B: fill the lookup table for any function. You write it. |
-| `common/tb.v` | Streams data with gaps. Do not edit. |
+| `starter/dispatch.v` | Part A: three queues and six token counters. You write it. |
+| `starter/sync.py` | Part B: choose the tokens. You write it. |
+| `common/isa.py` | The three units, the token numbering, and an ideal dispatcher. Read it first. |
+| `common/tb.v` | Plays the three units. Do not edit. |
 | `check.py` | Runs the tests. |
 
-## Part A
+## Part A: the dispatcher
 
-The three element-wise operations are short. Max pooling is the interesting one: the pixels arrive one at a time in row order, so you have to remember something from the row above. Work out the smallest memory that is enough for an image 64 wide.
+Each unit has its own queue. An instruction at the head of a queue starts when its unit is idle and every token in its wait mask is there. When it finishes, it gives the tokens in its signal mask.
 
     python3 check.py a
 
-## Part B
+## Part B: enough synchronization, and no more
 
-An int8 input has only 256 possible values, so **any** function of one input fits in a 256-entry table. Fill it for the given scales.
+Given which buffers each instruction reads and writes, produce the masks. Too few tokens and results are wrong. Too many and the units take turns instead of working together. Tokens are counted, not named, so think about which signal each wait will consume.
 
     python3 check.py b
 
-**Hand in:** both files, the size of your pooling memory with a reason, and a note on why softmax does not fit in one table.
+The test compares your program's running time with the best possible on 1,000 random programs.
+
+**Hand in:** both files, and a drawing of a case where one missing token gives a wrong answer only for some running times.
