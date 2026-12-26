@@ -34,21 +34,21 @@ The course is a side project that builds the skills used in chip design jobs, so
 | 3 | On-chip networks | the arbiters and crossbar between the requesters and the banks, with assertions that no request is lost or waits forever |
 | 4 | Verification planning | a test plan for the dispatcher, and counters that show which cases your tests reached |
 | 5 | Performance modeling | a cycle prediction for a compiled program, compared with the measured one |
-| Final project | Synthesis, timing and power | the longest path in your grid, one fix that shortens it, and area and power before and after |
+| Final project | Synthesis, timing and design for test | the longest path in your grid and one fix that shortens it; then a scan chain through the grid and the share of planted faults your test patterns catch |
 
 ### Shared across the three courses
 
-TPU, GPU and CPU are separate courses, and each one leads on different skills. The GPU and CPU plans below are proposals until those syllabuses are written.
+TPU, GPU and CPU are separate courses, and each one leads on different skills. The GPU and CPU columns are proposals until those syllabuses are final.
 
 | Skill | CPU course | GPU course | TPU course |
 | --- | --- | --- | --- |
 | Architecture and SystemVerilog design | yes | yes | yes |
-| Verification | first test benches | uses it | **leads** |
-| On-chip networks | | the link from cores to memory | **leads** |
-| Timing analysis | **leads**: setup, hold and pipelining | closing timing on a layout | longest path and area of the grid |
-| Power | | **leads** | estimate for the grid |
-| Design for test (scan chains, test patterns) | **leads**, on a small core | | explained in the closing lecture |
-| Layout, DRC, LVS and design for manufacturing | | **leads** | optional |
+| Verification | **leads**: reference models, random tests, assertions, coverage | tests its own blocks | tests its own blocks |
+| On-chip networks | | | **leads** |
+| Design for test (scan chains, test patterns) | | | **leads**, on the grid of identical cells |
+| Timing | the basics, on a pipeline | **leads**: closing timing on a layout | longest path of the grid |
+| Power | | **leads**, block by block | |
+| Layout, DRC, LVS and design for manufacturing | | **leads** | optional last step: your grid through the GPU course's layout flow |
 
 What none of them can offer is work on advanced process nodes or with the commercial tools companies use.
 
@@ -61,7 +61,7 @@ What none of them can offer is work on advanced process nodes or with the commer
 | 3 | The rest of the chip; block RAM, ports and banks; the unified buffer and accumulators; arbiters, crossbars and on-chip networks; off-chip weights; Google's six test programs; the roofline; why TPU v1 sat idle |
 | 4 | TPU v1's instructions; hazards; queues and tokens; deadlock; a program followed cycle by cycle |
 | 5 | From network to graph; fusion; tiling and loop order; buffer allocation; scheduling; predicting cycles; one layer compiled by hand |
-| Closing | TPU v1 to generation 8: what survived, what changed, and why; how a chip is tested after it is made; where your own design stands |
+| Closing | TPU v1 to generation 8: what survived, what changed, and why; where your own design stands |
 
 ## What is scaled down
 
