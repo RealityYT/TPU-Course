@@ -3,14 +3,17 @@
  "order": [
   "s01",
   "s02",
+  "sec1",
   "nnintro",
   "nnscore",
   "nntrain",
   "flow2",
   "twopass",
+  "sec2",
   "formats",
   "exenergy",
   "s04",
+  "sec3",
   "s05",
   "exbyte",
   "stairs",
@@ -20,6 +23,7 @@
   "exchan",
   "s08",
   "exzero",
+  "sec4",
   "s09",
   "exwidth",
   "requant",
@@ -28,10 +32,12 @@
   "s11",
   "s12",
   "s13",
+  "sec5",
   "s14",
   "excalib",
   "s15",
   "digitnet",
+  "sec6",
   "exresnet",
   "s16",
   "exllm",
@@ -39,6 +45,7 @@
   "exlow",
   "exshare",
   "exfuse",
+  "sec7",
   "vs03",
   "exsix",
   "lane",
@@ -48,6 +55,7 @@
   "vs07",
   "linebuf",
   "vs12",
+  "sec8",
   "s20",
   "s21",
   "s22"
@@ -55,5 +63,43 @@
  "fonts": [
   "https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap",
   "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap"
- ]
+ ],
+ "sections": {
+  "s0": {
+   "description": "Start",
+   "start": "s01"
+  },
+  "s1": {
+   "description": "Neural networks on a chip",
+   "start": "sec1"
+  },
+  "s2": {
+   "description": "Number formats",
+   "start": "sec2"
+  },
+  "s3": {
+   "description": "Scales",
+   "start": "sec3"
+  },
+  "s4": {
+   "description": "From 32 bits back to 8",
+   "start": "sec4"
+  },
+  "s5": {
+   "description": "Where the error comes from",
+   "start": "sec5"
+  },
+  "s6": {
+   "description": "Going further: real networks",
+   "start": "sec6"
+  },
+  "s7": {
+   "description": "The activation unit",
+   "start": "sec7"
+  },
+  "s8": {
+   "description": "Lab and review",
+   "start": "sec8"
+  }
+ }
 }
