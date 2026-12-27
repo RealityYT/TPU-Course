@@ -1,0 +1,39 @@
+<section id="exbyte">
+<h2>Example: one byte, four meanings</h2>
+
+<p class="box" style="left:128px;top:240px;width:104px;height:104px;background:#E6E7E1;color:#16211F;font-size:44px">0</p>
+<p class="box" style="left:240px;top:240px;width:104px;height:104px;background:#DCE6FA;color:#1D4ED8;font-size:44px">1</p>
+<p class="box" style="left:352px;top:240px;width:104px;height:104px;background:#DCE6FA;color:#1D4ED8;font-size:44px">1</p>
+<p class="box" style="left:464px;top:240px;width:104px;height:104px;background:#DCE6FA;color:#1D4ED8;font-size:44px">0</p>
+<p class="box" style="left:576px;top:240px;width:104px;height:104px;background:#DCE6FA;color:#1D4ED8;font-size:44px">0</p>
+<p class="box" style="left:688px;top:240px;width:104px;height:104px;background:#DCE6FA;color:#1D4ED8;font-size:44px">1</p>
+<p class="box" style="left:800px;top:240px;width:104px;height:104px;background:#DCE6FA;color:#1D4ED8;font-size:44px">1</p>
+<p class="box" style="left:912px;top:240px;width:104px;height:104px;background:#DCE6FA;color:#1D4ED8;font-size:44px">0</p>
+<p class="t" style="left:1060px;top:262px;width:730px;font-size:30px;color:#16211F;text-align:left">The bits never change. Only the <b>agreement about how to read them</b> does.</p>
+<p class="t" style="left:128px;top:395px;width:430px;font-size:26px;color:#16211F;text-align:center"><b>Read as</b></p>
+<p class="t" style="left:566px;top:395px;width:620px;font-size:26px;color:#16211F;text-align:center"><b>Working</b></p>
+<p class="t" style="left:1194px;top:395px;width:300px;font-size:26px;color:#16211F;text-align:center"><b>Value</b></p>
+<p class="t" style="left:1502px;top:395px;width:290px;font-size:26px;color:#16211F;text-align:center"><b>Step to next</b></p>
+<p class="box" style="left:128px;top:453px;width:430px;height:80px;background:#E6E7E1;color:#16211F;font-size:28px">Plain integer</p>
+<p class="box" style="left:566px;top:453px;width:620px;height:80px;background:#E6E7E1;color:#16211F;font-size:28px">64 + 32 + 4 + 2</p>
+<p class="box" style="left:1194px;top:453px;width:300px;height:80px;background:#D5EDE4;color:#0B5F56;font-size:28px"><b>102</b></p>
+<p class="box" style="left:1502px;top:453px;width:290px;height:80px;background:#FCE7C8;color:#8A3E0C;font-size:28px">1</p>
+<p class="box" style="left:128px;top:541px;width:430px;height:80px;background:#E6E7E1;color:#16211F;font-size:28px">Fixed point, 3 fraction bits</p>
+<p class="box" style="left:566px;top:541px;width:620px;height:80px;background:#E6E7E1;color:#16211F;font-size:28px">102 ÷ 8</p>
+<p class="box" style="left:1194px;top:541px;width:300px;height:80px;background:#D5EDE4;color:#0B5F56;font-size:28px"><b>12.75</b></p>
+<p class="box" style="left:1502px;top:541px;width:290px;height:80px;background:#FCE7C8;color:#8A3E0C;font-size:28px">0.125</p>
+<p class="box" style="left:128px;top:629px;width:430px;height:80px;background:#E6E7E1;color:#16211F;font-size:28px">Fixed point, 9 fraction bits</p>
+<p class="box" style="left:566px;top:629px;width:620px;height:80px;background:#E6E7E1;color:#16211F;font-size:28px">102 ÷ 512</p>
+<p class="box" style="left:1194px;top:629px;width:300px;height:80px;background:#D5EDE4;color:#0B5F56;font-size:28px"><b>0.199</b></p>
+<p class="box" style="left:1502px;top:629px;width:290px;height:80px;background:#FCE7C8;color:#8A3E0C;font-size:28px">0.002</p>
+<p class="box" style="left:128px;top:717px;width:430px;height:80px;background:#E6E7E1;color:#16211F;font-size:28px">FP8 E4M3: 0 | 1100 | 110</p>
+<p class="box" style="left:566px;top:717px;width:620px;height:80px;background:#E6E7E1;color:#16211F;font-size:28px">1.75 × 2^(12 − 7)</p>
+<p class="box" style="left:1194px;top:717px;width:300px;height:80px;background:#D5EDE4;color:#0B5F56;font-size:28px"><b>56</b></p>
+<p class="box" style="left:1502px;top:717px;width:290px;height:80px;background:#FCE7C8;color:#8A3E0C;font-size:28px">4</p>
+<p class="t" style="left:128px;top:850px;width:1664px;font-size:32px;color:#16211F;text-align:left">A scale is the second and third rows made general: divide by <b>any</b> number, not only by a power of two.</p>
+<p class="foot">First three: Sze et al., 2017, Fig. 38 and section VII. Fourth: decoded with the FP8 format of Micikevicius et al., 2022</p>
+<div class="pg"></div>
+<aside>The survey is by the textbook's authors. Its Figure 38 shows this byte with 3 and with 9 fraction bits: 102 / 8 = 12.75 and 102 / 512 = 0.19921875.
+For the FP8 row, split the byte as 0, 1100, 110. The exponent is 12 - 7 = 5 and the fraction is 1 + 6/8 = 1.75, so the value is 1.75 × 32 = 56. Its neighbour is 1.875 × 32 = 60, a step of 4.
+If you read the survey, note that the 32-bit float example in the same figure is not safe to copy: the bits drawn, the exponent and mantissa printed, and the value printed do not agree with one another under the standard FP32 rules.</aside>
+</section>

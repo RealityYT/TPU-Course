@@ -1,0 +1,28 @@
+<section id="exzero">
+<h2>Example: what a zero point costs</h2>
+
+<p class="t" style="left:128px;top:215px;width:1664px;font-size:30px;color:#16211F;text-align:left">Two inputs <b>200, 50</b> with zero point 128. Two weights <b>100, 140</b> with zero point 120. The sum we want:</p>
+<p class="box" style="left:128px;top:280px;width:1664px;height:84px;background:#0B5F56;color:#FFFFFF;font-size:32px">(200 − 128)(100 − 120) + (50 − 128)(140 − 120) = −1,440 − 1,560 = <b>−3,000</b></p>
+<p class="t" style="left:128px;top:395px;width:1664px;font-size:30px;color:#16211F;text-align:left">The grid only multiplies the stored numbers, so expand the brackets into four parts:</p>
+<p class="t" style="left:128px;top:455px;width:640px;font-size:25px;color:#16211F;text-align:center"><b>Part</b></p>
+<p class="t" style="left:776px;top:455px;width:440px;font-size:25px;color:#16211F;text-align:center"><b>Value</b></p>
+<p class="t" style="left:1224px;top:455px;width:560px;font-size:25px;color:#16211F;text-align:center"><b>Who computes it</b></p>
+<p class="box" style="left:128px;top:513px;width:640px;height:72px;background:#E6E7E1;color:#16211F;font-size:27px">sum of input × weight</p>
+<p class="box" style="left:776px;top:513px;width:440px;height:72px;background:#DCE6FA;color:#1D4ED8;font-size:27px">200×100 + 50×140 = <b>27,000</b></p>
+<p class="box" style="left:1224px;top:513px;width:560px;height:72px;background:#FCE7C8;color:#8A3E0C;font-size:27px">the grid</p>
+<p class="box" style="left:128px;top:593px;width:640px;height:72px;background:#E6E7E1;color:#16211F;font-size:27px">− 128 × (sum of weights)</p>
+<p class="box" style="left:776px;top:593px;width:440px;height:72px;background:#DCE6FA;color:#1D4ED8;font-size:27px">−128 × 240 = <b>−30,720</b></p>
+<p class="box" style="left:1224px;top:593px;width:560px;height:72px;background:#FCE7C8;color:#8A3E0C;font-size:27px">ahead of time, into the bias</p>
+<p class="box" style="left:128px;top:673px;width:640px;height:72px;background:#E6E7E1;color:#16211F;font-size:27px">− 120 × (sum of inputs)</p>
+<p class="box" style="left:776px;top:673px;width:440px;height:72px;background:#DCE6FA;color:#1D4ED8;font-size:27px">−120 × 250 = <b>−30,000</b></p>
+<p class="box" style="left:1224px;top:673px;width:560px;height:72px;background:#FCE7C8;color:#8A3E0C;font-size:27px">extra adders, for every input</p>
+<p class="box" style="left:128px;top:753px;width:640px;height:72px;background:#E6E7E1;color:#16211F;font-size:27px">+ 2 × 128 × 120</p>
+<p class="box" style="left:776px;top:753px;width:440px;height:72px;background:#DCE6FA;color:#1D4ED8;font-size:27px"><b>+30,720</b></p>
+<p class="box" style="left:1224px;top:753px;width:560px;height:72px;background:#FCE7C8;color:#8A3E0C;font-size:27px">ahead of time, into the bias</p>
+<p class="t" style="left:128px;top:865px;width:1664px;font-size:32px;color:#16211F;text-align:left">All four add up to −3,000. With zero point 0 for the weights, <b>the third part vanishes</b>.</p>
+<p class="foot">Method: Jacob et al., 2017, section 2.3. The numbers are ours</p>
+<div class="pg"></div>
+<aside>Check: 27,000 - 30,720 - 30,000 + 30,720 = -3,000.
+The weights are fixed before the chip runs, so everything that depends only on weights and zero points can be folded into the bias. The sum of the inputs changes with every picture, so that part has to be computed while running.
+Jacob and others make the same point for whole matrices: for N by N matrices, the row and column sums cost on the order of N squared additions, against N cubed for the products, so the overhead is small. Lab 2 uses zero point 0 everywhere, so all three extra parts disappear.</aside>
+</section>

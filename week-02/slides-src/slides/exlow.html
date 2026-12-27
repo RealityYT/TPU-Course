@@ -1,0 +1,25 @@
+<section id="exlow">
+<h2>Example: going below 8 bits on AlexNet</h2>
+
+<p class="t" style="left:128px;top:235px;width:560px;font-size:26px;color:#16211F;text-align:left"><b>8-bit weights, 8-bit values</b><br>fixed point, retrained</p>
+<div class="box" style="left:710px;top:235px;width:19px;height:76px;background:#D5EDE4;color:#0B5F56;font-size:26px"></div>
+<p class="t" style="left:747px;top:252px;width:180px;font-size:28px;color:#16211F;text-align:left"><b>0.6</b> points</p>
+<p class="t" style="left:128px;top:343px;width:560px;font-size:26px;color:#16211F;text-align:left"><b>5 and 4-bit weights, 4-bit values</b><br>steps spaced by powers of two</p>
+<div class="box" style="left:710px;top:343px;width:100px;height:76px;background:#DCE6FA;color:#1D4ED8;font-size:26px"></div>
+<p class="t" style="left:828px;top:360px;width:180px;font-size:28px;color:#16211F;text-align:left"><b>3.2</b> points</p>
+<p class="t" style="left:128px;top:451px;width:560px;font-size:26px;color:#16211F;text-align:left"><b>1-bit weights, 2-bit values</b><br>HWGQ-Net</p>
+<div class="box" style="left:710px;top:451px;width:162px;height:76px;background:#FCE7C8;color:#8A3E0C;font-size:26px"></div>
+<p class="t" style="left:890px;top:468px;width:180px;font-size:28px;color:#16211F;text-align:left"><b>5.2</b> points</p>
+<p class="t" style="left:128px;top:559px;width:560px;font-size:26px;color:#16211F;text-align:left"><b>1-bit weights, 1-bit values</b><br>XNOR-Net</p>
+<div class="box" style="left:710px;top:559px;width:343px;height:76px;background:#FCE7C8;color:#8A3E0C;font-size:26px"></div>
+<p class="t" style="left:1071px;top:576px;width:180px;font-size:28px;color:#16211F;text-align:left"><b>11</b> points</p>
+<p class="t" style="left:128px;top:667px;width:560px;font-size:26px;color:#16211F;text-align:left"><b>1-bit weights, 1-bit values</b><br>BNN</p>
+<div class="box" style="left:710px;top:667px;width:930px;height:76px;background:#FBDEDA;color:#A61B1B;font-size:26px"></div>
+<p class="t" style="left:1658px;top:684px;width:180px;font-size:28px;color:#16211F;text-align:left"><b>29.8</b> points</p>
+<p class="t" style="left:128px;top:800px;width:1664px;font-size:32px;color:#16211F;text-align:left">The last two rows use the same number of bits. XNOR-Net gives <b>each filter its own scale factor</b>, narrows the range of the inputs first, and keeps the first and last layers in float.</p>
+<p class="foot">Sze et al., 2017, Table III. Top-5 accuracy lost against 32-bit float</p>
+<div class="pg"></div>
+<aside>With 1-bit weights and values, a multiplication becomes a single XNOR gate, which is why people keep trying. The table shows what it costs.
+Several of these methods keep the first and last layers at higher precision, so they are not 1-bit throughout: HWGQ-Net and XNOR-Net are marked that way in the survey.
+These are results up to 2017 on an old network. Newer work does much better at 4 bits, mostly by giving small groups of weights their own scale.</aside>
+</section>

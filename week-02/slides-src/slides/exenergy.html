@@ -1,0 +1,25 @@
+<section id="exenergy">
+<h2>Example: the energy for one AlexNet picture</h2>
+
+<p class="t" style="left:128px;top:225px;width:1664px;font-size:32px;color:#16211F;text-align:left">AlexNet’s convolution layers need <b>666 million multiply-adds</b> per picture.</p>
+<p class="t" style="left:128px;top:362px;width:250px;font-size:30px;color:#16211F;text-align:left"><b>FP32</b></p>
+<p class="t" style="left:390px;top:362px;width:430px;font-size:28px;color:#16211F;text-align:left">1.31 + 0.38 = <b>1.69 pJ</b></p>
+<div class="box" style="left:830px;top:340px;width:640px;height:84px;background:#FBDEDA;color:#A61B1B;font-size:26px"></div>
+<p class="t" style="left:1490px;top:360px;width:300px;font-size:32px;color:#16211F;text-align:left"><b>1.13 mJ</b></p>
+<p class="t" style="left:128px;top:487px;width:250px;font-size:30px;color:#16211F;text-align:left"><b>bfloat16</b></p>
+<p class="t" style="left:390px;top:487px;width:430px;font-size:28px;color:#16211F;text-align:left">0.21 + 0.11 = <b>0.32 pJ</b></p>
+<div class="box" style="left:830px;top:465px;width:121px;height:84px;background:#FCE7C8;color:#8A3E0C;font-size:26px"></div>
+<p class="t" style="left:971px;top:485px;width:300px;font-size:32px;color:#16211F;text-align:left"><b>0.21 mJ</b></p>
+<p class="t" style="left:128px;top:612px;width:250px;font-size:30px;color:#16211F;text-align:left"><b>int8, 32-bit sum</b></p>
+<p class="t" style="left:390px;top:612px;width:430px;font-size:28px;color:#16211F;text-align:left">0.07 + 0.03 = <b>0.10 pJ</b></p>
+<div class="box" style="left:830px;top:590px;width:38px;height:84px;background:#D5EDE4;color:#0B5F56;font-size:26px"></div>
+<p class="t" style="left:888px;top:610px;width:300px;font-size:32px;color:#16211F;text-align:left"><b>0.07 mJ</b></p>
+<p class="t" style="left:390px;top:290px;width:430px;font-size:26px;color:#5B6663;text-align:left">multiply + add</p>
+<p class="t" style="left:830px;top:290px;width:600px;font-size:26px;color:#5B6663;text-align:left">one picture: × 666 million</p>
+<p class="t" style="left:128px;top:750px;width:1664px;font-size:32px;color:#16211F;text-align:left">FP32 costs about <b>17 times</b> as much as int8 for the same picture. This counts arithmetic only. Reading memory comes on top, and there int8 needs a quarter of the bits.</p>
+<p class="foot">Multiply-adds: textbook, chapter 2. Energy at 7 nm: Jouppi et al., 2021, Table 2</p>
+<div class="pg"></div>
+<aside>Do one line by hand: 0.07 pJ for the multiply plus 0.03 pJ for a 32-bit integer add is 0.10 pJ. Times 666 million is 66.6 million pJ, which is 0.067 mJ. For FP32, 1.31 + 0.38 = 1.69 pJ, which gives 1.13 mJ.
+The int8 line uses a 32-bit add because the sum is 32 bits wide, as in the grid.
+The multiply-add count is for the convolution layers only. AlexNet's fully connected layers add more weights but few multiply-adds.</aside>
+</section>

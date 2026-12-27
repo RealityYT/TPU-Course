@@ -1,0 +1,41 @@
+<section id="exresnet">
+<h2>Example: what 8 bits cost on real networks</h2>
+
+<p class="t" style="left:128px;top:225px;width:800px;font-size:32px;color:#16211F;text-align:left"><b>Three depths of ResNet</b></p>
+<p class="t" style="left:128px;top:290px;width:260px;font-size:26px;color:#16211F;text-align:center"><b>Network</b></p>
+<p class="t" style="left:396px;top:290px;width:170px;font-size:26px;color:#16211F;text-align:center"><b>Float</b></p>
+<p class="t" style="left:574px;top:290px;width:170px;font-size:26px;color:#16211F;text-align:center"><b>8-bit</b></p>
+<p class="t" style="left:752px;top:290px;width:170px;font-size:26px;color:#16211F;text-align:center"><b>Lost</b></p>
+<p class="box" style="left:128px;top:348px;width:260px;height:84px;background:#E6E7E1;color:#16211F;font-size:28px">ResNet-50</p>
+<p class="box" style="left:396px;top:348px;width:170px;height:84px;background:#DCE6FA;color:#1D4ED8;font-size:28px">76.4%</p>
+<p class="box" style="left:574px;top:348px;width:170px;height:84px;background:#D5EDE4;color:#0B5F56;font-size:28px">74.9%</p>
+<p class="box" style="left:752px;top:348px;width:170px;height:84px;background:#FCE7C8;color:#8A3E0C;font-size:28px"><b>1.5</b></p>
+<p class="box" style="left:128px;top:440px;width:260px;height:84px;background:#E6E7E1;color:#16211F;font-size:28px">ResNet-100</p>
+<p class="box" style="left:396px;top:440px;width:170px;height:84px;background:#DCE6FA;color:#1D4ED8;font-size:28px">78.0%</p>
+<p class="box" style="left:574px;top:440px;width:170px;height:84px;background:#D5EDE4;color:#0B5F56;font-size:28px">76.6%</p>
+<p class="box" style="left:752px;top:440px;width:170px;height:84px;background:#FCE7C8;color:#8A3E0C;font-size:28px"><b>1.4</b></p>
+<p class="box" style="left:128px;top:532px;width:260px;height:84px;background:#E6E7E1;color:#16211F;font-size:28px">ResNet-150</p>
+<p class="box" style="left:396px;top:532px;width:170px;height:84px;background:#DCE6FA;color:#1D4ED8;font-size:28px">78.8%</p>
+<p class="box" style="left:574px;top:532px;width:170px;height:84px;background:#D5EDE4;color:#0B5F56;font-size:28px">76.7%</p>
+<p class="box" style="left:752px;top:532px;width:170px;height:84px;background:#FCE7C8;color:#8A3E0C;font-size:28px"><b>2.1</b></p>
+<p class="t" style="left:990px;top:225px;width:800px;font-size:32px;color:#16211F;text-align:left"><b>Inception v3, two activations</b></p>
+<p class="t" style="left:990px;top:290px;width:260px;font-size:26px;color:#16211F;text-align:center"><b>Activation</b></p>
+<p class="t" style="left:1258px;top:290px;width:170px;font-size:26px;color:#16211F;text-align:center"><b>Float</b></p>
+<p class="t" style="left:1436px;top:290px;width:170px;font-size:26px;color:#16211F;text-align:center"><b>8-bit</b></p>
+<p class="t" style="left:1614px;top:290px;width:170px;font-size:26px;color:#16211F;text-align:center"><b>7-bit</b></p>
+<p class="box" style="left:990px;top:348px;width:260px;height:84px;background:#E6E7E1;color:#16211F;font-size:28px">ReLU</p>
+<p class="box" style="left:1258px;top:348px;width:170px;height:84px;background:#DCE6FA;color:#1D4ED8;font-size:28px">78.3%</p>
+<p class="box" style="left:1436px;top:348px;width:170px;height:84px;background:#D5EDE4;color:#0B5F56;font-size:28px">74.2%</p>
+<p class="box" style="left:1614px;top:348px;width:170px;height:84px;background:#FCE7C8;color:#8A3E0C;font-size:28px">73.7%</p>
+<p class="box" style="left:990px;top:440px;width:260px;height:84px;background:#E6E7E1;color:#16211F;font-size:28px">ReLU6</p>
+<p class="box" style="left:1258px;top:440px;width:170px;height:84px;background:#DCE6FA;color:#1D4ED8;font-size:28px">78.4%</p>
+<p class="box" style="left:1436px;top:440px;width:170px;height:84px;background:#D5EDE4;color:#0B5F56;font-size:28px">75.4%</p>
+<p class="box" style="left:1614px;top:440px;width:170px;height:84px;background:#FCE7C8;color:#8A3E0C;font-size:28px">75.0%</p>
+<p class="t" style="left:990px;top:560px;width:794px;font-size:28px;color:#16211F;text-align:left">ReLU6 also cuts off everything above 6. The range is fixed and small, so the steps are fine.</p>
+<p class="t" style="left:128px;top:700px;width:1664px;font-size:32px;color:#16211F;text-align:left">The loss is small but not zero, and the deepest ResNet lost the most. Your Lab 2 network has two layers and an easier task, so <b>under 1 point</b> is a fair target there.</p>
+<p class="foot">Jacob et al., 2017, Tables 4.1 and 4.3. ImageNet accuracy, networks trained with quantization in mind</p>
+<div class="pg"></div>
+<aside>These numbers are from the paper that most integer inference follows. The networks were trained with rounding simulated during training, which usually gives better results than rounding a finished network.
+Why ReLU6 helps: with plain ReLU the largest activation can be anything, and one rare large value stretches the scale. With ReLU6 the top of the range is always 6, so with 255 steps each step is about 0.024.
+ReLU6 loses 3.0 points at 8 bits and plain ReLU loses 4.1. Later methods do better than these 2017 results.</aside>
+</section>

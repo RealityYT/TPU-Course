@@ -1,0 +1,27 @@
+<section id="exllm">
+<h2>Example: a language model where int8 went wrong</h2>
+
+<p class="t" style="left:128px;top:235px;width:560px;font-size:26px;color:#16211F;text-align:center"><b>Finished network</b></p>
+<p class="t" style="left:696px;top:235px;width:300px;font-size:26px;color:#16211F;text-align:center"><b>16-bit float</b></p>
+<p class="t" style="left:1004px;top:235px;width:300px;font-size:26px;color:#16211F;text-align:center"><b>int8</b></p>
+<p class="t" style="left:1312px;top:235px;width:300px;font-size:26px;color:#16211F;text-align:center"><b>FP8 (E4M3)</b></p>
+<p class="box" style="left:128px;top:293px;width:560px;height:112px;background:#E6E7E1;color:#16211F;font-size:28px">BERT Base, question score<br>higher is better</p>
+<p class="box" style="left:696px;top:293px;width:300px;height:112px;background:#DCE6FA;color:#1D4ED8;font-size:28px">88.19</p>
+<p class="box" style="left:1004px;top:293px;width:300px;height:112px;background:#FBDEDA;color:#A61B1B;font-size:28px"><b>76.89</b></p>
+<p class="box" style="left:1312px;top:293px;width:300px;height:112px;background:#D5EDE4;color:#0B5F56;font-size:28px">88.09</p>
+<p class="box" style="left:128px;top:413px;width:560px;height:112px;background:#E6E7E1;color:#16211F;font-size:28px">BERT Large, question score<br>higher is better</p>
+<p class="box" style="left:696px;top:413px;width:300px;height:112px;background:#DCE6FA;color:#1D4ED8;font-size:28px">90.87</p>
+<p class="box" style="left:1004px;top:413px;width:300px;height:112px;background:#FBDEDA;color:#A61B1B;font-size:28px"><b>89.65</b></p>
+<p class="box" style="left:1312px;top:413px;width:300px;height:112px;background:#D5EDE4;color:#0B5F56;font-size:28px">90.94</p>
+<p class="box" style="left:128px;top:533px;width:560px;height:112px;background:#E6E7E1;color:#16211F;font-size:28px">GPT-3 6.7B, perplexity<br>lower is better</p>
+<p class="box" style="left:696px;top:533px;width:300px;height:112px;background:#DCE6FA;color:#1D4ED8;font-size:28px">8.51</p>
+<p class="box" style="left:1004px;top:533px;width:300px;height:112px;background:#FBDEDA;color:#A61B1B;font-size:28px"><b>10.29</b></p>
+<p class="box" style="left:1312px;top:533px;width:300px;height:112px;background:#D5EDE4;color:#0B5F56;font-size:28px">8.41</p>
+<p class="t" style="left:128px;top:690px;width:1664px;font-size:32px;color:#16211F;text-align:left"><b>Same 8 bits, different spacing.</b> int8 has equal steps, so a few very large values can make every step coarse. FP8 has fine steps near zero and coarse ones far out.</p>
+<p class="t" style="left:128px;top:820px;width:1664px;font-size:32px;color:#16211F;text-align:left">Google’s lesson from TPU v1, which had only integers: a chip can <b>offer</b> int8, but should not <b>require</b> it (Jouppi et al., 2021).</p>
+<p class="foot">Micikevicius et al., 2022, Table 5. Rounded after training, without retraining</p>
+<div class="pg"></div>
+<aside>BERT Base falls by 11.3 points with int8 and by 0.1 with FP8.
+Both formats used one scale per channel for weights and one scale per tensor for activations. For int8 the authors tried three ways of choosing the activation scale and kept the best.
+This does not prove that int8 cannot work for language models. Jouppi and others, 2021, report a BERT that lost under 1% after 8-bit quantization. It shows that the result depends on the model and on how the scales are chosen, and that floating point is more forgiving.</aside>
+</section>
