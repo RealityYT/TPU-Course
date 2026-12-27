@@ -1,0 +1,34 @@
+<section id="exfuse">
+<h2>Example: a 4-bit multiplier made of 2-bit ones</h2>
+
+<p class="t" style="left:128px;top:215px;width:1664px;font-size:32px;color:#16211F;text-align:left"><b>11 × 6 = 66.</b> Cut each number into two halves: 11 is 10|11, so 2 and 3. 6 is 01|10, so 1 and 2.</p>
+<p class="t" style="left:128px;top:290px;width:400px;font-size:28px;color:#16211F;text-align:center"><b>Which halves</b></p>
+<p class="t" style="left:536px;top:290px;width:300px;font-size:28px;color:#16211F;text-align:center"><b>2-bit product</b></p>
+<p class="t" style="left:844px;top:290px;width:340px;font-size:28px;color:#16211F;text-align:center"><b>Shift left by</b></p>
+<p class="t" style="left:1192px;top:290px;width:300px;font-size:28px;color:#16211F;text-align:center"><b>Adds</b></p>
+<p class="box" style="left:128px;top:348px;width:400px;height:74px;background:#E6E7E1;color:#16211F;font-size:30px">low × low</p>
+<p class="box" style="left:536px;top:348px;width:300px;height:74px;background:#DCE6FA;color:#1D4ED8;font-size:30px">3 × 2 = 6</p>
+<p class="box" style="left:844px;top:348px;width:340px;height:74px;background:#FCE7C8;color:#8A3E0C;font-size:30px">0</p>
+<p class="box" style="left:1192px;top:348px;width:300px;height:74px;background:#D5EDE4;color:#0B5F56;font-size:30px">6</p>
+<p class="box" style="left:128px;top:430px;width:400px;height:74px;background:#E6E7E1;color:#16211F;font-size:30px">low × high</p>
+<p class="box" style="left:536px;top:430px;width:300px;height:74px;background:#DCE6FA;color:#1D4ED8;font-size:30px">3 × 1 = 3</p>
+<p class="box" style="left:844px;top:430px;width:340px;height:74px;background:#FCE7C8;color:#8A3E0C;font-size:30px">2 bits (× 4)</p>
+<p class="box" style="left:1192px;top:430px;width:300px;height:74px;background:#D5EDE4;color:#0B5F56;font-size:30px">12</p>
+<p class="box" style="left:128px;top:512px;width:400px;height:74px;background:#E6E7E1;color:#16211F;font-size:30px">high × low</p>
+<p class="box" style="left:536px;top:512px;width:300px;height:74px;background:#DCE6FA;color:#1D4ED8;font-size:30px">2 × 2 = 4</p>
+<p class="box" style="left:844px;top:512px;width:340px;height:74px;background:#FCE7C8;color:#8A3E0C;font-size:30px">2 bits (× 4)</p>
+<p class="box" style="left:1192px;top:512px;width:300px;height:74px;background:#D5EDE4;color:#0B5F56;font-size:30px">16</p>
+<p class="box" style="left:128px;top:594px;width:400px;height:74px;background:#E6E7E1;color:#16211F;font-size:30px">high × high</p>
+<p class="box" style="left:536px;top:594px;width:300px;height:74px;background:#DCE6FA;color:#1D4ED8;font-size:30px">2 × 1 = 2</p>
+<p class="box" style="left:844px;top:594px;width:340px;height:74px;background:#FCE7C8;color:#8A3E0C;font-size:30px">4 bits (× 16)</p>
+<p class="box" style="left:1192px;top:594px;width:300px;height:74px;background:#D5EDE4;color:#0B5F56;font-size:30px">32</p>
+<p class="box" style="left:1530px;top:348px;width:262px;height:320px;background:#0B5F56;color:#FFFFFF;font-size:36px">6 + 12<br>+ 16 + 32<br><b>= 66</b></p>
+<p class="t" style="left:128px;top:705px;width:1664px;font-size:32px;color:#16211F;text-align:left">The same four small multipliers do <b>one</b> 4-bit product or <b>four</b> separate 2-bit products, so fewer bits means more work per cycle.</p>
+<p class="t" style="left:128px;top:825px;width:1664px;font-size:32px;color:#16211F;text-align:left">TPU v1 has only 8-bit multipliers. It runs at <b>half speed</b> when one input has 16 bits and at a <b>quarter</b> when both do: 2 and 4 partial products.</p>
+<p class="foot">Sharma et al., 2018 (Bit Fusion), Figure 6. TPU v1 speeds: Jouppi et al., 2017</p>
+<div class="pg"></div>
+<aside>This is long multiplication with 2-bit digits instead of decimal ones. The shifts put each product in its column.
+Bit Fusion builds a unit from 16 of these 2-bit multipliers. All 16 together make one 8-bit by 8-bit product; used separately they make 16 products of 2 bits. The paper reports a 3.9 times speedup and 5.1 times less energy than Eyeriss, a fixed 16-bit design, for the same area and frequency.
+The TPU paper gives the half and quarter speeds. Counting 2 and 4 partial products is our explanation of them.
+Try it: do 13 × 7 the same way. 13 is 11|01 and 7 is 01|11.</aside>
+</section>

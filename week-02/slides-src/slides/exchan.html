@@ -1,0 +1,31 @@
+<section id="exchan">
+<h2>Example: one scale per layer against one per channel</h2>
+
+<p class="t" style="left:128px;top:235px;width:420px;font-size:28px;color:#16211F;text-align:center"><b>Network</b></p>
+<p class="t" style="left:556px;top:235px;width:400px;font-size:28px;color:#16211F;text-align:center"><b>Float</b></p>
+<p class="t" style="left:964px;top:235px;width:400px;font-size:28px;color:#16211F;text-align:center"><b>One scale per layer</b></p>
+<p class="t" style="left:1372px;top:235px;width:400px;font-size:28px;color:#16211F;text-align:center"><b>One scale per channel</b></p>
+<p class="box" style="left:128px;top:293px;width:420px;height:92px;background:#E6E7E1;color:#16211F;font-size:30px">ResNet-50 v1</p>
+<p class="box" style="left:556px;top:293px;width:400px;height:92px;background:#DCE6FA;color:#1D4ED8;font-size:30px">75.2%</p>
+<p class="box" style="left:964px;top:293px;width:400px;height:92px;background:#FBDEDA;color:#A61B1B;font-size:30px">75.0%</p>
+<p class="box" style="left:1372px;top:293px;width:400px;height:92px;background:#D5EDE4;color:#0B5F56;font-size:30px">75.1%</p>
+<p class="box" style="left:128px;top:393px;width:420px;height:92px;background:#E6E7E1;color:#16211F;font-size:30px">Inception v3</p>
+<p class="box" style="left:556px;top:393px;width:400px;height:92px;background:#DCE6FA;color:#1D4ED8;font-size:30px">78.0%</p>
+<p class="box" style="left:964px;top:393px;width:400px;height:92px;background:#FBDEDA;color:#A61B1B;font-size:30px">78.0%</p>
+<p class="box" style="left:1372px;top:393px;width:400px;height:92px;background:#D5EDE4;color:#0B5F56;font-size:30px">78.0%</p>
+<p class="box" style="left:128px;top:493px;width:420px;height:92px;background:#E6E7E1;color:#16211F;font-size:30px">MobileNet v1</p>
+<p class="box" style="left:556px;top:493px;width:400px;height:92px;background:#DCE6FA;color:#1D4ED8;font-size:30px">70.9%</p>
+<p class="box" style="left:964px;top:493px;width:400px;height:92px;background:#FBDEDA;color:#A61B1B;font-size:30px"><b>0.1%</b></p>
+<p class="box" style="left:1372px;top:493px;width:400px;height:92px;background:#D5EDE4;color:#0B5F56;font-size:30px">70.3%</p>
+<p class="box" style="left:128px;top:593px;width:420px;height:92px;background:#E6E7E1;color:#16211F;font-size:30px">MobileNet v2</p>
+<p class="box" style="left:556px;top:593px;width:400px;height:92px;background:#DCE6FA;color:#1D4ED8;font-size:30px">71.9%</p>
+<p class="box" style="left:964px;top:593px;width:400px;height:92px;background:#FBDEDA;color:#A61B1B;font-size:30px"><b>0.1%</b></p>
+<p class="box" style="left:1372px;top:593px;width:400px;height:92px;background:#D5EDE4;color:#0B5F56;font-size:30px">69.7%</p>
+<p class="t" style="left:128px;top:730px;width:1664px;font-size:32px;color:#16211F;text-align:left">MobileNet’s channels have <b>very different ranges</b>. One shared scale is set by the largest channel, and the small channels round to almost nothing. ResNet hardly notices.</p>
+<p class="t" style="left:128px;top:850px;width:1664px;font-size:32px;color:#16211F;text-align:left">In a grid, one column makes one channel. So the fix costs one factor per column, looked up after the sum.</p>
+<p class="foot">Krishnamoorthi, 2018, Table 3. ImageNet accuracy at 8 bits, no retraining</p>
+<div class="pg"></div>
+<aside>This is the previous slide on a real network. MobileNet goes from 70.9% to 0.1%, which is no better than guessing among 1,000 classes, and one scale per channel brings it back to 70.3%.
+Both 8-bit columns use zero points for the weights, so the only difference between them is how many values share a scale. Activations use one scale per layer in both.
+MobileNet is built from depthwise convolutions, where each filter sees a single channel, so its channels can end up with very different ranges. Optional week 7 looks at those layers.</aside>
+</section>

@@ -1,0 +1,39 @@
+<section id="exsmooth">
+<h2>Example: moving the outlier from the values to the weights</h2>
+
+<p class="t" style="left:128px;top:220px;width:330px;font-size:26px;color:#16211F;text-align:center"><b></b></p>
+<p class="t" style="left:466px;top:220px;width:250px;font-size:26px;color:#16211F;text-align:center"><b>Values</b></p>
+<p class="t" style="left:724px;top:220px;width:250px;font-size:26px;color:#16211F;text-align:center"><b>Weights</b></p>
+<p class="t" style="left:982px;top:220px;width:300px;font-size:26px;color:#16211F;text-align:center"><b>Sum</b></p>
+<p class="t" style="left:1290px;top:220px;width:470px;font-size:26px;color:#16211F;text-align:center"><b>0.2 stored with 8 bits</b></p>
+<p class="box" style="left:128px;top:278px;width:330px;height:104px;background:#E6E7E1;color:#16211F;font-size:28px">Before</p>
+<p class="box" style="left:466px;top:278px;width:250px;height:104px;background:#DCE6FA;color:#1D4ED8;font-size:28px">0.2, &nbsp;<b>16</b></p>
+<p class="box" style="left:724px;top:278px;width:250px;height:104px;background:#FCE7C8;color:#8A3E0C;font-size:28px">1, &nbsp;1</p>
+<p class="box" style="left:982px;top:278px;width:300px;height:104px;background:#D5EDE4;color:#0B5F56;font-size:28px">0.2 + 16 = <b>16.2</b></p>
+<p class="box" style="left:1290px;top:278px;width:470px;height:104px;background:#0B5F56;color:#FFFFFF;font-size:28px">step 0.126, stored as <b>0.25</b></p>
+<p class="box" style="left:128px;top:390px;width:330px;height:104px;background:#E6E7E1;color:#16211F;font-size:28px">Divide value 2 by 4,<br>multiply weight 2 by 4</p>
+<p class="box" style="left:466px;top:390px;width:250px;height:104px;background:#DCE6FA;color:#1D4ED8;font-size:28px">0.2, &nbsp;<b>4</b></p>
+<p class="box" style="left:724px;top:390px;width:250px;height:104px;background:#FCE7C8;color:#8A3E0C;font-size:28px">1, &nbsp;<b>4</b></p>
+<p class="box" style="left:982px;top:390px;width:300px;height:104px;background:#D5EDE4;color:#0B5F56;font-size:28px">0.2 + 16 = <b>16.2</b></p>
+<p class="box" style="left:1290px;top:390px;width:470px;height:104px;background:#0B5F56;color:#FFFFFF;font-size:28px">step 0.031, stored as <b>0.19</b></p>
+<p class="t" style="left:128px;top:535px;width:1664px;font-size:32px;color:#16211F;text-align:left">The sum is unchanged, but the step for the values is 4 times finer. The price is a coarser step for the weights.</p>
+<p class="t" style="left:128px;top:625px;width:660px;font-size:25px;color:#16211F;text-align:center"><b>OPT-175B, a language model with 175 billion weights</b></p>
+<p class="t" style="left:796px;top:625px;width:300px;font-size:25px;color:#16211F;text-align:center"><b>LAMBADA</b></p>
+<p class="t" style="left:1104px;top:625px;width:300px;font-size:25px;color:#16211F;text-align:center"><b>HellaSwag</b></p>
+<p class="box" style="left:128px;top:683px;width:660px;height:62px;background:#E6E7E1;color:#16211F;font-size:27px">16-bit float</p>
+<p class="box" style="left:796px;top:683px;width:300px;height:62px;background:#DCE6FA;color:#1D4ED8;font-size:27px">74.7%</p>
+<p class="box" style="left:1104px;top:683px;width:300px;height:62px;background:#D5EDE4;color:#0B5F56;font-size:27px">59.3%</p>
+<p class="box" style="left:128px;top:753px;width:660px;height:62px;background:#E6E7E1;color:#16211F;font-size:27px">plain int8</p>
+<p class="box" style="left:796px;top:753px;width:300px;height:62px;background:#DCE6FA;color:#1D4ED8;font-size:27px"><b>0.0%</b></p>
+<p class="box" style="left:1104px;top:753px;width:300px;height:62px;background:#D5EDE4;color:#0B5F56;font-size:27px"><b>25.6%</b></p>
+<p class="box" style="left:128px;top:823px;width:660px;height:62px;background:#E6E7E1;color:#16211F;font-size:27px">int8 after smoothing (O3)</p>
+<p class="box" style="left:796px;top:823px;width:300px;height:62px;background:#DCE6FA;color:#1D4ED8;font-size:27px">74.6%</p>
+<p class="box" style="left:1104px;top:823px;width:300px;height:62px;background:#D5EDE4;color:#0B5F56;font-size:27px">58.9%</p>
+<p class="t" style="left:1440px;top:690px;width:352px;font-size:30px;color:#16211F;text-align:left">No change to the chip. It is done once, <b>before</b> the weights are loaded.</p>
+<p class="foot">Method and scores: Xiao et al., 2022 (SmoothQuant). The small example is ours</p>
+<div class="pg"></div>
+<aside>Before: the largest value is 16, so one step is 16 / 127 = 0.126. 0.2 / 0.126 = 1.59, which rounds to 2 and reads back as 0.25.
+After: the largest value is 4, so one step is 0.0315. 0.2 / 0.0315 = 6.35, which rounds to 6 and reads back as 0.19.
+The paper reports that a few channels in large language models have activations about 100 times larger than the rest, and always the same channels. That is what makes this trick possible: the factor for each channel can be chosen ahead of time.
+Where does 4 come from? The paper balances the two sides. With an exponent of one half, the factor is the square root of (largest value / largest weight) for that channel: the square root of 16 / 1 is 4. LAMBADA and HellaSwag are two standard language tests.</aside>
+</section>

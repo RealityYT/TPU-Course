@@ -1,0 +1,36 @@
+<section id="excalib">
+<h2>Example: how much of the range should you cut off?</h2>
+
+<p class="t" style="left:128px;top:225px;width:330px;font-size:28px;color:#16211F;text-align:center"><b>Network</b></p>
+<p class="t" style="left:466px;top:225px;width:250px;font-size:28px;color:#16211F;text-align:center"><b>Float</b></p>
+<p class="t" style="left:724px;top:225px;width:320px;font-size:28px;color:#16211F;text-align:center"><b>Keep the largest value</b></p>
+<p class="t" style="left:1052px;top:225px;width:320px;font-size:28px;color:#16211F;text-align:center"><b>Cut off 0.01%</b></p>
+<p class="t" style="left:1380px;top:225px;width:384px;font-size:28px;color:#16211F;text-align:center"><b>Cut off 0.1%</b></p>
+<p class="box" style="left:128px;top:283px;width:330px;height:92px;background:#E6E7E1;color:#16211F;font-size:30px">ResNet-50</p>
+<p class="box" style="left:466px;top:283px;width:250px;height:92px;background:#DCE6FA;color:#1D4ED8;font-size:30px">76.16</p>
+<p class="box" style="left:724px;top:283px;width:320px;height:92px;background:#FCE7C8;color:#8A3E0C;font-size:30px">75.82</p>
+<p class="box" style="left:1052px;top:283px;width:320px;height:92px;background:#D5EDE4;color:#0B5F56;font-size:30px">75.98</p>
+<p class="box" style="left:1380px;top:283px;width:384px;height:92px;background:#FCE7C8;color:#8A3E0C;font-size:30px">75.68</p>
+<p class="box" style="left:128px;top:383px;width:330px;height:92px;background:#E6E7E1;color:#16211F;font-size:30px">Inception v4</p>
+<p class="box" style="left:466px;top:383px;width:250px;height:92px;background:#DCE6FA;color:#1D4ED8;font-size:30px">79.71</p>
+<p class="box" style="left:724px;top:383px;width:320px;height:92px;background:#FCE7C8;color:#8A3E0C;font-size:30px"><b>0.12</b></p>
+<p class="box" style="left:1052px;top:383px;width:320px;height:92px;background:#D5EDE4;color:#0B5F56;font-size:30px">79.63</p>
+<p class="box" style="left:1380px;top:383px;width:384px;height:92px;background:#FCE7C8;color:#8A3E0C;font-size:30px">78.16</p>
+<p class="box" style="left:128px;top:483px;width:330px;height:92px;background:#E6E7E1;color:#16211F;font-size:30px">MobileNet v2</p>
+<p class="box" style="left:466px;top:483px;width:250px;height:92px;background:#DCE6FA;color:#1D4ED8;font-size:30px">71.88</p>
+<p class="box" style="left:724px;top:483px;width:320px;height:92px;background:#FCE7C8;color:#8A3E0C;font-size:30px">69.41</p>
+<p class="box" style="left:1052px;top:483px;width:320px;height:92px;background:#D5EDE4;color:#0B5F56;font-size:30px">71.14</p>
+<p class="box" style="left:1380px;top:483px;width:384px;height:92px;background:#FCE7C8;color:#8A3E0C;font-size:30px">70.68</p>
+<p class="box" style="left:128px;top:583px;width:330px;height:92px;background:#E6E7E1;color:#16211F;font-size:30px">BERT Large</p>
+<p class="box" style="left:466px;top:583px;width:250px;height:92px;background:#DCE6FA;color:#1D4ED8;font-size:30px">91.01</p>
+<p class="box" style="left:724px;top:583px;width:320px;height:92px;background:#FCE7C8;color:#8A3E0C;font-size:30px">85.92</p>
+<p class="box" style="left:1052px;top:583px;width:320px;height:92px;background:#D5EDE4;color:#0B5F56;font-size:30px">89.59</p>
+<p class="box" style="left:1380px;top:583px;width:384px;height:92px;background:#FCE7C8;color:#8A3E0C;font-size:30px"><b>26.18</b></p>
+<p class="t" style="left:128px;top:720px;width:1664px;font-size:32px;color:#16211F;text-align:left"><b>Inception v4:</b> keeping the most extreme values ruins everything else. <b>BERT:</b> cutting off slightly too much ruins it too, so here the large values matter.</p>
+<p class="t" style="left:128px;top:850px;width:1664px;font-size:32px;color:#16211F;text-align:left">No rule wins everywhere, so engineers try several and measure. That is what calibration means in practice.</p>
+<p class="foot">Wu et al., 2020, Table 5. Accuracy or score at 8 bits, no retraining</p>
+<div class="pg"></div>
+<aside>Cutting off 0.01% means the range is set to the 99.99th percentile of the absolute values seen in calibration. Anything larger becomes 127 or -127.
+Compare the columns row by row. ResNet-50 barely cares. Inception v4 needs clipping. BERT Large needs very little: at 99.9% its score falls to 26.18.
+The weights use one scale per channel in every column, so only the activation range changes. The paper is by NVIDIA engineers and tests 19 networks.</aside>
+</section>
