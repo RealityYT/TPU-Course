@@ -1,2 +1,19 @@
-<section id="s05"><h2>A scale turns integers into real numbers</h2><div style="position:absolute;left:128px;top:230px;width:1664px;display:flex;flex-direction:column;gap:36px"><p style="font-size:44px;color:#0F5E56;"><b>real value = scale × integer</b></p><div style="display:flex;gap:64px"><div style="flex:1;display:flex;flex-direction:column;gap:22px;min-width:0"><h3 style="color:#0F5E56">Symmetric</h3><p style="font-size:30px;color:#16211F;">Zero maps to the integer 0. The scale is the largest magnitude divided by 127.</p><div style="background:#12312E;border-radius:12px;padding:28px 36px"><pre style="color:#F4F1E8;font-size:26px;line-height:1.45">scale = max(|w|) / 127
-q     = round(w / scale)</pre></div></div><div style="flex:1;display:flex;flex-direction:column;gap:22px;min-width:0"><h3 style="color:#0F5E56">With a zero point</h3><p style="font-size:30px;color:#16211F;">A second integer, z, marks which code means zero. This uses the whole range when values are lopsided, such as after ReLU.</p><div style="background:#12312E;border-radius:12px;padding:28px 36px"><pre style="color:#F4F1E8;font-size:26px;line-height:1.45">real = scale * (q - z)</pre></div></div></div></div><p class="foot">Method: Jacob et al., Integer-Arithmetic-Only Inference, 2017</p><div class="pg"></div><aside>The lab uses symmetric scales throughout. With a zero point, a matrix product grows three extra terms: each needs a row or column sum. Those can often be folded into the bias ahead of time. Jacob and others, 2017, work this out.</aside></section>
+<section id="s05">
+<h2>A scale is the size of one step</h2>
+<svg class="fig" xmlns="http://www.w3.org/2000/svg" aria-label="A scale is the size of one step" style="left:0px;top:0px" width="1920" height="1080" viewBox="0 0 1920 1080"><path d="M580 425 L704 425" fill="none" stroke="#16211F" stroke-width="4"/><path d="M720 425 L704 416 L704 434 Z" fill="#16211F"/><path d="M1200 425 L1324 425" fill="none" stroke="#16211F" stroke-width="4"/><path d="M1340 425 L1324 416 L1324 434 Z" fill="#16211F"/></svg>
+<p class="t" style="left:128px;top:215px;width:1664px;font-size:32px;color:#16211F;text-align:left">The grid only stores whole numbers from −128 to 127. A weight like 0.80 does not fit. So we count in small steps, the way a ruler counts 0.80 m as 80 cm.</p>
+<p class="box" style="left:128px;top:350px;width:440px;height:150px;background:#DCE6FA;color:#1D4ED8;font-size:34px"><b>Real value</b><br>0.80</p>
+<p class="box" style="left:740px;top:350px;width:440px;height:150px;background:#FCE7C8;color:#8A3E0C;font-size:34px"><b>Scale</b><br>one step is 0.02</p>
+<p class="box" style="left:1352px;top:350px;width:440px;height:150px;background:#D5EDE4;color:#0B5F56;font-size:34px"><b>Stored integer</b><br>40 steps</p>
+<p class="t" style="left:128px;top:560px;width:800px;font-size:32px;color:#16211F;text-align:left"><b>To store it:</b> divide by the scale, then round.</p>
+<p class="t" style="left:992px;top:560px;width:800px;font-size:32px;color:#16211F;text-align:left"><b>To read it back:</b> multiply by the scale.</p>
+<p class="box" style="left:128px;top:620px;width:800px;height:90px;background:#D5EDE4;color:#0B5F56;font-size:34px">0.80 ÷ 0.02 = 40</p>
+<p class="box" style="left:992px;top:620px;width:800px;height:90px;background:#DCE6FA;color:#1D4ED8;font-size:34px">40 × 0.02 = 0.80</p>
+<p class="t" style="left:128px;top:780px;width:1664px;font-size:32px;color:#16211F;text-align:left">The chip holds only the 40. The scale is <b>one number shared by many weights</b>, kept by the software.</p>
+<p class="t" style="left:128px;top:860px;width:1664px;font-size:32px;color:#16211F;text-align:left">A small scale means fine steps but a short reach: the largest value it can hold is 127 steps.</p>
+<div class="pg"></div>
+<aside>Think of the scale as a unit of measurement. A length of 0.80 m and one of 80 cm are the same length. Only the unit changed, and in the smaller unit the number is whole.
+Try one: with a scale of 0.02, how is 0.50 stored? 0.50 / 0.02 = 25.
+When the division does not come out whole, we round, and that is where the error comes from. The next slides look at that error.
+Reach: with a scale of 0.02 the largest value is 127 × 0.02 = 2.54.</aside>
+</section>

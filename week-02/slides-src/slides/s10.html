@@ -1,2 +1,16 @@
-<section id="s10"><h2>Getting back to 8 bits</h2><div style="position:absolute;left:128px;top:230px;width:1664px;display:flex;flex-direction:column;gap:36px"><p style="font-size:30px;color:#16211F;">The next layer wants int8 again, at the scale s_h of its input:</p><p style="font-size:44px;color:#0F5E56;">q_h = round( sum × (s_a × s_w / s_h) )</p><p style="font-size:30px;color:#16211F;">The factor in brackets is a real number, usually far below 1. Hardware writes it as an integer divided by a power of two:</p><div style="background:#12312E;border-radius:12px;padding:28px 36px"><pre style="color:#F4F1E8;font-size:26px;line-height:1.45">factor ≈ m / 2^shift      with 16384 &lt;= m &lt;= 32767
-y = clamp( (sum * m + 2^(shift-1)) &gt;&gt; shift , -128, 127 )</pre></div></div><div class="pg"></div><aside>Keeping m between 2^14 and 2^15 means it always carries 15 significant bits, whatever the size of the factor. The relative error of the factor is then at most 2^-15.</aside></section>
+<section id="s10">
+<h2>Getting back to 8 bits is a change of unit</h2>
+<svg class="fig" xmlns="http://www.w3.org/2000/svg" aria-label="Getting back to 8 bits is a change of unit" style="left:0px;top:0px" width="1920" height="1080" viewBox="0 0 1920 1080"><path d="M620 405 L702 405" fill="none" stroke="#16211F" stroke-width="4"/><path d="M718 405 L702 396 L702 414 Z" fill="#16211F"/><path d="M1202 405 L1284 405" fill="none" stroke="#16211F" stroke-width="4"/><path d="M1300 405 L1284 396 L1284 414 Z" fill="#16211F"/></svg>
+<p class="t" style="left:128px;top:215px;width:1664px;font-size:32px;color:#16211F;text-align:left">The sum is 1,900 steps of 0.0002. The next layer wants an 8-bit number, counted in <b>its own</b> steps, say 0.01.</p>
+<p class="box" style="left:128px;top:330px;width:480px;height:150px;background:#D5EDE4;color:#0B5F56;font-size:32px"><b>The sum</b><br>1,900 steps of 0.0002</p>
+<p class="box" style="left:730px;top:330px;width:460px;height:150px;background:#FCE7C8;color:#8A3E0C;font-size:32px"><b>× 0.02</b><br>0.0002 ÷ 0.01</p>
+<p class="box" style="left:1312px;top:330px;width:480px;height:150px;background:#DCE6FA;color:#1D4ED8;font-size:32px"><b>Output</b><br>38 steps of 0.01</p>
+<p class="t" style="left:128px;top:530px;width:1664px;font-size:32px;color:#16211F;text-align:left"><b>Check:</b> 1,900 × 0.0002 = 0.38, and 38 × 0.01 = 0.38. Same value, coarser unit, and 38 fits in 8 bits.</p>
+<p class="box" style="left:128px;top:640px;width:1664px;height:110px;background:#0B5F56;color:#FFFFFF;font-size:34px">factor = (scale of inputs × scale of weights) ÷ scale of outputs</p>
+<p class="t" style="left:128px;top:800px;width:1664px;font-size:32px;color:#16211F;text-align:left">All three scales are known before the chip runs, so the factor is <b>one fixed number</b> per layer or per column.</p>
+<p class="t" style="left:128px;top:875px;width:1664px;font-size:32px;color:#16211F;text-align:left">Anything still outside −128 to 127 is set to the nearest end. That is the <b>clamp</b>.</p>
+<div class="pg"></div>
+<aside>Like converting 1,900 mm to 190 cm: the length stays the same and the count gets smaller.
+Work the factor: 0.01 × 0.02 / 0.01 = 0.02. Then 1,900 × 0.02 = 38.
+The scale of the outputs is found by running a few sample pictures and looking at the largest value that appears. Section 5 comes back to that.</aside>
+</section>

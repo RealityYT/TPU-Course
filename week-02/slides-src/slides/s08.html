@@ -1,1 +1,35 @@
-<section id="s08"><h2>Scales multiply, so the bias has to match</h2><div style="position:absolute;left:128px;top:230px;width:1664px;display:flex;flex-direction:column;gap:36px"><p style="font-size:34px;color:#16211F;">a ≈ s_a × qa      w ≈ s_w × qw</p><p style="font-size:44px;color:#0F5E56;">a × w ≈ <b>(s_a × s_w)</b> × (qa × qw)</p><p style="font-size:30px;color:#16211F;">Every product in a sum has the same scale, s_a × s_w, so the products add as plain integers. A bias added to that sum must be stored as a 32-bit integer <b>with the same scale</b>:</p><div style="background:#12312E;border-radius:12px;padding:28px 36px"><pre style="color:#F4F1E8;font-size:26px;line-height:1.45">q_bias = round(bias / (s_a * s_w))</pre></div></div><div class="pg"></div><aside>This is the step people most often get wrong in the lab. If the bias used its own int8 scale, you would need a multiply before adding it.</aside></section>
+<section id="s08">
+<h2>The same sum in whole numbers</h2>
+
+<p class="t" style="left:128px;top:215px;width:420px;font-size:28px;color:#16211F;text-align:center"><b></b></p>
+<p class="t" style="left:556px;top:215px;width:410px;font-size:28px;color:#16211F;text-align:center"><b>Real value</b></p>
+<p class="t" style="left:974px;top:215px;width:410px;font-size:28px;color:#16211F;text-align:center"><b>Scale</b></p>
+<p class="t" style="left:1392px;top:215px;width:416px;font-size:28px;color:#16211F;text-align:center"><b>Stored integer</b></p>
+<p class="box" style="left:128px;top:273px;width:420px;height:84px;background:#E6E7E1;color:#16211F;font-size:30px">Inputs</p>
+<p class="box" style="left:556px;top:273px;width:410px;height:84px;background:#DCE6FA;color:#1D4ED8;font-size:30px">0.50 and 0.90</p>
+<p class="box" style="left:974px;top:273px;width:410px;height:84px;background:#FCE7C8;color:#8A3E0C;font-size:30px">0.01</p>
+<p class="box" style="left:1392px;top:273px;width:416px;height:84px;background:#D5EDE4;color:#0B5F56;font-size:30px"><b>50</b> and <b>90</b></p>
+<p class="box" style="left:128px;top:365px;width:420px;height:84px;background:#E6E7E1;color:#16211F;font-size:30px">Weights</p>
+<p class="box" style="left:556px;top:365px;width:410px;height:84px;background:#DCE6FA;color:#1D4ED8;font-size:30px">0.80 and −0.30</p>
+<p class="box" style="left:974px;top:365px;width:410px;height:84px;background:#FCE7C8;color:#8A3E0C;font-size:30px">0.02</p>
+<p class="box" style="left:1392px;top:365px;width:416px;height:84px;background:#D5EDE4;color:#0B5F56;font-size:30px"><b>40</b> and <b>−15</b></p>
+<p class="box" style="left:128px;top:457px;width:420px;height:84px;background:#E6E7E1;color:#16211F;font-size:30px">Products added up</p>
+<p class="box" style="left:556px;top:457px;width:410px;height:84px;background:#DCE6FA;color:#1D4ED8;font-size:30px">0.40 − 0.27 = 0.13</p>
+<p class="box" style="left:974px;top:457px;width:410px;height:84px;background:#FCE7C8;color:#8A3E0C;font-size:30px">0.01 × 0.02 = <b>0.0002</b></p>
+<p class="box" style="left:1392px;top:457px;width:416px;height:84px;background:#D5EDE4;color:#0B5F56;font-size:30px">2,000 − 1,350 = <b>650</b></p>
+<p class="box" style="left:128px;top:549px;width:420px;height:84px;background:#E6E7E1;color:#16211F;font-size:30px">Bias</p>
+<p class="box" style="left:556px;top:549px;width:410px;height:84px;background:#DCE6FA;color:#1D4ED8;font-size:30px">0.25</p>
+<p class="box" style="left:974px;top:549px;width:410px;height:84px;background:#FCE7C8;color:#8A3E0C;font-size:30px">must also be <b>0.0002</b></p>
+<p class="box" style="left:1392px;top:549px;width:416px;height:84px;background:#D5EDE4;color:#0B5F56;font-size:30px">0.25 ÷ 0.0002 = <b>1,250</b></p>
+<p class="box" style="left:128px;top:641px;width:420px;height:84px;background:#E6E7E1;color:#16211F;font-size:30px">Sum</p>
+<p class="box" style="left:556px;top:641px;width:410px;height:84px;background:#DCE6FA;color:#1D4ED8;font-size:30px">0.38</p>
+<p class="box" style="left:974px;top:641px;width:410px;height:84px;background:#FCE7C8;color:#8A3E0C;font-size:30px">0.0002</p>
+<p class="box" style="left:1392px;top:641px;width:416px;height:84px;background:#D5EDE4;color:#0B5F56;font-size:30px">650 + 1,250 = <b>1,900</b></p>
+<p class="t" style="left:128px;top:755px;width:1664px;font-size:32px;color:#16211F;text-align:left"><b>Check:</b> 1,900 × 0.0002 = 0.38. The whole-number answer is right.</p>
+<p class="t" style="left:128px;top:825px;width:1664px;font-size:32px;color:#16211F;text-align:left"><b>Why the bias needs that scale:</b> you can only add numbers counted in the same unit. Multiplying two values multiplies their units, so the products count in steps of 0.0002, and the bias must too.</p>
+<div class="pg"></div>
+<aside>It is the same reason you cannot add 5 cm to 3 m and call it 8.
+The rule for the lab: scale of the bias = scale of the inputs × scale of the weights. Then divide the real bias by that scale and round.
+The steps are so small that the bias does not fit in 8 bits: 1,250 is already too large. That is why a bias is stored with 32 bits, the same width as the sum.
+A common mistake is to store the bias with the scale of the inputs. Here that would give 25 instead of 1,250, and the result would be 675 × 0.0002 = 0.135, which is wrong.</aside>
+</section>

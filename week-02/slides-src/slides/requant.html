@@ -13,7 +13,7 @@
 <p class="t " style="left:128px;top:595px;width:780px;font-size:30px;">The largest int8 product is (−128) × (−128) = 16,384. A signed 32-bit sum can hold 131,071 of those before it overflows.</p>
 <h3 class="t" style="left:992px;top:540px;width:800px;color:#16211F">Why shrink again</h3>
 <p class="t " style="left:992px;top:595px;width:800px;font-size:30px;">The next layer expects 8-bit inputs. A stored scale maps the range of sums that really occurs onto −128 to 127.</p>
-<p class="t " style="left:128px;top:790px;width:1664px;font-size:36px;color:#0B5F56;font-weight:600;">real value = scale × (stored integer − zero point)</p>
+<p class="t " style="left:128px;top:790px;width:1664px;font-size:36px;color:#0B5F56;font-weight:600;">real value = scale × stored integer</p>
 <p class="foot">Method: Jacob et al., Integer-Arithmetic-Only Inference, 2017</p>
 <div class="pg"></div>
 <aside>16,384 is 2 to the 14th. The largest signed 32-bit number is 2 to the 31st minus 1. Divide and you get 131,071 worst-case products, far more than any normal layer sums.

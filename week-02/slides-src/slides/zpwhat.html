@@ -1,0 +1,19 @@
+<section id="zpwhat">
+<h2>A zero point slides the ruler so no codes are wasted</h2>
+
+<p class="t" style="left:128px;top:215px;width:1664px;font-size:32px;color:#16211F;text-align:left">After ReLU nothing is negative. Say the values run from 0 to 2.55.</p>
+<p class="t" style="left:128px;top:335px;width:440px;font-size:30px;color:#16211F;text-align:left"><b>Without a zero point</b><br>0 is stored as 0</p>
+<p class="box" style="left:600px;top:340px;width:598px;height:84px;background:#FBDEDA;color:#A61B1B;font-size:28px">unused: −128 to −1</p>
+<p class="box" style="left:1201px;top:340px;width:591px;height:84px;background:#D5EDE4;color:#0B5F56;font-size:28px">0 to 127 hold the values</p>
+<p class="t" style="left:600px;top:435px;width:1192px;font-size:30px;color:#16211F;text-align:left">only 127 steps for the whole range, so one step is about <b>0.02</b></p>
+<p class="t" style="left:128px;top:535px;width:440px;font-size:30px;color:#16211F;text-align:left"><b>With zero point −128</b><br>0 is stored as −128</p>
+<p class="box" style="left:600px;top:540px;width:1192px;height:84px;background:#D5EDE4;color:#0B5F56;font-size:28px">−128 to 127 all hold values</p>
+<p class="t" style="left:600px;top:635px;width:1192px;font-size:30px;color:#16211F;text-align:left">255 steps for the same range, so one step is <b>0.01</b></p>
+<p class="box" style="left:128px;top:725px;width:1664px;height:84px;background:#0B5F56;color:#FFFFFF;font-size:34px">real value = scale × (stored integer − zero point)</p>
+<p class="t" style="left:128px;top:835px;width:1664px;font-size:32px;color:#16211F;text-align:left">Read back a stored −28: 0.01 × (−28 + 128) = <b>1.00</b>. The zero point is simply <b>the code that means zero</b>.</p>
+<p class="t" style="left:128px;top:905px;width:1664px;font-size:32px;color:#16211F;text-align:left">Lab 2 uses zero point 0 everywhere, so you can forget it there.</p>
+<div class="pg"></div>
+<aside>A zero point is worth having only when the values are lopsided. Weights are usually spread evenly on both sides of zero, so they are normally stored without one.
+Without a zero point: 2.55 / 127 is about 0.02. With one: 2.55 / 255 = 0.01. The steps are half as wide, so the rounding error is halved too.
+With zero point 0 the formula is the one from the start of this section: real value = scale × stored integer.</aside>
+</section>

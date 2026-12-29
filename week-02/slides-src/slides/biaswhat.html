@@ -1,0 +1,21 @@
+<section id="biaswhat">
+<h2>A bias is a fixed number added to every sum</h2>
+
+<p class="box" style="left:128px;top:240px;width:368px;height:150px;background:#DCE6FA;color:#1D4ED8;font-size:32px">input × weight<br><b>0.50 × 0.80</b></p>
+<p class="box" style="left:560px;top:240px;width:368px;height:150px;background:#DCE6FA;color:#1D4ED8;font-size:32px">input × weight<br><b>0.90 × (−0.30)</b></p>
+<p class="box" style="left:992px;top:240px;width:368px;height:150px;background:#FCE7C8;color:#8A3E0C;font-size:32px">bias<br><b>+ 0.25</b></p>
+<p class="box" style="left:1424px;top:240px;width:368px;height:150px;background:#D5EDE4;color:#0B5F56;font-size:32px">result<br><b>0.38</b></p>
+<p class="t" style="left:496px;top:280px;width:64px;font-size:44px;color:#16211F;text-align:center"><b>+</b></p>
+<p class="t" style="left:928px;top:280px;width:64px;font-size:44px;color:#16211F;text-align:center"><b>+</b></p>
+<p class="t" style="left:1360px;top:280px;width:64px;font-size:44px;color:#16211F;text-align:center"><b>=</b></p>
+<p class="t" style="left:128px;top:420px;width:1664px;font-size:32px;color:#16211F;text-align:left">0.40 − 0.27 + 0.25 = 0.38. Each sum in the network has a bias of its own.</p>
+<p class="t" style="left:128px;top:530px;width:800px;font-size:34px;color:#16211F;text-align:left"><b>What it is for</b></p>
+<p class="t" style="left:128px;top:590px;width:790px;font-size:32px;color:#16211F;text-align:left">It moves the starting point. With a bias of −5 and then ReLU, the output stays 0 until the inputs add up to more than 5. Without a bias, inputs of zero always give 0.</p>
+<p class="t" style="left:992px;top:530px;width:800px;font-size:34px;color:#16211F;text-align:left"><b>Where it comes from</b></p>
+<p class="t" style="left:992px;top:590px;width:800px;font-size:32px;color:#16211F;text-align:left">Training finds it, exactly like the weights. The difference is that a weight is multiplied by an input, and a bias is not.</p>
+<p class="t" style="left:128px;top:850px;width:1664px;font-size:32px;color:#16211F;text-align:left">Bias is not the scale. The bias is part of the <b>network’s answer</b>. The scale is only the <b>unit</b> we store numbers in.</p>
+<div class="pg"></div>
+<aside>Some people find it easier to see a bias as a threshold: how much evidence a sum needs before it counts.
+In the grid the bias is not a multiply. It is one extra number added to the sum in the accumulator.
+The next slide does this same calculation with whole numbers only, so keep 0.38 in mind.</aside>
+</section>

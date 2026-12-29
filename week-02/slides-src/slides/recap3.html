@@ -1,0 +1,28 @@
+<section id="recap3">
+<h2>Scale, bias and zero point side by side</h2>
+
+<p class="t" style="left:128px;top:235px;width:290px;font-size:28px;color:#16211F;text-align:center"><b></b></p>
+<p class="t" style="left:426px;top:235px;width:520px;font-size:28px;color:#16211F;text-align:center"><b>What it is</b></p>
+<p class="t" style="left:954px;top:235px;width:430px;font-size:28px;color:#16211F;text-align:center"><b>Who decides it</b></p>
+<p class="t" style="left:1392px;top:235px;width:416px;font-size:28px;color:#16211F;text-align:center"><b>In our example</b></p>
+<p class="box" style="left:128px;top:293px;width:290px;height:112px;background:#E6E7E1;color:#16211F;font-size:30px"><b>Weight</b></p>
+<p class="box" style="left:426px;top:293px;width:520px;height:112px;background:#DCE6FA;color:#1D4ED8;font-size:30px">multiplied by an input</p>
+<p class="box" style="left:954px;top:293px;width:430px;height:112px;background:#FCE7C8;color:#8A3E0C;font-size:30px">training</p>
+<p class="box" style="left:1392px;top:293px;width:416px;height:112px;background:#D5EDE4;color:#0B5F56;font-size:30px">0.80, stored as 40</p>
+<p class="box" style="left:128px;top:413px;width:290px;height:112px;background:#E6E7E1;color:#16211F;font-size:30px"><b>Bias</b></p>
+<p class="box" style="left:426px;top:413px;width:520px;height:112px;background:#DCE6FA;color:#1D4ED8;font-size:30px">added to the sum once</p>
+<p class="box" style="left:954px;top:413px;width:430px;height:112px;background:#FCE7C8;color:#8A3E0C;font-size:30px">training</p>
+<p class="box" style="left:1392px;top:413px;width:416px;height:112px;background:#D5EDE4;color:#0B5F56;font-size:30px">0.25, stored as 1,250</p>
+<p class="box" style="left:128px;top:533px;width:290px;height:112px;background:#E6E7E1;color:#16211F;font-size:30px"><b>Scale</b></p>
+<p class="box" style="left:426px;top:533px;width:520px;height:112px;background:#DCE6FA;color:#1D4ED8;font-size:30px">how much one step is worth</p>
+<p class="box" style="left:954px;top:533px;width:430px;height:112px;background:#FCE7C8;color:#8A3E0C;font-size:30px">chosen after training,<br>from the largest value</p>
+<p class="box" style="left:1392px;top:533px;width:416px;height:112px;background:#D5EDE4;color:#0B5F56;font-size:30px">0.02 for the weights</p>
+<p class="box" style="left:128px;top:653px;width:290px;height:112px;background:#E6E7E1;color:#16211F;font-size:30px"><b>Zero point</b></p>
+<p class="box" style="left:426px;top:653px;width:520px;height:112px;background:#DCE6FA;color:#1D4ED8;font-size:30px">the code that means zero</p>
+<p class="box" style="left:954px;top:653px;width:430px;height:112px;background:#FCE7C8;color:#8A3E0C;font-size:30px">chosen after training,<br>often just 0</p>
+<p class="box" style="left:1392px;top:653px;width:416px;height:112px;background:#D5EDE4;color:#0B5F56;font-size:30px">0</p>
+<p class="t" style="left:128px;top:820px;width:1664px;font-size:32px;color:#16211F;text-align:left">The first two make up the <b>network</b>. The last two only say <b>how its numbers are written down</b> in 8 bits.</p>
+<div class="pg"></div>
+<aside>If one of these four is still unclear, go back to its slide before starting the next section, because that section uses all but the zero point.
+"Chosen after training" is the simple method used in Lab 2. Some methods adjust the scales during training as well.</aside>
+</section>
