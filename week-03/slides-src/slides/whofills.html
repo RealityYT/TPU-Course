@@ -1,0 +1,30 @@
+<section id="whofills">
+<h2>Who decides what is in the buffer?</h2>
+
+<p class="t" style="left:128px;top:240px;width:330px;font-size:26px;color:#16211F;text-align:center"><b></b></p>
+<p class="t" style="left:466px;top:240px;width:440px;font-size:26px;color:#16211F;text-align:center"><b>Cache</b></p>
+<p class="t" style="left:914px;top:240px;width:440px;font-size:26px;color:#16211F;text-align:center"><b>Scratchpad</b></p>
+<p class="t" style="left:1362px;top:240px;width:454px;font-size:26px;color:#16211F;text-align:center"><b>Pushed buffer</b></p>
+<p class="box" style="left:128px;top:298px;width:330px;height:112px;background:#E6E7E1;color:#16211F;font-size:28px">What to keep</p>
+<p class="box" style="left:466px;top:298px;width:440px;height:112px;background:#DCE6FA;color:#1D4ED8;font-size:28px">hardware guesses</p>
+<p class="box" style="left:914px;top:298px;width:440px;height:112px;background:#FCE7C8;color:#8A3E0C;font-size:28px">the program says</p>
+<p class="box" style="left:1362px;top:298px;width:454px;height:112px;background:#D5EDE4;color:#0B5F56;font-size:28px">the program says</p>
+<p class="box" style="left:128px;top:418px;width:330px;height:112px;background:#E6E7E1;color:#16211F;font-size:28px">Who asks for data</p>
+<p class="box" style="left:466px;top:418px;width:440px;height:112px;background:#DCE6FA;color:#1D4ED8;font-size:28px">the unit that needs it</p>
+<p class="box" style="left:914px;top:418px;width:440px;height:112px;background:#FCE7C8;color:#8A3E0C;font-size:28px">the unit that needs it</p>
+<p class="box" style="left:1362px;top:418px;width:454px;height:112px;background:#D5EDE4;color:#0B5F56;font-size:28px">a separate copy engine</p>
+<p class="box" style="left:128px;top:538px;width:330px;height:112px;background:#E6E7E1;color:#16211F;font-size:28px">While data is coming</p>
+<p class="box" style="left:466px;top:538px;width:440px;height:112px;background:#DCE6FA;color:#1D4ED8;font-size:28px">the asker waits, or needs<br>extra hardware</p>
+<p class="box" style="left:914px;top:538px;width:440px;height:112px;background:#FCE7C8;color:#8A3E0C;font-size:28px">the asker has to switch<br>between asking and working</p>
+<p class="box" style="left:1362px;top:538px;width:454px;height:112px;background:#D5EDE4;color:#0B5F56;font-size:28px">the unit keeps working<br>on the last tile</p>
+<p class="box" style="left:128px;top:658px;width:330px;height:112px;background:#E6E7E1;color:#16211F;font-size:28px">Example</p>
+<p class="box" style="left:466px;top:658px;width:440px;height:112px;background:#DCE6FA;color:#1D4ED8;font-size:28px">CPU</p>
+<p class="box" style="left:914px;top:658px;width:440px;height:112px;background:#FCE7C8;color:#8A3E0C;font-size:28px">GPU shared memory</p>
+<p class="box" style="left:1362px;top:658px;width:454px;height:112px;background:#D5EDE4;color:#0B5F56;font-size:28px">TPU buffers, your Lab 3</p>
+<p class="t" style="left:128px;top:850px;width:1664px;font-size:32px;color:#16211F;text-align:left">A network’s accesses are known in advance, so the chip does not need a cache’s guessing, tags or lookups.</p>
+<p class="foot">Three of the four kinds in Sze et al., textbook, section 5.8</p>
+<div class="pg"></div>
+<aside>The book's names are implicit or explicit (who decides what is kept) and coupled or decoupled (whether the unit that asks is the unit that receives). The last column is explicit and decoupled, which the book calls the most common choice in accelerators.
+Placing the TPU and Lab 3 in the last column is our reading, not a statement from the book.
+The next slides are about partial sums, which are harder than inputs or weights because the same entry is read and written many times before it leaves. A plain FIFO cannot do that.</aside>
+</section>

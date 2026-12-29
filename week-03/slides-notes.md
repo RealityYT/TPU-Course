@@ -103,7 +103,16 @@ A test with light random traffic will not reveal starvation. You have to aim tra
 This is the same hazard as in a CPU pipeline, solved the same way.
 
 
-## 18. Adding into memory: the second add reads too early
+## 18. Who decides what is in the buffer?
+
+The book's names are implicit or explicit (who decides what is kept) and coupled or decoupled (whether the unit that asks is the unit that receives). The last column is explicit and decoupled, which the book calls the most common choice in accelerators.
+
+Placing the TPU and Lab 3 in the last column is our reading, not a statement from the book.
+
+The next slides are about partial sums, which are harder than inputs or weights because the same entry is read and written many times before it leaves. A plain FIFO cannot do that.
+
+
+## 19. Adding into memory: the second add reads too early
 
 10 + 5 + 3 = 18, but the memory ends up holding 13. Nothing is wrong with either add; the problem is only the timing.
 
@@ -112,31 +121,31 @@ CPU designers call this a read-after-write hazard and use the same cure. In Lab 
 Test it with two adds to the same entry in a row, then three, then with a one-cycle gap.
 
 
-## 19. Two halves, so draining never stops the grid
+## 20. Two halves, so draining never stops the grid
 
 TPU v1 has 4 MB of 32-bit accumulators under its grid.
 
 
-## 20. Two halves trade jobs
+## 21. Two halves trade jobs
 
 You have seen this trick already. In week 1 each cell held two weights: one in use, one loading. Here it is two halves of the accumulators. It is called double buffering.
 
 Ask what decides the swap. It is safe when the collecting half has every sum of its tile and the draining half is empty. If either is not true, someone has to wait.
 
 
-## 21. How big should the buffer be?
+## 22. How big should the buffer be?
 
 TPU v1 figures are from the 2017 paper. The TPU v4i has 144 MB of common memory according to Ten Lessons.
 
 
-## 22. In TPU v1
+## 23. In TPU v1
 
 A weight tile is 64 KiB: 256 by 256 bytes.
 
 
-## 23. Alphabet TPU Gen 1 Internal testing
+## 24. Alphabet TPU Gen 1 Internal testing
 
-## 24. The six test programs: real work from Google
+## 25. The six test programs: real work from Google
 
 These six stood for 95% of the neural network work on Google’s TPUs in July 2016. All of them are inference: using an already trained network.
 
@@ -147,7 +156,7 @@ Batch is how many requests are processed together. In the MLP and LSTM programs 
 Element-wise means one value at a time, such as adding two lists, which the matrix grid does not do.
 
 
-## 25. The roofline shows what is holding you back
+## 26. The roofline shows what is holding you back
 
 Both axes are logarithmic. The height of the slope at intensity I is 34 GB/s times I times 2 operations per multiply-add.
 
@@ -160,7 +169,7 @@ CNN1 is the interesting one. It sits right of the corner but far below the roof,
 You can draw this for any chip from two numbers: peak speed and memory bandwidth.
 
 
-## 26. For most programs, TPU v1’s grid was waiting
+## 27. For most programs, TPU v1’s grid was waiting
 
 These are the array active percentages from the paper's performance counter table. For the four MLP and LSTM programs the grid worked roughly a tenth of the time.
 
@@ -173,17 +182,17 @@ TPU v2 used HBM and two 128 by 128 grids instead of one 256 by 256: fewer cells 
 This is the main design lesson of the deck: balance beats size.
 
 
-## 27. Lab 3: build the buffer
+## 28. Lab 3: build the buffer
 
 Both parts must use the given RAM model for storage, so the one-cycle delay is real.
 
 
-## 28. Check yourself
+## 29. Check yourself
 
 Answer these on your own before moving on.
 
 
-## 29. Sources and further reading
+## 30. Sources and further reading
 
 
 

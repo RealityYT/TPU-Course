@@ -1,0 +1,19 @@
+<section id="nnwhere">
+<h2>Where the weights come from</h2>
+<svg class="fig" xmlns="http://www.w3.org/2000/svg" aria-label="Where the weights come from" style="left:0px;top:0px" width="1920" height="1080" viewBox="0 0 1920 1080"><path d="M458 385 L608 455" fill="none" stroke="#16211F" stroke-width="4"/><path d="M620 460 L610 448 L604 460 Z" fill="#16211F"/><path d="M458 635 L608 565" fill="none" stroke="#16211F" stroke-width="4"/><path d="M620 560 L604 560 L610 572 Z" fill="#16211F"/><path d="M1034 510 L1114 510" fill="none" stroke="#16211F" stroke-width="4"/><path d="M1130 510 L1114 501 L1114 519 Z" fill="#16211F"/><path d="M1434 510 L1484 510" fill="none" stroke="#16211F" stroke-width="4"/><path d="M1500 510 L1484 501 L1484 519 Z" fill="#16211F"/></svg>
+<p class="box" style="left:128px;top:290px;width:330px;height:190px;background:#DCE6FA;color:#1D4ED8;font-size:28px"><b>Training data</b><br>pictures, each with<br>its right answer</p>
+<p class="box" style="left:128px;top:540px;width:330px;height:190px;background:#DCE6FA;color:#1D4ED8;font-size:28px"><b>Network shape</b><br>layers and sizes,<br>chosen by people</p>
+<p class="box" style="left:630px;top:400px;width:400px;height:220px;background:#FCE7C8;color:#8A3E0C;font-size:30px"><b>Training</b><br>guess, compare, nudge<br>every weight, repeat</p>
+<p class="box" style="left:1140px;top:420px;width:290px;height:180px;background:#D5EDE4;color:#0B5F56;font-size:28px"><b>Weights</b><br>the result:<br>a file of numbers</p>
+<p class="box" style="left:1510px;top:420px;width:282px;height:180px;background:#0B5F56;color:#FFFFFF;font-size:28px"><b>TPU v1</b><br>loads them and<br>answers questions</p>
+<p class="t" style="left:630px;top:640px;width:400px;font-size:28px;color:#16211F;text-align:center">starts from random weights</p>
+<p class="t" style="left:1140px;top:620px;width:290px;font-size:28px;color:#16211F;text-align:center">fixed from here on</p>
+<p class="t" style="left:128px;top:795px;width:1664px;font-size:32px;color:#16211F;text-align:left">Nobody types the weights in. The data goes <b>in</b>, the weights come <b>out</b>. Other data or another shape gives other weights.</p>
+<p class="foot">Training steps: Sze et al., textbook, section 1.2</p>
+<div class="pg"></div>
+<aside>The question "do the training data or the training result decide the weights?" has one answer: the weights are the training result, and the data shape them.
+The network starts with random weights and guesses badly. Each guess is compared with the known answer, and every weight moves a little. The next slide does this for one weight.
+After training the weights normally stay fixed. Using the finished network is called inference, and that is all TPU v1 does.
+The picture data themselves are not stored in the weights file as pictures. What is kept is the numbers they led to.
+Because training is the expensive part, the weights file is the valuable part: whoever has the weights, the network's design and enough chips can run the model without training it.</aside>
+</section>

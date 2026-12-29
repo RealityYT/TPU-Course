@@ -15,7 +15,7 @@
 <p class="t" style="left:1642px;top:612px;width:150px;font-size:30px;color:#16211F;text-align:left"><b>27 bits</b></p>
 <p class="t" style="left:1462px;top:235px;width:300px;font-size:28px;color:#A61B1B;text-align:center">32-bit accumulator</p>
 <p class="t" style="left:128px;top:750px;width:1664px;font-size:32px;color:#16211F;text-align:left">Every doubling of the number of products can add one bit. AlexNet: 9,216 is below 16,384, which is 2^14, so 14 extra bits. All three fit in 32 bits, which is the width TPU v1 uses.</p>
-<p class="foot">Largest filters and extra bits: MIT 6.5930, lecture on precision</p>
+<p class="foot">Largest filters and extra bits: MIT 6.5930, lecture on precision. Rule: textbook, Figure 7.2</p>
 <div class="pg"></div>
 <aside>An 8-bit times an 8-bit number needs 16 bits. Doubling the number of terms can add one bit, so the extra bits are the base-2 logarithm of the number of products, rounded up.
 VGG-16: 25,088 is 7 × 7 × 512 and is below 2 to the 15th, 32,768. GoogLeNet: 1,728 is below 2,048, 2 to the 11th.

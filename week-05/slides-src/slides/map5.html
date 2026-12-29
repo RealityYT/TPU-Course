@@ -1,0 +1,23 @@
+<section id="map5">
+<h2>A mapping answers three questions</h2>
+
+<p class="t" style="left:128px;top:235px;width:430px;font-size:26px;color:#16211F;text-align:center"><b>Question</b></p>
+<p class="t" style="left:566px;top:235px;width:560px;font-size:26px;color:#16211F;text-align:center"><b>In the loops</b></p>
+<p class="t" style="left:1134px;top:235px;width:674px;font-size:26px;color:#16211F;text-align:center"><b>In Lab 5</b></p>
+<p class="box" style="left:128px;top:293px;width:430px;height:104px;background:#E6E7E1;color:#16211F;font-size:28px"><b>In what order?</b></p>
+<p class="box" style="left:566px;top:293px;width:560px;height:104px;background:#DCE6FA;color:#1D4ED8;font-size:28px">which loop is outside, which is inside</p>
+<p class="box" style="left:1134px;top:293px;width:674px;height:104px;background:#D5EDE4;color:#0B5F56;font-size:28px">load, multiply, apply, store for each tile</p>
+<p class="box" style="left:128px;top:405px;width:430px;height:104px;background:#E6E7E1;color:#16211F;font-size:28px"><b>How big are the pieces?</b></p>
+<p class="box" style="left:566px;top:405px;width:560px;height:104px;background:#DCE6FA;color:#1D4ED8;font-size:28px">where each loop stops</p>
+<p class="box" style="left:1134px;top:405px;width:674px;height:104px;background:#D5EDE4;color:#0B5F56;font-size:28px">rows per tile, so that it fits the buffer</p>
+<p class="box" style="left:128px;top:517px;width:430px;height:104px;background:#E6E7E1;color:#16211F;font-size:28px"><b>Which unit does what?</b></p>
+<p class="box" style="left:566px;top:517px;width:560px;height:104px;background:#DCE6FA;color:#1D4ED8;font-size:28px">which loops run side by side</p>
+<p class="box" style="left:1134px;top:517px;width:674px;height:104px;background:#D5EDE4;color:#0B5F56;font-size:28px">the 16 rows and 16 columns of the grid</p>
+<p class="t" style="left:128px;top:690px;width:1664px;font-size:32px;color:#16211F;text-align:left">A CPU program that ignores the cache size runs slowly. A mapping that ignores the <b>buffer size</b> does not run at all: the tile does not fit.</p>
+<p class="t" style="left:128px;top:810px;width:1664px;font-size:32px;color:#16211F;text-align:left">So the compiler lists the legal plans, estimates the cost of each, and keeps the cheapest. The book calls this part of a compiler a <b>mapper</b>.</p>
+<p class="foot">Sze et al., textbook, chapter 6</p>
+<div class="pg"></div>
+<aside>The book's words for the three steps are dataflow, tile sizes and binding. The set of all legal answers is the map space.
+On a CPU, the cache size affects speed but not correctness. Here the sizes of the buffers are part of the rules, more like the number of registers in a CPU.
+The optional mapping unit builds a small mapper that tries every plan for one layer.</aside>
+</section>

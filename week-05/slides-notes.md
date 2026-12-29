@@ -43,51 +43,69 @@ On TPU v1 this matches the hardware: the accumulators feed the activation unit d
 
 
 
-## 8. Tiling a layer that does not fit evenly
+## 8. Same arithmetic, different order: 16 weight loads or 4
+
+The number of other accesses between two uses of the same value is called the reuse distance. It is 4 for the weights in the first order and 1 in the second. A value can be reused only if the store is big enough to hold it that long.
+
+The first order keeps the output in place (output-stationary). The second keeps the weight in place (weight-stationary), like the grid in TPU v1.
+
+Count the sums: in the first order each output is finished before the next begins, so there are 4 to store. In the second, all four outputs are open at once, so with room for only one sum it is written 16 times. A real chip avoids this with accumulators that have room for many sums.
+
+
+## 9. A mapping answers three questions
+
+The book's words for the three steps are dataflow, tile sizes and binding. The set of all legal answers is the map space.
+
+On a CPU, the cache size affects speed but not correctness. Here the sizes of the buffers are part of the rules, more like the number of registers in a CPU.
+
+The optional mapping unit builds a small mapper that tries every plan for one layer.
+
+
+## 10. Tiling a layer that does not fit evenly
 
 20 × 12 = 240 useful weights. Six passes of an 8 × 8 grid have room for 384. 240 / 384 = 0.625.
 
 Down a column of tiles the outputs are the same and the inputs differ, so partial sums add up. Across a row the inputs are the same and the outputs differ. Which direction the compiler walks first decides whether it reuses inputs or finishes outputs early.
 
 
-## 9. Buffer allocation
+## 11. Buffer allocation
 
 The general problem is a form of 2-D bin packing. Compilers use greedy heuristics.
 
 
-## 10. Values that are never alive together can share space
+## 12. Values that are never alive together can share space
 
 Layer 1 reads the input (4) and writes hidden 1 (8), so 12 KB are in use. Layer 2 reads hidden 1 (8) and writes hidden 2 (4), again 12. Layer 3 needs 4 + 2 = 6.
 
 Hidden 2 can take the space the input used, because the input is dead once layer 1 is done. This is the same idea as register allocation in an ordinary compiler, except the pieces have different sizes.
 
 
-## 11. Two slots make a pipeline
+## 13. Two slots make a pipeline
 
 
 
 
-## 12. Program order is part of the schedule
+## 14. Program order is part of the schedule
 
 This single reordering makes a large difference in the lab. It is a small case of instruction scheduling.
 
 
-## 13. Tokens: how units wait for each other
+## 15. Tokens: how units wait for each other
 
 Week 4 builds the hardware that does this.
 
 
-## 14. A transformer block as tensor operations
+## 16. A transformer block as tensor operations
 
 Week 2 builds the unit for the blue boxes and counts their time.
 
 
-## 15. Where the tokens come from
+## 17. Where the tokens come from
 
 This is Lab 4’s rule with address ranges instead of names.
 
 
-## 16. One layer compiled by hand
+## 18. One layer compiled by hand
 
 From week 1, a pass of N rows on an S × S grid takes N + 2S - 2 cycles: 64 + 14 = 78. Loading a tile takes S = 8 cycles.
 
@@ -96,32 +114,32 @@ Overlapped, W1 loads into the spare weight registers while W0 is working, and it
 The first multiply writes the sums and the second adds to them. Getting that flag wrong is a classic compiler bug: the results include leftovers from the previous layer.
 
 
-## 17. Predicting the cycle count
+## 19. Predicting the cycle count
 
 Kaufman and others, A learned performance model for tensor processing units, 2021.
 
 
-## 18. Kernels and graphs: two levels
+## 20. Kernels and graphs: two levels
 
 
 
 
-## 19. What the compiler cannot do
+## 21. What the compiler cannot do
 
 
 
 
-## 20. Lab 5: write it
+## 22. Lab 5: write it
 
 
 
 
-## 21. Check yourself
+## 23. Check yourself
 
 Answer these on your own before moving on.
 
 
-## 22. Sources and further reading
+## 24. Sources and further reading
 
 
 

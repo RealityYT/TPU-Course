@@ -1,0 +1,48 @@
+<section id="order5">
+<h2>Same arithmetic, different order: 16 weight loads or 4</h2>
+
+<p class="t" style="left:128px;top:215px;width:1664px;font-size:32px;color:#16211F;text-align:left">Slide a filter of 4 weights over 7 inputs: 4 outputs, 16 multiplies. The local store has room for <b>one weight</b>.</p>
+<p class="t" style="left:128px;top:320px;width:900px;font-size:30px;color:#16211F;text-align:left"><b>Finish one output at a time</b></p>
+<p class="box" style="left:128px;top:375px;width:98px;height:84px;background:#DCE6FA;color:#1D4ED8;font-size:30px">w0</p>
+<p class="box" style="left:232px;top:375px;width:98px;height:84px;background:#D5EDE4;color:#0B5F56;font-size:30px">w1</p>
+<p class="box" style="left:336px;top:375px;width:98px;height:84px;background:#FCE7C8;color:#8A3E0C;font-size:30px">w2</p>
+<p class="box" style="left:440px;top:375px;width:98px;height:84px;background:#FBDEDA;color:#A61B1B;font-size:30px">w3</p>
+<p class="box" style="left:544px;top:375px;width:98px;height:84px;background:#DCE6FA;color:#1D4ED8;font-size:30px">w0</p>
+<p class="box" style="left:648px;top:375px;width:98px;height:84px;background:#D5EDE4;color:#0B5F56;font-size:30px">w1</p>
+<p class="box" style="left:752px;top:375px;width:98px;height:84px;background:#FCE7C8;color:#8A3E0C;font-size:30px">w2</p>
+<p class="box" style="left:856px;top:375px;width:98px;height:84px;background:#FBDEDA;color:#A61B1B;font-size:30px">w3</p>
+<p class="box" style="left:960px;top:375px;width:98px;height:84px;background:#DCE6FA;color:#1D4ED8;font-size:30px">w0</p>
+<p class="box" style="left:1064px;top:375px;width:98px;height:84px;background:#D5EDE4;color:#0B5F56;font-size:30px">w1</p>
+<p class="box" style="left:1168px;top:375px;width:98px;height:84px;background:#FCE7C8;color:#8A3E0C;font-size:30px">w2</p>
+<p class="box" style="left:1272px;top:375px;width:98px;height:84px;background:#FBDEDA;color:#A61B1B;font-size:30px">w3</p>
+<p class="box" style="left:1376px;top:375px;width:98px;height:84px;background:#DCE6FA;color:#1D4ED8;font-size:30px">w0</p>
+<p class="box" style="left:1480px;top:375px;width:98px;height:84px;background:#D5EDE4;color:#0B5F56;font-size:30px">w1</p>
+<p class="box" style="left:1584px;top:375px;width:98px;height:84px;background:#FCE7C8;color:#8A3E0C;font-size:30px">w2</p>
+<p class="box" style="left:1688px;top:375px;width:98px;height:84px;background:#FBDEDA;color:#A61B1B;font-size:30px">w3</p>
+<p class="t" style="left:128px;top:475px;width:1664px;font-size:30px;color:#16211F;text-align:left">The weight changes every step: <b>16 loads</b>.</p>
+<p class="t" style="left:128px;top:560px;width:900px;font-size:30px;color:#16211F;text-align:left"><b>Finish one weight at a time</b></p>
+<p class="box" style="left:128px;top:615px;width:98px;height:84px;background:#DCE6FA;color:#1D4ED8;font-size:30px">w0</p>
+<p class="box" style="left:232px;top:615px;width:98px;height:84px;background:#DCE6FA;color:#1D4ED8;font-size:30px">w0</p>
+<p class="box" style="left:336px;top:615px;width:98px;height:84px;background:#DCE6FA;color:#1D4ED8;font-size:30px">w0</p>
+<p class="box" style="left:440px;top:615px;width:98px;height:84px;background:#DCE6FA;color:#1D4ED8;font-size:30px">w0</p>
+<p class="box" style="left:544px;top:615px;width:98px;height:84px;background:#D5EDE4;color:#0B5F56;font-size:30px">w1</p>
+<p class="box" style="left:648px;top:615px;width:98px;height:84px;background:#D5EDE4;color:#0B5F56;font-size:30px">w1</p>
+<p class="box" style="left:752px;top:615px;width:98px;height:84px;background:#D5EDE4;color:#0B5F56;font-size:30px">w1</p>
+<p class="box" style="left:856px;top:615px;width:98px;height:84px;background:#D5EDE4;color:#0B5F56;font-size:30px">w1</p>
+<p class="box" style="left:960px;top:615px;width:98px;height:84px;background:#FCE7C8;color:#8A3E0C;font-size:30px">w2</p>
+<p class="box" style="left:1064px;top:615px;width:98px;height:84px;background:#FCE7C8;color:#8A3E0C;font-size:30px">w2</p>
+<p class="box" style="left:1168px;top:615px;width:98px;height:84px;background:#FCE7C8;color:#8A3E0C;font-size:30px">w2</p>
+<p class="box" style="left:1272px;top:615px;width:98px;height:84px;background:#FCE7C8;color:#8A3E0C;font-size:30px">w2</p>
+<p class="box" style="left:1376px;top:615px;width:98px;height:84px;background:#FBDEDA;color:#A61B1B;font-size:30px">w3</p>
+<p class="box" style="left:1480px;top:615px;width:98px;height:84px;background:#FBDEDA;color:#A61B1B;font-size:30px">w3</p>
+<p class="box" style="left:1584px;top:615px;width:98px;height:84px;background:#FBDEDA;color:#A61B1B;font-size:30px">w3</p>
+<p class="box" style="left:1688px;top:615px;width:98px;height:84px;background:#FBDEDA;color:#A61B1B;font-size:30px">w3</p>
+<p class="t" style="left:128px;top:715px;width:1664px;font-size:30px;color:#16211F;text-align:left">Each weight is used 4 times in a row: <b>4 loads</b>.</p>
+<p class="t" style="left:128px;top:800px;width:1664px;font-size:32px;color:#16211F;text-align:left">Nothing is free. The second order touches a different output at every step, so the <b>sums</b> now travel 16 times instead of 4.</p>
+<p class="t" style="left:128px;top:908px;width:1664px;font-size:32px;color:#16211F;text-align:left">Partial sums are 4 bytes and weights are 1, so the compiler has to count bytes, not loads.</p>
+<p class="foot">Example based on Sze et al., textbook, Figure 5.2</p>
+<div class="pg"></div>
+<aside>The number of other accesses between two uses of the same value is called the reuse distance. It is 4 for the weights in the first order and 1 in the second. A value can be reused only if the store is big enough to hold it that long.
+The first order keeps the output in place (output-stationary). The second keeps the weight in place (weight-stationary), like the grid in TPU v1.
+Count the sums: in the first order each output is finished before the next begins, so there are 4 to store. In the second, all four outputs are open at once, so with room for only one sum it is written 16 times. A real chip avoids this with accumulators that have room for many sums.</aside>
+</section>

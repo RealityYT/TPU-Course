@@ -30,5 +30,6 @@
 <aside>This is long multiplication with 2-bit digits instead of decimal ones. The shifts put each product in its column.
 Bit Fusion builds a unit from 16 of these 2-bit multipliers. All 16 together make one 8-bit by 8-bit product; used separately they make 16 products of 2 bits. The paper reports a 3.9 times speedup and 5.1 times less energy than Eyeriss, a fixed 16-bit design, for the same area and frequency.
 The TPU paper gives the half and quarter speeds. Counting 2 and 4 partial products is our explanation of them.
+The textbook, section 7.4, adds a warning: the extra shifters and adders cost area and energy at full precision too, and one study (Camus et al.) found that this takes away a large part of the benefit.
 Try it: do 13 × 7 the same way. 13 is 11|01 and 7 is 01|11.</aside>
 </section>

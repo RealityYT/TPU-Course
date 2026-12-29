@@ -1,0 +1,50 @@
+<section id="exhand">
+<h2>Example: quantize eight numbers by hand</h2>
+
+<p class="t" style="left:128px;top:215px;width:1664px;font-size:32px;color:#16211F;text-align:left">Two bits give four codes. Codes 0, 1, 2, 3 mean the levels <b>2, 6, 10, 14</b>. Each number goes to the nearest level.</p>
+<p class="t" style="left:128px;top:322px;width:270px;font-size:30px;color:#16211F;text-align:left"><b>Number</b></p>
+<p class="box" style="left:410px;top:300px;width:160px;height:80px;background:#E6E7E1;color:#16211F;font-size:34px">1</p>
+<p class="box" style="left:583px;top:300px;width:160px;height:80px;background:#E6E7E1;color:#16211F;font-size:34px">3</p>
+<p class="box" style="left:756px;top:300px;width:160px;height:80px;background:#E6E7E1;color:#16211F;font-size:34px">7</p>
+<p class="box" style="left:929px;top:300px;width:160px;height:80px;background:#E6E7E1;color:#16211F;font-size:34px">8</p>
+<p class="box" style="left:1102px;top:300px;width:160px;height:80px;background:#E6E7E1;color:#16211F;font-size:34px">9</p>
+<p class="box" style="left:1275px;top:300px;width:160px;height:80px;background:#E6E7E1;color:#16211F;font-size:34px">15</p>
+<p class="box" style="left:1448px;top:300px;width:160px;height:80px;background:#E6E7E1;color:#16211F;font-size:34px">6</p>
+<p class="box" style="left:1621px;top:300px;width:160px;height:80px;background:#E6E7E1;color:#16211F;font-size:34px">2</p>
+<p class="t" style="left:128px;top:416px;width:270px;font-size:30px;color:#16211F;text-align:left"><b>Code, 2 bits</b></p>
+<p class="box" style="left:410px;top:394px;width:160px;height:80px;background:#DCE6FA;color:#1D4ED8;font-size:34px">0</p>
+<p class="box" style="left:583px;top:394px;width:160px;height:80px;background:#DCE6FA;color:#1D4ED8;font-size:34px">0</p>
+<p class="box" style="left:756px;top:394px;width:160px;height:80px;background:#DCE6FA;color:#1D4ED8;font-size:34px">1</p>
+<p class="box" style="left:929px;top:394px;width:160px;height:80px;background:#DCE6FA;color:#1D4ED8;font-size:34px">1</p>
+<p class="box" style="left:1102px;top:394px;width:160px;height:80px;background:#DCE6FA;color:#1D4ED8;font-size:34px">2</p>
+<p class="box" style="left:1275px;top:394px;width:160px;height:80px;background:#DCE6FA;color:#1D4ED8;font-size:34px">3</p>
+<p class="box" style="left:1448px;top:394px;width:160px;height:80px;background:#DCE6FA;color:#1D4ED8;font-size:34px">1</p>
+<p class="box" style="left:1621px;top:394px;width:160px;height:80px;background:#DCE6FA;color:#1D4ED8;font-size:34px">0</p>
+<p class="t" style="left:128px;top:510px;width:270px;font-size:30px;color:#16211F;text-align:left"><b>Reads back as</b></p>
+<p class="box" style="left:410px;top:488px;width:160px;height:80px;background:#D5EDE4;color:#0B5F56;font-size:34px">2</p>
+<p class="box" style="left:583px;top:488px;width:160px;height:80px;background:#D5EDE4;color:#0B5F56;font-size:34px">2</p>
+<p class="box" style="left:756px;top:488px;width:160px;height:80px;background:#D5EDE4;color:#0B5F56;font-size:34px">6</p>
+<p class="box" style="left:929px;top:488px;width:160px;height:80px;background:#D5EDE4;color:#0B5F56;font-size:34px">6</p>
+<p class="box" style="left:1102px;top:488px;width:160px;height:80px;background:#D5EDE4;color:#0B5F56;font-size:34px">10</p>
+<p class="box" style="left:1275px;top:488px;width:160px;height:80px;background:#D5EDE4;color:#0B5F56;font-size:34px">14</p>
+<p class="box" style="left:1448px;top:488px;width:160px;height:80px;background:#D5EDE4;color:#0B5F56;font-size:34px">6</p>
+<p class="box" style="left:1621px;top:488px;width:160px;height:80px;background:#D5EDE4;color:#0B5F56;font-size:34px">2</p>
+<p class="t" style="left:128px;top:604px;width:270px;font-size:30px;color:#16211F;text-align:left"><b>Error squared</b></p>
+<p class="box" style="left:410px;top:582px;width:160px;height:80px;background:#FCE7C8;color:#8A3E0C;font-size:34px">1</p>
+<p class="box" style="left:583px;top:582px;width:160px;height:80px;background:#FCE7C8;color:#8A3E0C;font-size:34px">1</p>
+<p class="box" style="left:756px;top:582px;width:160px;height:80px;background:#FCE7C8;color:#8A3E0C;font-size:34px">1</p>
+<p class="box" style="left:929px;top:582px;width:160px;height:80px;background:#FCE7C8;color:#8A3E0C;font-size:34px">4</p>
+<p class="box" style="left:1102px;top:582px;width:160px;height:80px;background:#FCE7C8;color:#8A3E0C;font-size:34px">1</p>
+<p class="box" style="left:1275px;top:582px;width:160px;height:80px;background:#FCE7C8;color:#8A3E0C;font-size:34px">1</p>
+<p class="box" style="left:1448px;top:582px;width:160px;height:80px;background:#FCE7C8;color:#8A3E0C;font-size:34px">0</p>
+<p class="box" style="left:1621px;top:582px;width:160px;height:80px;background:#FCE7C8;color:#8A3E0C;font-size:34px">0</p>
+<p class="t" style="left:128px;top:700px;width:1664px;font-size:32px;color:#16211F;text-align:left">Average squared error: (1 + 1 + 1 + 4 + 1 + 1 + 0 + 0) ÷ 8 = 9 ÷ 8 = <b>1.125</b>.</p>
+<p class="t" style="left:128px;top:770px;width:1664px;font-size:32px;color:#16211F;text-align:left">The step is 4, so no number inside the range can be off by more than 2. The 8 sits halfway between 6 and 10, so it has the largest error.</p>
+<p class="t" style="left:128px;top:890px;width:1664px;font-size:32px;color:#16211F;text-align:left">With 8 bits the same range would have 256 levels, and a step of about 0.06.</p>
+<p class="foot">Input values and levels: Sze et al., textbook, Figure 7.3. Error worked out here</p>
+<div class="pg"></div>
+<aside>Try this one with a pencil before looking at the rows.
+8 is exactly halfway. The book sends it down to 6. Sending it to 10 gives the same error.
+If you check this against the book: it states an average squared error of 0.625 for this example, but its own numbers give 9 / 8 = 1.125. We think the book has a misprint, so the slide shows the value you get by working it out.
+The last line: the levels cover 0 to 16, and 16 / 256 = 0.0625.</aside>
+</section>

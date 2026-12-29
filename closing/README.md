@@ -5,7 +5,7 @@
 | Do this | File |
 | --- | --- |
 | 1. Lecture slides | [slides.pdf](slides.pdf) or [PowerPoint](slides.pptx), with [speaker notes](slides-notes.md) |
-| 2. Reading | [TPU v2 to Ironwood](https://arxiv.org/pdf/2606.15870); [TPU 8t and 8i](https://cloud.google.com/blog/products/compute/tpu-8t-and-tpu-8i-technical-deep-dive). Book: Exploiting Sparsity; Advanced Technologies |
+| 2. Reading | [TPU v2 to Ironwood](https://arxiv.org/pdf/2606.15870); [TPU 8t and 8i](https://cloud.google.com/blog/products/compute/tpu-8t-and-tpu-8i-technical-deep-dive). Book: chapters 8 (Exploiting Sparsity) and 10 (Advanced Technologies) |
 | 3. Comparison | Write it, as below |
 
 ## Written comparison (a section of your project report)

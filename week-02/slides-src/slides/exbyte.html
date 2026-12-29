@@ -35,5 +35,5 @@
 <div class="pg"></div>
 <aside>The survey is by the textbook's authors. Its Figure 38 shows this byte with 3 and with 9 fraction bits: 102 / 8 = 12.75 and 102 / 512 = 0.19921875.
 For the FP8 row, split the byte as 0, 1100, 110. The exponent is 12 - 7 = 5 and the fraction is 1 + 6/8 = 1.75, so the value is 1.75 × 32 = 56. Its neighbour is 1.875 × 32 = 60, a step of 4.
-If you read the survey, note that the 32-bit float example in the same figure is not safe to copy: the bits drawn, the exponent and mantissa printed, and the value printed do not agree with one another under the standard FP32 rules.</aside>
+The textbook repeats this figure as Figure 7.9. Use the book for its 32-bit float example: the survey printed a wrong value there, and the book corrects it to about -1.11 × 10^-16.</aside>
 </section>

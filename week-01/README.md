@@ -5,7 +5,7 @@
 | Do this | File |
 | --- | --- |
 | 1. Lecture slides | [slides.pdf](slides.pdf) or [PowerPoint](slides.pptx), with [speaker notes](slides-notes.md) |
-| 2. Reading | [TPU paper](https://arxiv.org/pdf/1704.04760), sections 1 and 2. Book: Overview of Deep Neural Networks; Key Metrics and Design Objectives |
+| 2. Reading | [TPU paper](https://arxiv.org/pdf/1704.04760), sections 1 and 2. Book: sections 1.2, 2.3, 3.2, 3.3, 4.1, 5.7.1 and 5.7.2 |
 | 3. Practice problems | [problem-set.md](problem-set.md) (not graded) |
 | 4. Lab | [Lab 1: a grid that never stops](lab/README.md), with [lab slides](lab/lab-slides.pdf) |
 
