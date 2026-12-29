@@ -98,18 +98,18 @@ With P requesters all asking all the time, round robin serves each one every P c
 A test with light random traffic will not reveal starvation. You have to aim traffic at one bank on purpose. This is a small example of why test planning is a skill of its own.
 
 
-## 17. Accumulators: adding into memory
-
-This is the same hazard as in a CPU pipeline, solved the same way.
-
-
-## 18. Who decides what is in the buffer?
+## 17. Who decides what is in the buffer?
 
 The book's names are implicit or explicit (who decides what is kept) and coupled or decoupled (whether the unit that asks is the unit that receives). The last column is explicit and decoupled, which the book calls the most common choice in accelerators.
 
 Placing the TPU and Lab 3 in the last column is our reading, not a statement from the book.
 
 The next slides are about partial sums, which are harder than inputs or weights because the same entry is read and written many times before it leaves. A plain FIFO cannot do that.
+
+
+## 18. Accumulators: adding into memory
+
+This is the same hazard as in a CPU pipeline, solved the same way.
 
 
 ## 19. Adding into memory: the second add reads too early
