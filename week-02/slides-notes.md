@@ -5,9 +5,17 @@
 
 
 
-## 2. This week in one picture
+## 2. Why this week: the same answers from a much cheaper chip
 
 Last week the grid multiplied 8-bit integers and added them into wide sums. We did not say where those integers came from. This week does.
+
+17 times: 1.69 pJ for a 32-bit float multiply-add against 0.10 pJ for the 8-bit one with a 32-bit sum. A later slide works it out.
+
+Memory matters as much as arithmetic. Week 3 shows that TPU v1 spent much of its time waiting for weights, and 8-bit weights arrive four times faster than 32-bit ones.
+
+Training usually stays in floating point. TPU v1 only runs networks that are already trained.
+
+The zero point, bias and rescaling steps follow Jacob and others, 2017, more closely than the textbook.
 
 
 ## 3. Neural networks on a chip
