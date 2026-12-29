@@ -36,7 +36,7 @@ Half is the labs and half is the project. To pass, every lab's `check.py` passes
 
 ## Before you start
 
-You should know Verilog and basic computer architecture. The [GPU course](gpu-course/) is useful background and is not required.
+You need one class, lab or project in Verilog or SystemVerilog, and basic computer architecture. The [syllabus](SYLLABUS.md) has a short self-check. The [GPU course](gpu-course/) is useful background and is not required.
 
 ## Optional units
 

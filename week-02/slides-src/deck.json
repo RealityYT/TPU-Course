@@ -5,44 +5,52 @@
   "s02",
   "sec1",
   "nnintro",
-  "nnscore",
   "nnwhere",
   "nntrain",
   "flow2",
   "twopass",
-  "sec2",
-  "formats",
-  "exenergy",
-  "s04",
-  "exbyte",
   "sec3",
+  "formats",
   "s05",
   "stairs",
-  "exhand",
   "s06",
-  "outlier",
-  "s07",
-  "exchan",
   "biaswhat",
   "s08",
-  "zpwhat",
-  "exzero",
   "recap3",
   "sec4",
-  "s09",
-  "exwidth",
   "requant",
   "s10",
-  "reqex",
   "s11",
   "s12",
   "s13",
-  "sec5",
   "s14",
-  "excalib",
   "s15",
   "digitnet",
-  "sec6",
+  "sec7",
+  "vs03",
+  "lane",
+  "vs05",
+  "vs06",
+  "linebuf",
+  "sec8",
+  "s20",
+  "s21",
+  "s22",
+  "secopt",
+  "nnscore",
+  "s04",
+  "exbyte",
+  "exenergy",
+  "exhand",
+  "s07",
+  "outlier",
+  "exchan",
+  "zpwhat",
+  "exzero",
+  "s09",
+  "exwidth",
+  "reqex",
+  "excalib",
   "exresnet",
   "s16",
   "exllm",
@@ -50,20 +58,10 @@
   "exlow",
   "exshare",
   "exfuse",
-  "sec7",
-  "vs03",
   "exsix",
-  "lane",
-  "vs05",
-  "vs06",
   "exsig",
   "vs07",
-  "linebuf",
-  "vs12",
-  "sec8",
-  "s20",
-  "s21",
-  "s22"
+  "vs12"
  ],
  "fonts": [
   "https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap",
@@ -79,32 +77,24 @@
    "start": "sec1"
   },
   "s2": {
-   "description": "Number formats",
-   "start": "sec2"
-  },
-  "s3": {
-   "description": "Scale, bias and zero point",
+   "description": "Scale and bias",
    "start": "sec3"
   },
-  "s4": {
+  "s3": {
    "description": "From 32 bits back to 8",
    "start": "sec4"
   },
-  "s5": {
-   "description": "Where the error comes from",
-   "start": "sec5"
-  },
-  "s6": {
-   "description": "Going further: real networks",
-   "start": "sec6"
-  },
-  "s7": {
+  "s4": {
    "description": "The activation unit",
    "start": "sec7"
   },
-  "s8": {
+  "s5": {
    "description": "Lab and review",
    "start": "sec8"
+  },
+  "s6": {
+   "description": "Optional: more detail",
+   "start": "secopt"
   }
  }
 }

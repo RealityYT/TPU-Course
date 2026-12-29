@@ -9,6 +9,10 @@ The structure starts from [MIT 6.5930, Hardware Architecture for Deep Learning](
 - **Book:** Sze, Chen, Yang and Emer, *Efficient Processing of Deep Neural Networks*, 2020. Chapter and section numbers below are from this edition. Its free companion paper is [the 2017 tutorial and survey](https://arxiv.org/abs/1703.09039).
 - **The chip:** Jouppi and others, [In-Datacenter Performance Analysis of a Tensor Processing Unit](https://arxiv.org/pdf/1704.04760), 2017. Called "the TPU paper" below.
 
+## Before you start
+
+You need some Verilog or SystemVerilog experience: one class, lab or project is enough. As a check, you should be able to write a counter, a small state machine and a simple test bench without help. You also need basic digital logic (registers, adders, clocks) and basic Python. The course doesn't teach Verilog from the start, and it doesn't assume that you know machine learning.
+
 ## Schedule
 
 | Week | Topic (6.5930 lectures) | Read | Lab | Lab goal: done when | TPU v1 part |
